@@ -561,6 +561,15 @@ R/tipping_point.qmd,rmarkdown,f34039d57d861d2869cbf9be813ed08e
 R/tipping_point.qmd,rstan,5f47b80f0db40503697eef138a31a6ef
 R/tipping_point.qmd,sessioninfo,0cffa1e2f8c8a67e000fc75db09892f1
 R/tipping_point.qmd,tidyr,a4fa2f5876396f04814cb9d8d9ab89e9
+R/tmp_ci_test.qmd,DescTools,22a99741fe397d2102777b56b92891f4
+R/tmp_ci_test.qmd,Exact,72eeb792b6ae3bef92624916c328bcff
+R/tmp_ci_test.qmd,cardx,6eed70361109b605cc66b3ba340e44a5
+R/tmp_ci_test.qmd,contingencytables,8428e33b6a3b50c03f6122cf18755735
+R/tmp_ci_test.qmd,exact2x2,594e83bbd8c71c934de13c6cd6a74658
+R/tmp_ci_test.qmd,gsDesign,6e11a712fdb397f6b33a1cd87c786a33
+R/tmp_ci_test.qmd,ratesci,7f949be27d3785245d2e2bc68a9768bd
+R/tmp_ci_test.qmd,rmarkdown,f34039d57d861d2869cbf9be813ed08e
+R/tmp_ci_test.qmd,tidyverse,c328568cd14ea89a83bd4ca7f54ae07e
 R/tobit regression.qmd,VGAM,d0c561977ba6b718d3261aa60b417c2d
 R/tobit regression.qmd,broom,b91eb25282a25d746f84dbd340ace9db
 R/tobit regression.qmd,censReg,c582a0459f3131331524509f9dace461

@@ -20,7 +20,7 @@ Comparison of implementations and results between SAS vs R for negative binomial
 ::: {.callout-note appearance="minimal" collapse="false"}
 ## Methodologies
 
--   Negative binomial regression\
+- Negative binomial regression\
 :::
 ::::
 
@@ -28,8 +28,8 @@ Comparison of implementations and results between SAS vs R for negative binomial
 ::: {.callout-note appearance="minimal" collapse="false"}
 ## Technical implementations
 
--   SAS: `PROC GENMOD` with option: `DIST = NB` or `DIST = NEGBIN`
--   R: `MASS::glm.nb`\
+- SAS: `PROC GENMOD` with option: `DIST = NB` or `DIST = NEGBIN`
+- R: `MASS::glm.nb`\
 :::
 ::::
 :::::::
@@ -62,15 +62,15 @@ The following set of tables compare the two implementations and which options ne
 
 Let's walk through the conclusions for [Table 1](#tbl-1):
 
--   SAS and R use different parameterizations of the negative binomial
--   SAS and R use different likelihood optimization algorithms
--   There are differences in the estimation of the variance-covariance matrix, in particular the covariance between dispersion/scale parameter and model coefficients. It is however possible to obtain the SAS variance-covariance matrix in R.
--   Convergence criteria are not generally identical in SAS and R.
--   CI estimation methods are by default not identical but by using alternative confint function in R SAS method can be reproduced\
--   Methods for hypothesis testing for model coefficients are equivalent in SAS and R.
--   Least-square or marginal means are not directly available in R but equivalent estimation as in SAS is possible with additional packages
+- SAS and R use different parameterizations of the negative binomial
+- SAS and R use different likelihood optimization algorithms
+- There are differences in the estimation of the variance-covariance matrix, in particular the covariance between dispersion/scale parameter and model coefficients. It is however possible to obtain the SAS variance-covariance matrix in R.
+- Convergence criteria are not generally identical in SAS and R.
+- CI estimation methods are by default not identical but by using alternative confint function in R SAS method can be reproduced\
+- Methods for hypothesis testing for model coefficients are equivalent in SAS and R.
+- Least-square or marginal means are not directly available in R but equivalent estimation as in SAS is possible with additional packages
 
-| Attribute | SAS <br> `PROC GENMOD` | R <br>`MASS::glm.nb` | Note |
+| Attribute | SAS `PROC GENMOD` | R `MASS::glm.nb` | Note |
 |:----------------:|:----------------:|:----------------:|:-----------------|
 | Negative binomial parameterization | Variance of the negative binomial is given by $\mu + k\mu^2$ and the dispersion parameter `k` is estimated. Overdispersion increases as `k` goes to infinity. | Variance of the negative binomial is given by $\mu + \frac{\mu^2}{\theta}$ and the scale parameter `theta` is estimated. Overdispersion increases as `theta` goes to zero. | $k=\frac{1}{\theta}$ |
 | Likelihood optimization algorithm | Ridge-stabilized Newton-Raphson algorithm | Iteratively reweighted least squares (IWLS) | It seems SAS performs simultaneous optimization on all parameters (i.e. including dispersion). R uses an alternating process, where glm coefficients are fitted given a fixed theta and then theta is estimated given fixed coefficients until convergence. |
@@ -80,13 +80,13 @@ Let's walk through the conclusions for [Table 1](#tbl-1):
 | Hypothesis tests for regression coefficients | Asymptotic Wald test | Asymptotic Wald test | `PROC GENMOD` reports Wald Chi-square statistic, while `MASS::glm.nb` reports the Z statistic, however the p-values are equivalent. Note that by default test results will differ if vcov matrix in R is not adjusted as explained above. |
 | Estimation of least-square/marginal means | Calculation through lsmeans statement assumes that for classification effects the groups are balanced. `OM` option can be provided to obtain lsmeans that are using the observed proportions in the data | Not implemented as part of `MASS::glm.nb` but can be obtained using `emmeans` package. | In R marginal means can be obtained using the `emmeans::emmeans` function, setting argument `weights = "equal"` corresponds to the default option in SAS, while `weights = "proportional"` gives the means proportional to observed data |
 
-: Negative binomial regression in SAS vs R {#tbl-1}
+: Negative binomial regression in SAS vs R
 
 # Numerical Comparison {#sec-num-comp}
 
--   SAS `PROC GENMOD` procedure
+- SAS `PROC GENMOD` procedure
 
--   R `MASS::glm.nb`
+- R `MASS::glm.nb`
 
 A dummy dataset is first generated, and negative binomial regression is applied to the dummy dataset for demonstration purposes. Every effort is made to ensure that the R code employs estimation methods/ optimization algorithms/ other components that closely match (as much as possible) those used in the SAS code. This is done to facilitate a comparison of estimates, 95% confidence intervals (CIs), and p-values between the two implementations.
 
@@ -171,12 +171,12 @@ glm_nb_cov <- function(mod) {
 
 A dummy dataset is simulated, including
 
--   100 subjects;
--   $grp$: a dummy variable with 1:1 subject assignment to treatment ($grp = 1$) vs placebo ($grp = 0$); note, variable $grpc$ is a character version of $grp$, which takes the value of "Trt" or "Plb".
--   $x1$: a continuous variable which follows a normal distribution of mean of 0 and sd of 1;
--   $x2$: a categorical variable which take the value of "A" or "B" or "C" with a probability of 0.3, 0.2, 0.5, respectively.
--   $logtime$: An offset for the calculation of rates (e.g time in years) on the log-scale
--   $y$: a negative binomial outcome giving the event counts;
+- 100 subjects;
+- $grp$: a dummy variable with 1:1 subject assignment to treatment ($grp = 1$) vs placebo ($grp = 0$); note, variable $grpc$ is a character version of $grp$, which takes the value of "Trt" or "Plb".
+- $x1$: a continuous variable which follows a normal distribution of mean of 0 and sd of 1;
+- $x2$: a categorical variable which take the value of "A" or "B" or "C" with a probability of 0.3, 0.2, 0.5, respectively.
+- $logtime$: An offset for the calculation of rates (e.g time in years) on the log-scale
+- $y$: a negative binomial outcome giving the event counts;
 
 The dummy dataset is saved as a csv file, and then the csv file is read into SAS.
 
@@ -232,12 +232,12 @@ Exact match (at 0.001 level) can be obtained using `glm.nb` in R vs `PROC GENMOD
 
 After importing the dummy dataset we can run the negative binomial regression in SAS using \`PROC GENMOD. We estimate the model parameters and lsmeans for the treatment arms using both the default and OM weights.
 
-```sas
+``` sas
 proc genmod data=df;
-	class GRPC (ref='Plb') X2 (ref='A');
-	model y = GRPC x1 x2 / dist=negbin link=log offset=logtime;
-	lsmeans GRPC /cl;
-	lsmeans GRPC /cl OM;
+    class GRPC (ref='Plb') X2 (ref='A');
+    model y = GRPC x1 x2 / dist=negbin link=log offset=logtime;
+    lsmeans GRPC /cl;
+    lsmeans GRPC /cl OM;
 run;
 ```
 
@@ -351,7 +351,7 @@ As a final point it should be kept in mind when comparing SAS and R results, tha
 
 ## References
 
--   [SAS PROC GENMOD documentation](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.3/statug/statug_genmod_toc.htm).
--   [R glm.nb documentation](https://www.rdocumentation.org/packages/MASS/versions/7.3-60.0.1/topics/glm.nb).
--   [CrossValidated discussion on covariance estimation](https://stats.stackexchange.com/questions/221648/negative-binomial-regression-in-r-allowing-for-correlation-between-dispersion) (`glm.nb.cov` function is provided in the answer by Jonathan Bartlett).
--   [Discussion of general differences in SAS and R including rounding](https://www.lexjansen.com/phuse-us/2020/ct/CT05.pdf)
+- [SAS PROC GENMOD documentation](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.3/statug/statug_genmod_toc.htm).
+- [R glm.nb documentation](https://www.rdocumentation.org/packages/MASS/versions/7.3-60.0.1/topics/glm.nb).
+- [CrossValidated discussion on covariance estimation](https://stats.stackexchange.com/questions/221648/negative-binomial-regression-in-r-allowing-for-correlation-between-dispersion) (`glm.nb.cov` function is provided in the answer by Jonathan Bartlett).
+- [Discussion of general differences in SAS and R including rounding](https://www.lexjansen.com/phuse-us/2020/ct/CT05.pdf)

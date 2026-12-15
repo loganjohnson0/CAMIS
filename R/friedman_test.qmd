@@ -9,7 +9,6 @@ Friedman's test is a non-parametric statistical test used to detect differences 
 
 Friedman’s test ranks the data points within each block (or subject) separately, and then analyzes these ranks to see if the mean ranks differ between the groups and conditions. If the test shows significant differences, this suggests that at least one of the treatments differs from the others. Because it is non-parametric, it does not assume the normal distribution of data, which makes it robust for skewed or ordinal data.
 
-
 ```{r}
 #| label: load-packages
 #| message: false
@@ -23,12 +22,11 @@ library(rstatix)
 
 ```
 
-
 ### Hypotheses
 
 H₀ (Null Hypothesis): There are no significant differences in weight outcomes between the three diets
 
-H₁ (Alternative Hypothesis): There are significant differences in weight outcomes between at least two diets 
+H₁ (Alternative Hypothesis): There are significant differences in weight outcomes between at least two diets
 
 ```{r}
 #| label: create-data
@@ -50,7 +48,8 @@ data <- tibble(
 
 ### Base R `stats`
 
-To run a Friedman's test in R you can use the `stats` package. This will return the chi-squared test statistic and p-value. 
+To run a Friedman's test in R you can use the `stats` package. This will return the chi-squared test statistic and p-value.
+
 ```{r}
 #| label: friedman-test
 
@@ -62,7 +61,8 @@ friedman_test |>
 
 ### `rstatix`
 
-Alternatively, you can use the `rstatix` package. While these packages give the same results, the `rstatix` results come as a tibble we can easily use. 
+Alternatively, you can use the `rstatix` package. While these packages give the same results, the `rstatix` results come as a tibble we can easily use.
+
 ```{r}
 test <- data |>
   rstatix::friedman_test(weight ~ diet | subjid)
@@ -92,7 +92,7 @@ Based on the analysis:
 
 1.  **Statistical Test Results:**
 
--   The Friedman test yielded a p-value of `r friedman_test$p.value`
+- The Friedman test yielded a p-value of *5.0045*10^\-4*
 
 \[If p \< 0.05, we reject the null hypothesis
 
@@ -100,20 +100,19 @@ If p \> 0.05, we fail to reject the null hypothesis\]
 
 2.  **Visual Analysis:**
 
--   From the boxplot, Diet B shows the highest median weight
+- From the boxplot, Diet B shows the highest median weight
 
--   Diet B also appears to have the highest overall weight distribution
+- Diet B also appears to have the highest overall weight distribution
 
--   Diet A and Diet C show similar distributions but lower than Diet B
-
+- Diet A and Diet C show similar distributions but lower than Diet B
 
 3.  **Interpretation:**
 
--   If the goal is weight gain: Diet B appears most effective
+- If the goal is weight gain: Diet B appears most effective
 
--   If the goal is weight maintenance: Diet A or C might be more suitable
+- If the goal is weight maintenance: Diet A or C might be more suitable
 
--   However, individual responses vary, as shown by the overlapping distributions
+- However, individual responses vary, as shown by the overlapping distributions
 
 ## Reference
 
@@ -131,6 +130,4 @@ si <- sessioninfo::session_info(c(
 ))
 si
 ```
-
 :::
-

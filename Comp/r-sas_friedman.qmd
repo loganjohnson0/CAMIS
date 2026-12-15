@@ -58,13 +58,9 @@ run;
 
 The Row Mean Scores Differ statistic of SAS result is compared with statistic of R result, together with *p*-value.
 
-+---------------+----------------------------------------------------------------------------------+---------------------------------------------------------------------------+---------------+
-| Analysis      | Supported in R                                                                   | Supported in SAS                                                          | Results Match |
-+===============+==================================================================================+===========================================================================+===============+
-| Friedman Test | Yes                                                                              | Yes![](../images/friedman/Friedman_SAS.png){fig-align="left" width="216"} | Yes           |
-|               |                                                                                  |                                                                           |               |
-|               | ![](../images/friedman/Friedman_R.png){fig-align="left" width="221" height="31"} |                                                                           |               |
-+---------------+----------------------------------------------------------------------------------+---------------------------------------------------------------------------+---------------+
+| Analysis | Supported in R | Supported in SAS | Results Match |
+| --- | --- | --- | --- |
+| Friedman Test | Yes ![](../images/friedman/Friedman_R.png){fig-align="left" width="221" height="31"} | Yes![](../images/friedman/Friedman_SAS.png){fig-align="left" width="216"} | Yes |
 
 ## Comparison Results from more data
 

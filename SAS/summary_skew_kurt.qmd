@@ -17,7 +17,7 @@ In SAS, Skewness and Kurtosis are usually calculated using `PROC MEANS`. The pro
 
 The following data was used in this example.
 
-```sas
+``` sas
 data dat;
     input team $ points assists;
     datalines;
@@ -42,7 +42,7 @@ run;
 
 ## Procedures Examination {#sas}
 
-By default, SAS `PROC MEANS` uses VARDEF option "DF". The other options are "N", "WEIGHT", and "WDF. Note that the WEIGHT and WDF options produce no results, as weighted calculations are not supported in PROC MEANS for Skewness and Kurtosis.
+By default, SAS `PROC MEANS` uses VARDEF option "DF". The other options are "N", "WEIGHT", and "WDF". Note that the WEIGHT and WDF options produce no results, as weighted calculations are not supported in PROC MEANS for Skewness and Kurtosis.
 
 The following shows the SAS documentation for the two measures.
 
@@ -72,7 +72,7 @@ knitr::include_graphics("../images/summarystats/sas_kurtosis.png")
 
 Skewness and Kurtosis are commonly calculated in SAS as follows:
 
-```sas
+``` sas
 proc means data=dat SKEWNESS KURTOSIS;
     var points;
 run;
@@ -93,7 +93,7 @@ The above results correspond to the Type 2 methodology in R.
 
 The N option produces the following results
 
-```sas
+``` sas
 proc means data=dat SKEWNESS KURTOSIS vardef = N;
     var points;
 run;

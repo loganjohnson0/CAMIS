@@ -8,7 +8,6 @@ listing:
   grid-item-border: false
   sort-ui: false
   filter-ui: false
-  categories: unnumbered
   feed: true
 page-layout: full
 execute: 

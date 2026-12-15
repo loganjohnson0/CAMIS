@@ -14,11 +14,9 @@ R and SAS give the same result for the linear model. But, there some differences
 
 The following table provides an overview of the support and results comparability between R and SAS for the new analysis point.
 
-+----------+----------------+------------------+---------------+------------------------------------------+
-| Analysis | Supported in R | Supported in SAS | Results Match | Notes                                    |
-+==========+================+==================+===============+==========================================+
-| ANOVA    | Yes ✅         | Yes ✅           | Mostly yes    | R can't calculate type IV Sum of Squares |
-+----------+----------------+------------------+---------------+------------------------------------------+
+| Analysis | Supported in R | Supported in SAS | Results Match | Notes |
+| --- | --- | --- | --- | --- |
+| ANOVA | Yes ✅ | Yes ✅ | Mostly yes | R can't calculate type IV Sum of Squares |
 
 ### Matching Contrasts: R and SAS {.unnumbered}
 
@@ -75,29 +73,13 @@ Provided below is a detailed comparison of the results obtained from both SAS an
 
 ##### Sums of Squares
 
-+------------------------+-------------+-------------+-------------+
-| Statistic              | R Result    | SAS Result  | Match       |
-+========================+=============+=============+=============+
-| Sum of Square (Type I) | 802.94      | 802.94      | Yes         |
-|                        |             |             |             |
-|                        | 68.55       | 68.55       |             |
-+------------------------+-------------+-------------+-------------+
-| Degrees of Freedom     | 1           | 1           | Yes         |
-|                        |             |             |             |
-|                        | 2           | 2           |             |
-+------------------------+-------------+-------------+-------------+
-| Mean Square            | 802.94      | 802.94      | Yes         |
-|                        |             |             |             |
-|                        | 34.28       | 34.28       |             |
-+------------------------+-------------+-------------+-------------+
-| F Value                | 50.04       | 50.04       | Yes         |
-|                        |             |             |             |
-|                        | 2.14        | 2.14        |             |
-+------------------------+-------------+-------------+-------------+
-| p-value                | \<0.0001    | \<0.0001    | Yes         |
-|                        |             |             |             |
-|                        | 0.1384      | 0.1384      |             |
-+------------------------+-------------+-------------+-------------+
+| Statistic | R Result | SAS Result | Match |
+| --- | --- | --- | --- |
+| Sum of Square (Type I) | 802.94 68.55 | 802.94 68.55 | Yes |
+| Degrees of Freedom | 1 2 | 1 2 | Yes |
+| Mean Square | 802.94 34.28 | 802.94 34.28 | Yes |
+| F Value | 50.04 2.14 | 50.04 2.14 | Yes |
+| p-value | \<0.0001 0.1384 | \<0.0001 0.1384 | Yes |
 
 ##### Contrasts
 

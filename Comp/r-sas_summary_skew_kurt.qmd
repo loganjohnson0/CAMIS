@@ -15,9 +15,9 @@ The following table shows the types of Skewness, the capabilities of each langua
 
 | Analysis                          | Supported in R                             | Supported in SAS                           | Results Match    | Notes  |
 |-------------|-------------|-------------|-------------|---------------------|
-| Skewness, Type 1 | [Yes](../R/summary_skew_kurt.html#e1071)      | [Yes](../SAS/summary_skew_kurt.html#n)    | [Yes](#skew)   | In **e1071**, use `type = 1`.<br/>In SAS use `vardef = N`. |
-| Skewness, Type 2 | [Yes](../R/summary_skew_kurt.html#e1071) | [Yes](../SAS/summary_skew_kurt.html#df) | [Yes](#skew) | In **e1071**, use `type = 2`.<br/>In SAS use `vardef = DF`.<br/>**procs** and **sasLM** use defaults. |
-| Skewness, Type 3 | [Yes](../R/summary_skew_kurt.html#e1071)      | [No](../SAS/summary_skew_kurt.html#summary)    | [NA](#skew)   | In **e1071**, use `type = 3`.<br/>Not supported in SAS. |
+| Skewness, Type 1 | [Yes](../R/summary_skew_kurt.html#e1071)      | [Yes](../SAS/summary_skew_kurt.html#n)    | [Yes](#skew)   | In **e1071**, use `type = 1`. In SAS use `vardef = N`. |
+| Skewness, Type 2 | [Yes](../R/summary_skew_kurt.html#e1071) | [Yes](../SAS/summary_skew_kurt.html#df) | [Yes](#skew) | In **e1071**, use `type = 2`. In SAS use `vardef = DF`. **procs** and **sasLM** use defaults. |
+| Skewness, Type 3 | [Yes](../R/summary_skew_kurt.html#e1071)      | [No](../SAS/summary_skew_kurt.html#summary)    | [NA](#skew)   | In **e1071**, use `type = 3`. Not supported in SAS. |
 
 Note that the SAS default is Type 2.
 
@@ -28,10 +28,10 @@ The following table shows the types of Kurtosis, the capabilities of each langua
 
 | Analysis                          | Supported in R                             | Supported in SAS                           | Results Match    | Notes                                                                             |
 |-------------|-------------|-------------|-------------|---------------------|
-| Kurtosis, Type 1 | [Yes](../R/summary_skew_kurt.html#e1071)      | [Yes](../SAS/summary_skew_kurt.html#n)    | [Yes](#kurt)   | In **e1071**, use `type = 1`.<br/>In SAS use `vardef = N`. |
-| Kurtosis, Type 2 | [Yes](../R/summary_skew_kurt.html#e1071) | [Yes](../SAS/summary_skew_kurt.html#df) | [Yes](#kurt) | In **e1071**, use `type = 2`.<br/>In SAS use `vardef = DF`.<br/>**procs** and **sasLM** use defaults. |
-| Kurtosis, Type 3 | [Yes](../R/summary_skew_kurt.html#e1071)      | [No](../SAS/summary_skew_kurt.html#summary)    | [NA](#kurt)   | In **e1071**, use `type = 3`.<br/>Not supported in SAS. |   
-| Kurtosis, Pearson's | [Yes](../R/summary_skew_kurt.html#moments)      | [No](../SAS/summary_skew_kurt.html#summary)    | [NA](#kurt)   | Use **moments** in R.<br/>Not supported in SAS. | 
+| Kurtosis, Type 1 | [Yes](../R/summary_skew_kurt.html#e1071)      | [Yes](../SAS/summary_skew_kurt.html#n)    | [Yes](#kurt)   | In **e1071**, use `type = 1`. In SAS use `vardef = N`. |
+| Kurtosis, Type 2 | [Yes](../R/summary_skew_kurt.html#e1071) | [Yes](../SAS/summary_skew_kurt.html#df) | [Yes](#kurt) | In **e1071**, use `type = 2`. In SAS use `vardef = DF`. **procs** and **sasLM** use defaults. |
+| Kurtosis, Type 3 | [Yes](../R/summary_skew_kurt.html#e1071)      | [No](../SAS/summary_skew_kurt.html#summary)    | [NA](#kurt)   | In **e1071**, use `type = 3`. Not supported in SAS. |   
+| Kurtosis, Pearson's | [Yes](../R/summary_skew_kurt.html#moments)      | [No](../SAS/summary_skew_kurt.html#summary)    | [NA](#kurt)   | Use **moments** in R. Not supported in SAS. | 
 
 Note that the SAS default is Type 2.
 

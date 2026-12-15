@@ -29,7 +29,6 @@ The four cells represent:
 - $t = 6$: Placebo resulted in a response, but Active did not.
 - $u = 5$: Neither treatment resulted in a response.
 
-
 ```{r}
 #| label: setup
 #| include: false

@@ -28,13 +28,13 @@ knitr::kable(
 
 # Agenda
 
--   Team announcements - Lyn
--   White paper - Lyn
--   Website progress - Christina
--   Conferences feedback (PSI/IASCT)- Lyn/Christina/Martin/Molly/Aiming/Harshal
--   Conference planning - All
--   CAMIS-ONCO - Soma Sekhar
--   AOB
+- Team announcements - Lyn
+- White paper - Lyn
+- Website progress - Christina
+- Conferences feedback (PSI/IASCT)- Lyn/Christina/Martin/Molly/Aiming/Harshal
+- Conference planning - All
+- CAMIS-ONCO - Soma Sekhar
+- AOB
 
 # Meeting minutes
 
@@ -48,17 +48,17 @@ Harshal volunteered to be our Social Media Rep / co-ordinate our social media po
 
 Role consists of:
 
-1)  Helps to come up for ideas for blogs/posts. Examples could include, if someone writes content on MRMM, you ask them to write a short description on what they've done including link to their work on the website, or for example, once the white paper is final, one of us will write a blog post to advertise it. Molly's poster prize at PSI conference etc !
+1.  Helps to come up for ideas for blogs/posts. Examples could include, if someone writes content on MRMM, you ask them to write a short description on what they've done including link to their work on the website, or for example, once the white paper is final, one of us will write a blog post to advertise it. Molly's poster prize at PSI conference etc !
 
-2)  Chases people up who said they'd write a blog to ensure we are marketing our work in a timely manner.
+2.  Chases people up who said they'd write a blog to ensure we are marketing our work in a timely manner.
 
-3)  Ensures that when you receive content (blog/posts), that it's sent to all the key contacts for organizations/Societies (See end of minutes for list)
+3.  Ensures that when you receive content (blog/posts), that it's sent to all the key contacts for organizations/Societies (See end of minutes for list)
 
 **Social media post list of upcoming posts**
 
-1\) Write a short message for Molly winning Poster prize. Just something in third person like "Congrats to Molly for winning a PSI Conference 2023 Poster Prize. If you want to see the poster it's here..<LINK> (Molly to write, Lyn review, then send to Harshil/Christine to review - then Harshil to forward to contacts for advertising).
+1.  Write a short message for Molly winning Poster prize. Just something in third person like "Congrats to Molly for winning a PSI Conference 2023 Poster Prize. If you want to see the poster it's here." (Molly to write, Lyn review, then send to Harshil/Christine to review - then Harshil to forward to contacts for advertising).
 
-2\) Once White paper released, PHUSE will advertize but we should write something to share with our wider contacts
+2.  Once White paper released, PHUSE will advertize but we should write something to share with our wider contacts
 
 **White Paper Update** No comments from Public review. Paper is [here](https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Under+Review/White_Paper_V6_11May23+(1).pdf) We checked for any last comments from the group. ACTION: Lyn to send confirmation that we are good to proceed to PHUSE tomorrow if no further comments.
 
@@ -102,38 +102,38 @@ Phuse EU connect : the CAMIS abstract was selected as back up talk only. However
 
 Lessons learnt for conferences:
 
-1\) Put PHUSE CAMIS on abstract (part of PHUSE DVOST).
+1.  Put PHUSE CAMIS on abstract (part of PHUSE DVOST).
 
-2\) submit abstract for Poster & Talk - then you have the back up of a poster if talk is rejected.
+2.  submit abstract for Poster & Talk - then you have the back up of a poster if talk is rejected.
 
 **CAMIS- ONCO: Soma Sekhar**
 
--   No update this month, carry to next month. Validation of endpoints (primary/secondary oncology endpoints). Propose to do poster at PHUSE CSS. Once Mia's survival section is loaded. Sema Sekhar to review. Then highlight what's missing - what else you want to add. Max combo. BICR vs RECIST? In future we can discuss how these fit with current CAMIS structure. Focus on the Stats method ideally. ACTION :Christina to email Semar Sekhar once Survival is live on Website.
+- No update this month, carry to next month. Validation of endpoints (primary/secondary oncology endpoints). Propose to do poster at PHUSE CSS. Once Mia's survival section is loaded. Sema Sekhar to review. Then highlight what's missing - what else you want to add. Max combo. BICR vs RECIST? In future we can discuss how these fit with current CAMIS structure. Focus on the Stats method ideally. ACTION :Christina to email Semar Sekhar once Survival is live on Website.
 
 **Previous meeting notes/ Key Information**
 
--   Contacts for Organizations/ Societies
+- Contacts for Organizations/ Societies
 
-    -   PSI /EFSPI (Martin)
+  - PSI /EFSPI (Martin)
 
-    -   R Consortium / PHUSE / RSS (Lyn)
+  - R Consortium / PHUSE / RSS (Lyn)
 
-    -   IASCT (Harshal)
+  - IASCT (Harshal)
 
-    -   ASA (Leon) - TBC who are ASA to reach out to? If Ben has any contacts that Leon could use please let him know.
+  - ASA (Leon) - TBC who are ASA to reach out to? If Ben has any contacts that Leon could use please let him know.
 
-    -   SAS - Contact TBC.
+  - SAS - Contact TBC.
 
--   Roles
+- Roles
 
-    -   Lyn Taylor - Lead
+  - Lyn Taylor - Lead
 
-    -   Christina Fillmore - Website/ co-lead
+  - Christina Fillmore - Website/ co-lead
 
-    -   Soma Sekhar Sriadibhatla- CAMIS ONCO
+  - Soma Sekhar Sriadibhatla- CAMIS ONCO
 
-    -   Harshal Khanolkar - Social media rep
+  - Harshal Khanolkar - Social media rep
 
-    -   Linear models team - Brian Varney, Vikash Jain,
+  - Linear models team - Brian Varney, Vikash Jain,
 
-    -   MMRM - Ben Arancibia / Kevin Kunzmann
+  - MMRM - Ben Arancibia / Kevin Kunzmann

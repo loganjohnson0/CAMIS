@@ -4,19 +4,10 @@ title: "R vs SAS on the Jonckheere-Terpstra test"
 
 ## Comparison
 
-+----------------------------------------------------------------------------+----------------+------------------+--------------------+------------------------------------------------------------+
-| Analysis                                                                   | Supported in R | Supported in SAS | Results Match      | Notes                                                      |
-+============================================================================+================+==================+====================+============================================================+
-| Jonckheere-Terpstra test using normal approximation                        | Yes            | Yes              | Partial match      | The test statistics was 184.5 from both languages.         |
-|                                                                            |                |                  |                    |                                                            |
-|                                                                            |                |                  |                    | Regarding the p-value, R yields 0.002655, and SAS 0.002649 |
-+----------------------------------------------------------------------------+----------------+------------------+--------------------+------------------------------------------------------------+
-| Jonckheere-Terpstra test using Monte Carlo approximation for an exact test | Yes            | Yes              | Partially matching | The resampling number is 10000.                            |
-|                                                                            |                |                  |                    |                                                            |
-|                                                                            |                |                  |                    | The test statistics was 184.5 from both languages.         |
-|                                                                            |                |                  |                    |                                                            |
-|                                                                            |                |                  |                    | Regarding the p-value, R yields 0.0023, and SAS 0.0016     |
-+----------------------------------------------------------------------------+----------------+------------------+--------------------+------------------------------------------------------------+
+| Analysis | Supported in R | Supported in SAS | Results Match | Notes |
+| --- | --- | --- | --- | --- |
+| Jonckheere-Terpstra test using normal approximation | Yes | Yes | Partial match | The test statistics was 184.5 from both languages. Regarding the p-value, R yields 0.002655, and SAS 0.002649 |
+| Jonckheere-Terpstra test using Monte Carlo approximation for an exact test | Yes | Yes | Partially matching | The resampling number is 10000. The test statistics was 184.5 from both languages. Regarding the p-value, R yields 0.0023, and SAS 0.0016 |
 
 ## Conclusion
 ### Results from normal approximation

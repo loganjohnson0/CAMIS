@@ -28,13 +28,13 @@ B: vector of fixed effects coefficients (p x 1)., b: vector of random effects.
 
 **Link Function:**
 
--   Dichotomous response variable: probit (in case of rare events complementary log-log may be preferable).
+- Dichotomous response variable: probit (in case of rare events complementary log-log may be preferable).
 
--   Outcomes with more than two categories:
+- Outcomes with more than two categories:
 
-    -   Ordinal variable: cumulative
+  - Ordinal variable: cumulative
 
-    -   Nominal variable: generalized logit
+  - Nominal variable: generalized logit
 
 **Random Effects**
 
@@ -44,9 +44,9 @@ GLMM are conditional models and estimate subject-average effects, and the intra-
 
 Maximum likelihood, based on approximations:
 
--   Gauss Hermite Quadrature (GHQ): Integral split in a given number of points.
+- Gauss Hermite Quadrature (GHQ): Integral split in a given number of points.
 
--   Laplace: A specific case of GHQ, using 1 point.
+- Laplace: A specific case of GHQ, using 1 point.
 
 Penalized Likelihood can be used too, but it is known that in binary data it underestimates variance components and biased results.
 
@@ -189,7 +189,7 @@ summary(model)
 
 Previous results are computed using default outputs, so naive SE and infinite ddff are used. However, Li. P. and Redden, D.T. (2015) \[4\], suggested using the Between-Within denominator degrees of freedom approximation method when using GLMMs in randomized trials with binary outcomes and small sample size.
 
-Additionally, FDA \[5\] advises "sponsors to consider using of robust SE method such as the Huber-White "sandwich" SE, particularly when the model does not include treatment by covariate interaction.
+Additionally, FDA \[5\] advises "sponsors to consider using of robust SE method such as the Huber-White 'sandwich' SE, particularly when the model does not include treatment by covariate interaction."
 
 In R, the functions described above do not include these options. Function parameters::dof_betwithin can be used to use between-withing ddff, does it would not return exactly the same results as shown in Li and Redden 2015 \[4\], but similar results are obtained \[6\].
 

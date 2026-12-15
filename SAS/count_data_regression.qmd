@@ -10,15 +10,15 @@ This page serves as an introduction to performing Poisson and Negative Binomial 
 
 The most commonly used models for count data in clinical trials include:
 
--   Poisson regression: assumes the response variable Y has a Poisson distribution, which is linked using the logarithm with explanatory variables x.
+- Poisson regression: assumes the response variable Y has a Poisson distribution, which is linked using the logarithm with explanatory variables x.
 
 $$
 \text{log}(E(Y|x))= \beta_0 + \beta' x, \; i = 1,\ldots,n 
 $$
 
--   Quasi-Poisson regression: Poisson model that allows overdispersion, i.e. dispersion parameter is not fixed at one.
+- Quasi-Poisson regression: Poisson model that allows overdispersion, i.e. dispersion parameter is not fixed at one.
 
--   Negative-Binomial regression: popular generalization which loosens the assumption that the variance is equal to the mean made by the Poisson model.
+- Negative-Binomial regression: popular generalization which loosens the assumption that the variance is equal to the mean made by the Poisson model.
 
 Other models include hurdle or zero-inflated models, if data have more zero observations than expected.
 
@@ -38,7 +38,7 @@ It is generally good practice to apply the OM option on the lsmeans statement. T
 
 You can use exponential of the maximum likelihood parameter estimate (for treat and age in this example), and the exponential of the Wald 95% Confidence Limits to obtain the odds ratios and 95% CIs. Estimates of the least squares means and CI's for each treatment are output using the lsmeans option. These estimates also have to be back transformed using exponential distribution to get the mean count back onto the original scale. Proc Genmod uses GLM parameterization.
 
-```sas
+``` sas
 ods output ParameterEstimates=ORs lsmeans=lsm;
 proc genmod data=polyps;       
     class treat (ref="placebo");    
@@ -80,7 +80,7 @@ In SAS, we can use proc genmod to perform negative binomial regression. The belo
 
 Model parameterization is very similar to poisson
 
-```sas
+``` sas
 ods output ParameterEstimates=ORs lsmeans=lsm;
 proc genmod data=polyps; 
     class treat (ref="placebo"); 
@@ -119,4 +119,4 @@ Hence, patients on Drug have significantly less polyps than those on placebo.
 
 # References
 
-Created using : SAS release:9.04.01M7P08062020"
+Created using : SAS release:9.04.01M7P08062020

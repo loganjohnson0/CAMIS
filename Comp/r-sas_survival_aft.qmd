@@ -33,21 +33,12 @@ Predicted survival times in R are obtained using the `predict` function. In thes
 
 **Table 2.** Key differences between R and SAS
 
-+-----------------------------+-----------------+-----------------------------------+
-| Item                        | SAS             | R                                 |
-+=============================+=================+===================================+
-| Class variables             | class statement | should be defined as factor       |
-+-----------------------------+-----------------+-----------------------------------+
-| Class variables - reference | Last            | First                             |
-+-----------------------------+-----------------+-----------------------------------+
-| Predicted values            | Median          | Using Predict function:           |
-|                             |                 |                                   |
-|                             |                 | Log-Normal, Log-Logisitic: Median |
-|                             |                 |                                   |
-|                             |                 | Weibull: Mean\*                   |
-+-----------------------------+-----------------+-----------------------------------+
-| Scale Parameter             | scale           | Log(scale)                        |
-+-----------------------------+-----------------+-----------------------------------+
+| Item | SAS | R |
+| --- | --- | --- |
+| Class variables | class statement | should be defined as factor |
+| Class variables - reference | Last | First |
+| Predicted values | Median | Using Predict function: Log-Normal, Log-Logisitic: Median Weibull: Mean\* |
+| Scale Parameter | scale | Log(scale) |
 
 \**The resulting parameterization of the distributions is sometimes (e.g. gaussian) identical to the usual form found in statistics textbooks, but other times (e.g. Weibull) it is not \[3\].*
 

@@ -225,7 +225,7 @@ To demonstrate, we will now model a categorical variable called Dose, which has 
 
 This is the SAS default such that if you do not specify the `/param` option, SAS defaults to using this method.
 
-With the EFFECT option, dose_id has 3 levels, and so needs 2 design variables (β1 and β2). Sex has 2 levels so uses just 1 design variable (β1). For dose_id, the reference level (Placebo) is given values of "-1" for both of the β1 and β2 parameters. General model: Y= α + β1x1 + β2x1 {\+β3x3} etc, representing each parameter in the model.
+With the EFFECT option, dose_id has 3 levels, and so needs 2 design variables (β1 and β2). Sex has 2 levels so uses just 1 design variable (β1). For dose_id, the reference level (Placebo) is given values of "-1" for both of the β1 and β2 parameters. General model: Y= α + β1x1 + β2x1 + β3x3 etc, representing each parameter in the model.
 
 ``` sas
 proc logistic data=lung;  
@@ -520,4 +520,4 @@ Options such as `ORDER=DATA|FORMATTED|FREQ|INTERNAL` as well as descending can b
 
 # References
 
-Created using : SAS release:9.04.01M7P08062020"
+Created using : SAS release:9.04.01M7P08062020

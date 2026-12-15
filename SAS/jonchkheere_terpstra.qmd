@@ -68,7 +68,7 @@ run;
 
 ## Test Result 1
 
-![Test Result 1](images/jonchkheere_terpstra/result1.png "Test Result 1")
+![Test Result 1](../images/jonchkheere_terpstra/result1.png "Test Result 1")
 
 Comparing this with a standard Normal distribution gives a P value of 0.005, indicating that the increase in length of stay with ICU is significant, in the order cardiothoracic, medical and neurosurgical.
 
@@ -121,7 +121,7 @@ run;
 
 ## Test Result 2
 
-![Test Result 2](images/jonchkheere_terpstra/result2.png "Test Result 2")
+![Test Result 2](../images/jonchkheere_terpstra/result2.png "Test Result 2")
 
 There is a significant trend across different groups in the response gives a P value of \<.0001.
 

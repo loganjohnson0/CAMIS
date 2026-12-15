@@ -22,29 +22,19 @@ In all these cases, the calculated proportions for the 2 groups are not independ
 
 Using a cross-over study as our example, a 2 x 2 table can be formed as follows:
 
-+-----------------------+---------------+---------------+-------------+
-|                       | Placebo\      | Placebo\      | Total       |
-|                       | Response= Yes | Response = No |             |
-+=======================+===============+===============+=============+
-| Active Response = Yes | r             | s             | r+s         |
-+-----------------------+---------------+---------------+-------------+
-| Active Response = No  | t             | u             | t+u         |
-+-----------------------+---------------+---------------+-------------+
-| Total                 | r+t           | s+u           | N = r+s+t+u |
-+-----------------------+---------------+---------------+-------------+
+|  | Placebo Response= Yes | Placebo Response = No | Total |
+| --- | --- | --- | --- |
+| Active Response = Yes | r | s | r+s |
+| Active Response = No | t | u | t+u |
+| Total | r+t | s+u | N = r+s+t+u |
 
 The table below indicates the proportions that are estimated from the data (note the difference in structure compared to the usual 2x2 table for independent proportions).
 
-+-----------------------+---------------+---------------+-----------+
-|                       | Placebo\      | Placebo\      | Total     |
-|                       | Response= Yes | Response = No |           |
-+=======================+===============+===============+===========+
-| Active Response = Yes | $p_{11}$      | $p_{12}$      | $p_1$     |
-+-----------------------+---------------+---------------+-----------+
-| Active Response = No  | $p_{21}$      | $p_{22}$      | $(1-p_1)$ |
-+-----------------------+---------------+---------------+-----------+
-| Total                 | $p_2$         | $(1-p_2)$     |           |
-+-----------------------+---------------+---------------+-----------+
+|  | Placebo Response= Yes | Placebo Response = No | Total |
+| --- | --- | --- | --- |
+| Active Response = Yes | $p_{11}$ | $p_{12}$ | $p_1$ |
+| Active Response = No | $p_{21}$ | $p_{22}$ | $(1-p_1)$ |
+| Total | $p_2$ | $(1-p_2)$ |  |
 
 The proportions of subjects responding on each treatment are:
 
@@ -60,16 +50,11 @@ The estimated conditional odds ratio is $s/t$.
 
 Worked examples below use the following artificial dataset:
 
-+-----------------------+---------------+---------------+----------+
-|                       | Placebo\      | Placebo\      | Total    |
-|                       | Response= Yes | Response = No |          |
-+=======================+===============+===============+==========+
-| Active Response = Yes | r = 20        | s = 15        | r+s = 35 |
-+-----------------------+---------------+---------------+----------+
-| Active Response = No  | t = 6         | u = 5         | t+u = 11 |
-+-----------------------+---------------+---------------+----------+
-| Total                 | r+t = 26      | s+u = 20      | N = 46   |
-+-----------------------+---------------+---------------+----------+
+|  | Placebo Response= Yes | Placebo Response = No | Total |
+| --- | --- | --- | --- |
+| Active Response = Yes | r = 20 | s = 15 | r+s = 35 |
+| Active Response = No | t = 6 | u = 5 | t+u = 11 |
+| Total | r+t = 26 | s+u = 20 | N = 46 |
 
 The estimated paired RD is (35-26)/46 = 0.196. RR is 35/26 = 1.346, and the conditional odds ratio is 15/6 = 2.5.
 

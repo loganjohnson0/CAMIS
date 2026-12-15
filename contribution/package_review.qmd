@@ -58,77 +58,61 @@ Starting with `pairwiseCI`, the [index](https://cran.r-project.org/web/packages/
 
 Now let's go down the checklist to see if there are any red flags for this package.
 
-- Is this package being actively maintained?
+::: {.callout-note collapse="true" title="Is this package being actively maintained?"}
 
-  <p style="color:blue;">
+The last update to this package was 2019-03-11, so over 6 years at the writing of this post. That indicates this probably isn't being actively maintained.
 
-  The last update to this package was 2019-03-11, so over 6 years at the writing of this post. That indicates this probably isn't being actively maintained.
+:::
 
-  </p>
+::: {.callout-note collapse="true" title="Is the author known in the field?"}
 
-- Is the author known in the field?
+Personally, I don't know this author, but it looks like he does work in a biostatistics department at a university, so that is a really good sign. When you are looking at the author you don't need to go super in-depth, but if you don't know who they are it can be good to check their qualifications.
 
-  <p style="color:blue;">
+:::
 
-  Personally, I don't know this author, but it looks like he does work in a biostatistics department at a university, so that is a really good sign. When you are looking at the author you don't need to go super in-depth, but if you don't know who they are it can be good to check their qualifications.
+::: {.callout-note collapse="true" title="Is there more than one author?"}
 
-  </p>
+Yes, it looks like there are two authors here. This can be good to check because it can mean the burden of maintaining the package is shared and the documentation has potentially been peer reviewed.
+:::
 
-  - Is there more than one author?
 
-    <p style="color:blue;">
+::: {.callout-note collapse="true" title="Does the package have adequate documentation?"}
 
-    Yes, it looks like there are two authors here. This can be good to check because it can mean the burden of maintaining the package is shared and the documentation has potentially been peer reviewed.
+This can be hard to determine from just this index page, but the sub-questions can help here.
 
-    </p>
+:::
 
-- Does the package have adequate documentation?
+::: {.callout-note collapse="true" title="Are there references to external peer reviewed papers?"}
 
-  <p style="color:blue;">
+On the index there are no references, but there might be some references on the function level. Really it just means they haven't published a paper about this package.
 
-  This can be hard to determine from just this index page, but the sub-questions can help here.
+:::
 
-  </p>
+::: {.callout-note collapse="true" title="Is there a website / Vignettes?"}
 
-  - Are there references to external peer reviewed papers?
+There isn't a website or vingettes. This means all the documenation will be limited to just the functions, which can be harder to understand.
 
-    <p style="color:blue;">
+:::
 
-    On the index there are no references, but there might be some references on the function level. Really it just means they haven't published a paper about this package.
 
-    </p>
+::: {.callout-note collapse="true" title="Is there a way to report bugs?"}
 
-  - Is there a website / Vignettes?
+There doesn't appear to be a standard way to report bugs. If this package was on github or something similar, I would be able to check any issues there to see if others had similar problems or if the issue was caused by user error and has a quick fix.
 
-    <p style="color:blue;">
+:::
 
-    There isn't a website or vingettes. This means all the documenation will be limited to just the functions, which can be harder to understand.
+::: {.callout-note collapse="true" title="Can the packages handle different edge cases?"}
 
-    </p>
+The description doesn't say anything about handling special cases. But, I did find this package because it can handle ties in the exact case.
 
-- Is there a way to report bugs?
+:::
 
-  <p style="color:blue;">
+::: {.callout-note collapse="true" title="Does the package have a lot of dependencies / unusual dependencies?"}
 
-  There doesn't appear to be a standard way to report bugs. If this package was on github or something similar, I would be able to check any issues there to see if others had similar problems or if the issue was caused by user error and has a quick fix.
+It looks like this package only has two dependencies, `MCPAN` and, interestingly, `coin`, the other package we are looking at.
 
-  </p>
+:::
 
-- Can the packages handle different edge cases?
-
-  <p style="color:blue;">
-
-  The description doesn't say anything about handling special cases. But, I did find this package because it can handle ties in the exact case.
-
-  </p>
-
-- Does the package have a lot of dependencies / unusual dependencies?
-
-  <p style="color:blue;">
-
-  It looks like this package only has two dependencies, `MCPAN` and, interestingly, `coin`, the other package we are looking at.
-
-  </p>
 
 Okay, having gone through all but the final question, I would say I feel not amazing about the package, but if it was my only option I would still try to use it. The author gives me confidence in the package, but other things like documentation and last update date, make me a bit nervous about this package.
 
@@ -138,77 +122,61 @@ Now on to `coin` with the same questions. The [index](https://cran.r-project.org
 
 ![](images/clipboard-1725037014.png)
 
-- Is this package being actively maintained?
+::: {.callout-note collapse="true" title="Is this package being actively maintained?"}
 
-  <p style="color:blue;">
+The last update to this package was 2023-09-27, so more recently than `pairwiseCI`.
 
-  The last update to this package was 2023-09-27, so more recently than `pairwiseCI`.
+:::
 
-  </p>
+::: {.callout-note collapse="true" title="Is the author known in the field?"}
 
-- Is the author known in the field?
+Again, I don't know the author, but he has an R-project.org email, which indicates he is very involved in the R ecosystem and is a very good sign.
 
-  <p style="color:blue;">
+:::
 
-  Again, I don't know the author, but he has an R-project.org email, which indicates he is very involved in the R ecosystem and is a very good sign.
+::: {.callout-note collapse="true" title="Is there more than one author?"}
 
-  </p>
+Yes, there are 5 different authors, so lots of eyes on bugs and documentation.
 
-  - Is there more than one author?
+:::
 
-    <p style="color:blue;">
 
-    Yes, there are 5 different authors, so lots of eyes on bugs and documentation.
+::: {.callout-note collapse="true" title="Does the package have adequate documentation?"}
 
-    </p>
+Again, this can be hard to determine from just this index page, but the sub-questions can help here.
 
-- Does the package have adequate documentation?
+:::
 
-  <p style="color:blue;">
+::: {.callout-note collapse="true" title="Are there references to external peer reviewed papers?"}
 
-  Again, this can be hard to determine from just this index page, but the sub-questions can help here.
+Yes, there is a peer reviewed paper in the description of this package.
+:::
 
-  </p>
+::: {.callout-note collapse="true" title="Is there a website / Vignettes?"}
 
-  - Are there references to external peer reviewed papers?
+While there isn't a website here, there are four different vignettes.
 
-    <p style="color:blue;">
+:::
 
-    Yes, there is a peer reviewed paper in the description of this package.
 
-    </p>
+::: {.callout-note collapse="true" title="Is there a way to report bugs?"}
 
-  - Is there a website / Vignettes?
+Like with the other package, there doesn't appear to be a standard way to report bugs.
 
-    <p style="color:blue;">
+:::
 
-    While there isn't a website here, there are four different vignettes.
+::: {.callout-note collapse="true" title="Can the packages handle different edge cases?"}
 
-    </p>
+Same as above. It doesn't directly said it can handle our edge case, but I know it can.
 
-- Is there a way to report bugs?
+:::
 
-  <p style="color:blue;">
+::: {.callout-note collapse="true" title="Does the package have a lot of dependencies / unusual dependencies?"}
 
-  Like with the other package, there doesn't appear to be a standard way to report bugs.
+While this package has more dependencies, all the dependencies are very standard and do not raise any red flags for me
 
-  </p>
+:::
 
-- Can the packages handle different edge cases?
-
-  <p style="color:blue;">
-
-  Same as above. It doesn't directly said it can handle our edge case, but I know it can.
-
-  </p>
-
-- Does the package have a lot of dependencies / unusual dependencies?
-
-  <p style="color:blue;">
-
-  While this package has more dependencies, all the dependencies are very standard and do not raise any red flags for me
-
-  </p>
 
 Having gone through most the questions, I am fairly confident in saying I want to use `coin` to investigate this method rather than `pairwiseCI`. For almost all the questions `coin` looks slightly better than `pairwiseCI` and really just has a larger accumulation of evidence of quality. But, I haven't answered the last question in my checklist for either these packages. What about community adoption? It can be a bit hard to look at directly, but I tend to use a few different ways.
 

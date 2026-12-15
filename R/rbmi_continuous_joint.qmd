@@ -24,40 +24,42 @@ library(mice) # only used md.pattern()
 ## Reference-based multiple imputation (rbmi)
 
 ### Methodology introduction
+
 Reference-based multiple imputation methods have become popular for handling missing data, as well as for conducting sensitivity analyses, in randomized clinical trials. In the context of a repeatedly measured continuous endpoint assuming a multivariate normal model, [Carpenter et al. (2013)](https://www.tandfonline.com/doi/full/10.1080/10543406.2013.834911) proposed a framework to extend the usual MAR-based MI approach by postulating assumptions about the joint distribution of pre- and post-deviation data. Under this framework, one makes qualitative assumptions about how individuals’ missing outcomes relate to those observed in relevant groups in the trial, based on plausible clinical scenarios. Statistical analysis then proceeds using the method of multiple imputation ([Rubin 1976](https://doi.org/10.1093/biomet/63.3.581), [Rubin 1987]((https://onlinelibrary.wiley.com/doi/book/10.1002/9780470316696))).
 
 In general, multiple imputation of a repeatedly measured continuous outcome can be done via 2 computational routes ([Roger 2022](https://baselbiometrics.github.io/home/docs/talks/20221208/5_JamesRoger%2020121118.pdf)):
 
-  1. Stepwise: split problem into separate imputations of data at each visit
-  
-      + requires monotone missingness, such as missingness due to withdrawal
-    
-      + conditions on the imputed values at previous visit
-    
-      + Bayesian linear regression problem is much simpler with monotone missing, as one can sample directly using conjugate priors
+1.  Stepwise: split problem into separate imputations of data at each visit
 
-  2. One-step approach (joint modelling): Fit a Bayesian full multivariate normal repeated measures model using MCMC and then draw a sample.
+    - requires monotone missingness, such as missingness due to withdrawal
+
+    - conditions on the imputed values at previous visit
+
+    - Bayesian linear regression problem is much simpler with monotone missing, as one can sample directly using conjugate priors
+
+2.  One-step approach (joint modelling): Fit a Bayesian full multivariate normal repeated measures model using MCMC and then draw a sample.
 
 Here, we illustrate reference-based multiple imputation of a continuous outcome measured repeatedly via the so-called one-step approach.
 
 ### rbmi package
+
 The `rbmi` package [Gower-Page et al. (2022)](https://joss.theoj.org/papers/10.21105/joss.04251) will be used for the one-step approach of the reference-based multiple imputation using R. The package implements standard and reference based multiple imputation methods for continuous longitudinal endpoints . In particular, this package supports deterministic conditional mean imputation and jackknifing as described in [Wolbers et al. (2022)](https://onlinelibrary.wiley.com/doi/full/10.1002/pst.2234), convential MI based on Bayesian posterior draws as described in [Carpenter et al. (2013)](https://www.tandfonline.com/doi/full/10.1080/10543406.2013.834911), and bootstrapped maximum likelihood imputation as described in [von Hippel and Bartlett (2021)](https://doi.org/10.1214/20-STS793).
 
-The following standard and reference-based multiple imputation approaches will be illustrated here: 
-    
-  - MAR (Missing At Random)
-    
-  - IR (Copy Increment from Reference)
-    
-  - J2R (Jump to Reference)
-    
-  - CR (Copy Reference)
+The following standard and reference-based multiple imputation approaches will be illustrated here:
 
+- MAR (Missing At Random)
+
+- IR (Copy Increment from Reference)
+
+- J2R (Jump to Reference)
+
+- CR (Copy Reference)
 
 ## Data used
+
 A publicly available example [dataset](https://r-packages.io/datasets/antidepressant_data) from an antidepressant clinical trial of an active drug versus placebo is used. Overall, data of 172 patients is available with 88 patients receiving placebo and 84 receiving active drug. This data is also used in the `rbmi` package [quickstart vignette](https://cran.r-project.org/web/packages/rbmi/vignettes/quickstart.html).
 
-The relevant endpoint is the Hamilton 17-item depression rating scale (HAMD17) which was assessed at baseline and at weeks 1, 2, 4, and 6 (visits 4-7). Study drug discontinuation occurred in 24% (20/84) of subjects from the active drug and 26% (23/88) of subjects from placebo. All data after study drug discontinuation are missing. 
+The relevant endpoint is the Hamilton 17-item depression rating scale (HAMD17) which was assessed at baseline and at weeks 1, 2, 4, and 6 (visits 4-7). Study drug discontinuation occurred in 24% (20/84) of subjects from the active drug and 26% (23/88) of subjects from placebo. All data after study drug discontinuation are missing.
 
 ```{r}
 #| label: create data
@@ -97,10 +99,11 @@ dat |>
   dplyr::summarise(N = n(), MEAN = mean(CHANGE))
 ```
 
-The missingness pattern is show below (1=observed data point (blue), 0=missing data point (red)). The incomplete data is primarily monotone in nature. 128 patients have complete data for all visits (all 1's at each visit). 20, 10 and 13 patients have 1, 2 or 3  monotone missing data, respectively. Further, there is a single additional intermittent missing observation (patient 3618).
+The missingness pattern is show below (1=observed data point (blue), 0=missing data point (red)). The incomplete data is primarily monotone in nature. 128 patients have complete data for all visits (all 1's at each visit). 20, 10 and 13 patients have 1, 2 or 3 monotone missing data, respectively. Further, there is a single additional intermittent missing observation (patient 3618).
 
 ```{r}
-#| label: explore data 2
+#| label: explore-data-2
+
 dat_wide = dat |>
   dplyr::select(PATIENT, VISIT, CHANGE) |>
   pivot_wider(
@@ -117,7 +120,7 @@ dat_wide |>
 
 ## Complete case analysis
 
-A complete case analysis is performed using mixed model for repeated measures (MMRM) with covariates: treatment [THERAPY], gender [GENDER], visit [VISIT] as factors; baseline score [BASVAL] as continuous; and visit-by-treatment [THERAPY * VISIT] interaction, and visit-by-baseline [BASVAL * VISIT] interaction. An unstructured covariance matrix is used.
+A complete case analysis is performed using mixed model for repeated measures (MMRM) with covariates: treatment \[THERAPY\], gender \[GENDER\], visit \[VISIT\] as factors; baseline score \[BASVAL\] as continuous; and visit-by-treatment \[THERAPY \* VISIT\] interaction, and visit-by-baseline \[BASVAL \* VISIT\] interaction. An unstructured covariance matrix is used.
 
 ```{r}
 #| label: mmrm fit
@@ -156,13 +159,14 @@ em_contrast |>
   fmt_number(decimals = 3)
 ```
 
-The treatment difference at visit 7 is of interest, and is estimated to be -2.829 (se=1.117) with 95% CI of [-5.035 to -0.622] (p=0.0123).
-
+The treatment difference at visit 7 is of interest, and is estimated to be -2.829 (se=1.117) with 95% CI of \[-5.035 to -0.622\] (p=0.0123).
 
 ## rbmi: MAR approach
-The code presented here is based on the `rbmi` package  [quickstart vignette](https://cran.r-project.org/web/packages/rbmi/vignettes/quickstart.html).
+
+The code presented here is based on the `rbmi` package [quickstart vignette](https://cran.r-project.org/web/packages/rbmi/vignettes/quickstart.html).
 
 ### Create needed datasets and specify imputation strategy
+
 `rbmi` expects its input dataset to be complete; that is, there must be one row per subject for each visit (note: in clinical trials ADAMs typically do not have this required complete data structure). Missing outcome values should be coded as `NA`, while missing covariate values are not allowed. If the dataset is incomplete, then the `expand_locf()` function can be used to add any missing rows, using LOCF imputation to carry forward the observed baseline covariate values to visits with missing outcomes.
 
 ```{r}
@@ -214,6 +218,7 @@ dat_ice <- dat_ice[-which(dat_ice$PATIENT == 3618), ]
 ```
 
 ### Fit imputation model and draw posterior parameters
+
 The `vars` object using using `set_vars()` defines the names of key variables in the dataset and the covariates included in the imputation model. If you wish to include interaction terms these need to be added in the covariates input.
 
 The `method` object specifies the statistical method used to fit the imputation models and to create imputed datasets.
@@ -270,6 +275,7 @@ MI_10 |>
 ```
 
 ### Analyse imputed datasets
+
 The next step is to run the analysis model on each imputed dataset. This is done by defining an analysis function and then calling the `analyse()` function to apply this function to each imputed dataset. The `ancova()` function provided by the `rbmi` package which fits a separate ANCOVA model for the outcomes from each visit is used.
 
 The `ancova()` function uses the `set_vars()` function which determines the names of the key variables within the data and the covariates (in addition to the treatment group) for which the analysis model will be adjusted.
@@ -309,8 +315,8 @@ poolObj |>
   gt()
 ```
 
-
 ## rbmi: MNAR CR approach
+
 The following changes need to be made in the code above to apply the Copy Reference (CR) approach in `rbmi`. For `dat_ice` the strategy need to be changed to CR. In the `impute()` step the `references` need to be specified. Here we set the reference for the DRUG group to PLACEBO.
 
 ```{r}
@@ -401,6 +407,7 @@ poolObj |>
 ```
 
 ## rbmi: MNAR JR approach
+
 The following changes need to be made in the code above to apply the Jump to Reference (JR) approach in `rbmi`. For `dat_ice` the strategy need to be changed to JR. In the `impute()` step the `references` need to be specified. Here we set the reference for the DRUG group to PLACEBO.
 
 ```{r}
@@ -491,9 +498,8 @@ poolObj |>
   gt()
 ```
 
-
-
 ## rbmi: MNAR CIR approach
+
 The following changes need to be made in the code above to apply the Copy Increments in Reference (CIR) approach in `rbmi`. For `dat_ice` the strategy need to be changed to CIR. In the `impute()` step the `references` need to be specified. Here we set the reference for the DRUG group to PLACEBO.
 
 ```{r}
@@ -584,25 +590,25 @@ poolObj |>
   gt()
 ```
 
-
 ## Summary of results
-In the table we present the results of the different imputation strategies (and with varying number, *M*, of multiple imputation draws). Note that the results can be (slightly) different from the results above due to a possible different seed. The table show the contrast at Visit 7 between DRUG and PLACEBO [DRUG - PLACEBO]:
 
-| Method            | Estimate | SE    | 95% CI           | p-value |
-|-------------------|----------|-------|------------------|---------|
-| Complete Case     | -2.829   | 1.117 | -5.035 to -0.622 | 0.0123  |
-| MI - MAR (M=500)  | -2.833   | 1.120 | -5.046 to -0.620 | 0.0125  |
-| MI - MAR (M=2000) | -2.837   | 1.118 | -5.047 to -0.627 | 0.0122  |
-| MI - MAR (M=5000) | -2.830   | 1.123 | -5.040 to -0.610 | 0.0128  |
-| MI - MNAR CR (M=500)  | -2.377 | 1.119 | -4.588 to -0.167 | 0.0352 |
-| MI - MNAR CR (M=2000) | -2.391 | 1.110 | -4.585 to -0.198 | 0.0328 |
-| MI - MNAR CR (M=5000) | -2.394 | 1.112 | -4.592 to -0.197 | 0.0329 |
-| MI - MNAR JR (M=500)  | -2.169 | 1.134 | -4.411 to 0.072 | 0.0577 |
-| MI - MNAR JR (M=2000) | -2.146 | 1.135 | -4.389 to 0.097 | 0.0606 |
-| MI - MNAR JR (M=5000) | -2.148 | 1.135 | -4.390 to 0.095 | 0.0603 |
-| MI - MNAR CIR (M=500)  | -2.495 | 1.113 | -4.695 to -0.295 | 0.0265 |
-| MI - MNAR CIR (M=2000) | -2.469 | 1.116 | -4.674 to -0.263 | 0.0285 |
-| MI - MNAR CIR (M=5000) | -2.479 | 1.112 | -4.676 to -0.282 | 0.0273 |
+In the table we present the results of the different imputation strategies (and with varying number, *M*, of multiple imputation draws). Note that the results can be (slightly) different from the results above due to a possible different seed. The table show the contrast at Visit 7 between DRUG and PLACEBO \[DRUG - PLACEBO\]:
+
+| Method                 | Estimate | SE    | 95% CI           | p-value |
+|------------------------|----------|-------|------------------|---------|
+| Complete Case          | -2.829   | 1.117 | -5.035 to -0.622 | 0.0123  |
+| MI - MAR (M=500)       | -2.833   | 1.120 | -5.046 to -0.620 | 0.0125  |
+| MI - MAR (M=2000)      | -2.837   | 1.118 | -5.047 to -0.627 | 0.0122  |
+| MI - MAR (M=5000)      | -2.830   | 1.123 | -5.040 to -0.610 | 0.0128  |
+| MI - MNAR CR (M=500)   | -2.377   | 1.119 | -4.588 to -0.167 | 0.0352  |
+| MI - MNAR CR (M=2000)  | -2.391   | 1.110 | -4.585 to -0.198 | 0.0328  |
+| MI - MNAR CR (M=5000)  | -2.394   | 1.112 | -4.592 to -0.197 | 0.0329  |
+| MI - MNAR JR (M=500)   | -2.169   | 1.134 | -4.411 to 0.072  | 0.0577  |
+| MI - MNAR JR (M=2000)  | -2.146   | 1.135 | -4.389 to 0.097  | 0.0606  |
+| MI - MNAR JR (M=5000)  | -2.148   | 1.135 | -4.390 to 0.095  | 0.0603  |
+| MI - MNAR CIR (M=500)  | -2.495   | 1.113 | -4.695 to -0.295 | 0.0265  |
+| MI - MNAR CIR (M=2000) | -2.469   | 1.116 | -4.674 to -0.263 | 0.0285  |
+| MI - MNAR CIR (M=5000) | -2.479   | 1.112 | -4.676 to -0.282 | 0.0273  |
 
 ## Approximate Bayesian
 
@@ -619,12 +625,12 @@ method <- rbmi::method_approxbayes(
 )
 ```
 
-In the table we present the results of the approximate Bayesian approach for a CR imputation strategy. The table show the contrast at Visit 7 between DRUG and PLACEBO [DRUG - PLACEBO]:
+In the table we present the results of the approximate Bayesian approach for a CR imputation strategy. The table show the contrast at Visit 7 between DRUG and PLACEBO \[DRUG - PLACEBO\]:
 
-| Method            | Estimate | SE    | 95% CI           | p-value |
-|-------------------|----------|-------|------------------|---------|
-| MI - MNAR CR (M=500)  | -2.415 | 1.109 | -4.617 to -0.210 | 0.0320 |
-| MI - MNAR CR (M=2000) | -2.403 | 1.112 | -4.600 to -0.205 | 0.0323 |
+| Method                | Estimate | SE    | 95% CI           | p-value |
+|-----------------------|----------|-------|------------------|---------|
+| MI - MNAR CR (M=500)  | -2.415   | 1.109 | -4.617 to -0.210 | 0.0320  |
+| MI - MNAR CR (M=2000) | -2.403   | 1.112 | -4.600 to -0.205 | 0.0323  |
 
 ## Discussion
 
@@ -693,19 +699,18 @@ The following code then performs the analysis and pooling
 mmrm_analyse_mi_function(Impute_Obj = imputeObj)
 ```
 
-In the table we present the results of the Bayesian approach for a CR imputation strategy with an MMRM analysis model. The table show the contrast at Visit 7 between DRUG and PLACEBO [DRUG - PLACEBO]:
+In the table we present the results of the Bayesian approach for a CR imputation strategy with an MMRM analysis model. The table show the contrast at Visit 7 between DRUG and PLACEBO \[DRUG - PLACEBO\]:
 
-| Method            | Estimate | SE    | 95% CI           | p-value |
-|-------------------|----------|-------|------------------|---------|
-| MI - MNAR CR (M=500)  | -2.415 | 1.109 | -4.607 to -0.223 | 0.0310 |
-| MI - MNAR CR (M=2000) | -2.388 | 1.111 | -4.584 to -0.193 | 0.0332 | 
-
+| Method                | Estimate | SE    | 95% CI           | p-value |
+|-----------------------|----------|-------|------------------|---------|
+| MI - MNAR CR (M=500)  | -2.415   | 1.109 | -4.607 to -0.223 | 0.0310  |
+| MI - MNAR CR (M=2000) | -2.388   | 1.111 | -4.584 to -0.193 | 0.0332  |
 
 ## Reference
 
 [Carpenter JR, Roger JH & Kenward MG (2013)](https://doi.org/10.1080/10543406.2013.834911). Analysis of Longitudinal Trials with Protocol Deviation: A Framework for Relevant, Accessible Assumptions, and Inference via MI. *Journal of Biopharmaceutical Statistics* 23: 1352-1371.
 
-[Gower-Page C, Noci A & Wolbers M (2022)](https://doi.org/10.21105/joss.04251). rbmi: A R package for standard and reference-based multiple imputation methods. *Journal of Open Source Software* 7(74): 4251.  
+[Gower-Page C, Noci A & Wolbers M (2022)](https://doi.org/10.21105/joss.04251). rbmi: A R package for standard and reference-based multiple imputation methods. *Journal of Open Source Software* 7(74): 4251.
 
 [rbmi: Reference Based Multiple Imputation](https://cran.r-project.org/web/packages/rbmi/index.html)
 
@@ -717,7 +722,7 @@ In the table we present the results of the Bayesian approach for a CR imputation
 
 [Rubin DB (1987)](https://onlinelibrary.wiley.com/doi/book/10.1002/9780470316696). *Multiple Imputation for Nonresponse in Surveys*. New York: John Wiley & Sons.
 
-[von Hippel PT & Bartlett JW (2021)](https://doi.org/10.1214/20-STS793). Maximum likelihood multiple imputation: Faster imputations and consistent standard errors without posterior draws. *Statistical Science* 36(3): 400–420. 
+[von Hippel PT & Bartlett JW (2021)](https://doi.org/10.1214/20-STS793). Maximum likelihood multiple imputation: Faster imputations and consistent standard errors without posterior draws. *Statistical Science* 36(3): 400–420.
 
 [Wolbers M, Noci A, Delmar P, Gower-Page C, Yiu S & Bartlett JW (2022)](https://onlinelibrary.wiley.com/doi/full/10.1002/pst.2234). Standard and reference-based conditional mean imputation. *Pharmaceutical Statistics* 21(6): 1246-1257.
 
@@ -731,6 +736,4 @@ si <- sessioninfo::session_info(c(
 ))
 si
 ```
-
 :::
-

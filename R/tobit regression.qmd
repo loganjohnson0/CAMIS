@@ -21,7 +21,7 @@ library(VGAM)
 
 ## Tobit model
 
-Censoring occurs when data on the dependent variable is only partially known. For example, in virology, sample results could be below the lower limit of detection (eg, 100 copies/mL) and in such a case we only know that the sample result is <100 copies/mL, but we don't know the exact value.
+Censoring occurs when data on the dependent variable is only partially known. For example, in virology, sample results could be below the lower limit of detection (eg, 100 copies/mL) and in such a case we only know that the sample result is \<100 copies/mL, but we don't know the exact value.
 
 Let $y^{*}$ be the the true underlying latent variable, and $y$ the observed variable. We discuss here censoring on the left:
 
@@ -31,19 +31,13 @@ y =
  y^{*}, & y^{*} > \tau  \\
  \tau, & y^{*} \leq \tau
  \end{cases}       
-$$
-We consider tobit regression with a censored normal distribution. The model equation is
-$$
+$$ We consider tobit regression with a censored normal distribution. The model equation is $$
 y_{i}^{*} = X_{i}\beta + \epsilon_{i} 
-$$
-with $\epsilon_{i} \sim N(0,\sigma^2)$. But we only observe $y = max(\tau, y^{*})$.
-The tobit model uses maximum likelihood estimation (for details see for example Breen, 1996). It is important to note that $\beta$ estimates the effect of $x$ on the latent variable $y^{*}$, and not on the observed value $y$.
-
+$$ with $\epsilon_{i} \sim N(0,\sigma^2)$. But we only observe $y = max(\tau, y^{*})$. The tobit model uses maximum likelihood estimation (for details see for example Breen, 1996). It is important to note that $\beta$ estimates the effect of $x$ on the latent variable $y^{*}$, and not on the observed value $y$.
 
 ## Data used
 
-We assume two equally sized groups (n=10 in each group). The data is censored on the left at a value of $\tau=8.0$.
-In group A 4/10 records are censored, and 1/10 in group B.
+We assume two equally sized groups (n=10 in each group). The data is censored on the left at a value of $\tau=8.0$. In group A 4/10 records are censored, and 1/10 in group B.
 
 ```{r}
 #| label: create data
@@ -97,6 +91,7 @@ round(stats::confint(res_censreg, level = 0.95)[2, ], 3)
 The output provides an estimate of difference between groups A and B (B-A), namely 1.8225 (se=0.8061). The presented p-value is a two-sided p-value based on the Z-test. The output also provides an estimate for $log(\sigma) = 0.5491$. Wald based confidence intervals can be obtained by the `stats::confint` function.
 
 ### survreg
+
 Using the `survreg` function from the `survival` package a tobit model can be fit. For more information, refer to the [survival package](https://cran.r-project.org/web/packages/survival/index.html).
 
 ```{r}
@@ -141,10 +136,10 @@ round(VGAM::confintvglm(res_vglm, level = 0.95)[3, ], 3)
 The output provides an estimate of difference between groups A and B (B-A), namely 1.823 (se=0.794). The presented p-value is a two-sided p-value based on the Z-test. Note that point estimate for the difference (and associated SE) are slightly different from the results obtained by `censReg` and `tobit` due to the difference in estimation procedure used. Wald based confidence intervals can be obtained by the `confintvglm` function. The $(Intercept):2$ in the model output is an estimate for $log(\sigma)$.
 
 ## Discussion
+
 The results from the `censReg::censReg` and `survival::survreg` are similar. The `survival::survreg` allows for easy incorporation with the `emmeans` package (note: be aware that the standard approach with emmeans is based on the t-test and not the Z-test).
 
 The `VGAM::vglm` approach provides slightly different results. This difference comes from the fact that a iteratively reweighted least squares (IRLS) algorithm is used for estimation.
-
 
 ## Reference
 
@@ -153,7 +148,6 @@ Breen, R. (1996). Regression models. SAGE Publications, Inc., https://doi.org/10
 Tobin, James (1958). "Estimation of Relationships for Limited Dependent Variables". Econometrica. 26 (1): 24-36. doi:10.2307/1907382
 
 ::: {.callout-note collapse="true" title="Session Info"}
-
 ```{r}
 #| echo: false
 
@@ -163,5 +157,4 @@ si <- sessioninfo::session_info(c(
 ))
 si
 ```
-
 :::

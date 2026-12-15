@@ -16,7 +16,7 @@ Clustering is a method of segregating unlabeled data or data points into differe
 
 For Example, In the graph given below, we can clearly see that the data points can be grouped into 3 clusters
 
-![](../images/Clustering/clustering_ex.PNG) <br>
+![](../images/Clustering/clustering_ex.PNG)
 
 ## **Type of Clustering Algorithm**
 
@@ -33,7 +33,7 @@ Partitioning methods group data points on the basis of their closeness. The simi
 
 The primary drawback for these algorithms is we need to pre define the number of clusters before allocating the data points to a group.
 
-One of the popular centroid based clustering technique is K means Clustering. <br>
+One of the popular centroid based clustering technique is K means Clustering.
 
 #### **K Means Clustering**
 
@@ -59,7 +59,7 @@ K means is an iterative clustering algorithm that works in these 5 steps:
 
     ![](../images/Clustering/kmeans_5.png)
 
-We will repeat the 4th and 5th steps until no further switching of data points between two clusters for two successive repeats. <br>
+We will repeat the 4th and 5th steps until no further switching of data points between two clusters for two successive repeats.
 
 #### K-Means Clustering in R
 
@@ -112,10 +112,8 @@ head(df1)
 
 ```
 
-<br>
-
 We have separated the CustomerID and Genre from the dataset. The reason for removing these variables from the cluster dataset as Kmeans can handle only numerical variables.\
-To create cluster with categorical or ordinal variable we can use k-Medoid clustering. <br>
+To create cluster with categorical or ordinal variable we can use k-Medoid clustering.
 
 ```{r}
 df1 <- df1[, 4:5]
@@ -134,10 +132,10 @@ To perform k-means clustering in R we can use the built-in kmeans() function, wh
  - nstart (optional): The number of initial configurations. Default value is 1.
 ```
 
--   Centers is the k of K Means. centers = 5 would results in 5 clusters being created. We need to **predefine the k** before the cluster process starts.\
--   iter.max is the number of times the algorithm will repeat the cluster assignment and update the centers / centroids. Iteration stops after this many iterations even if the convergence criterion is not satisfied
--   nstart is the number of times the initial starting points are re-sampled. It means at the initialization of Clusters you need to specify how many clusters you want and the algorithm will randomly find same number of centroids to initialize. nstart gives you an edge to initialize the centroids through re sampling.\
-    For example if total number of cluster is 3 and nstart=25 then it extracts 3 sets of data, 25 times, and for each of these times, the algorithm is run (up to iter.max \# of iterations) and the cost function (total sum of the squares) is evaluated and finally 3 centroids with lowest cost function are chosen to start the clustering process.
+- Centers is the k of K Means. centers = 5 would results in 5 clusters being created. We need to **predefine the k** before the cluster process starts.\
+- iter.max is the number of times the algorithm will repeat the cluster assignment and update the centers / centroids. Iteration stops after this many iterations even if the convergence criterion is not satisfied
+- nstart is the number of times the initial starting points are re-sampled. It means at the initialization of Clusters you need to specify how many clusters you want and the algorithm will randomly find same number of centroids to initialize. nstart gives you an edge to initialize the centroids through re sampling.\
+  For example if total number of cluster is 3 and nstart=25 then it extracts 3 sets of data, 25 times, and for each of these times, the algorithm is run (up to iter.max \# of iterations) and the cost function (total sum of the squares) is evaluated and finally 3 centroids with lowest cost function are chosen to start the clustering process.
 
 To find the best number of clusters/centroids there are two popular methods as shown below.
 
@@ -145,9 +143,9 @@ To find the best number of clusters/centroids there are two popular methods as s
 
 It has two parts as explained below-
 
--   WSS: The Within Sum of Squares (WSS) is the sum of distance between the centroids and every other data points within a cluster. Small WSS indicates that every data point is close to its nearest centroids.
+- WSS: The Within Sum of Squares (WSS) is the sum of distance between the centroids and every other data points within a cluster. Small WSS indicates that every data point is close to its nearest centroids.
 
--   Elbow rule/method: Here we plot out the WSS score against the number of K. Because with the number of K increasing, the WSS will always decrease; however, the magnitude of decrease between each k will be diminishing, and the plot will be a curve which looks like an arm that curled up. In this way, we can find out which point falls on the elbow.
+- Elbow rule/method: Here we plot out the WSS score against the number of K. Because with the number of K increasing, the WSS will always decrease; however, the magnitude of decrease between each k will be diminishing, and the plot will be a curve which looks like an arm that curled up. In this way, we can find out which point falls on the elbow.
 
 ```{r}
 set.seed(1)
