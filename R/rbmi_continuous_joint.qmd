@@ -45,13 +45,13 @@ The `rbmi` package [Gower-Page et al. (2022)](https://joss.theoj.org/papers/10.2
 
 The following standard and reference-based multiple imputation approaches will be illustrated here: 
     
-    * MAR (Missing At Random)
+  - MAR (Missing At Random)
     
-    * CIR (Copy Increment from Reference)
+  - IR (Copy Increment from Reference)
     
-    * J2R (Jump to Reference)
+  - J2R (Jump to Reference)
     
-    * CR (Copy Reference)
+  - CR (Copy Reference)
 
 
 ## Data used

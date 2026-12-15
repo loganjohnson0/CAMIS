@@ -70,19 +70,19 @@ The table below indicates which methods can be produced using each package. Meth
 | **SCAS-cc**                | \-    | \-      | Y       | \-        | \-     | \-    | \-    |
 | **Blaker**                 | \-    | Y       | Y       | Y         | \-     | \-    | \-    |
 
-Most of these packages require just the number of events (numerator number of successes) & total number of subjects (denominator) as an input dataset. The exception is {cardx}, which takes input data as one row per individual.
+Most of these packages require just the number of events (numerator number of successes) & total number of subjects (denominator) as an input dataset. The exception is `cardx`, which takes input data as one row per individual.
 
-**The {cardx} package** includes a separate function for each method. Alternatively, you can use `cardx::ard_categorical_ci(data = act, variables = respn, method ='wilson')` for example. This invokes the code for the selected method but returns an analysis results dataset (ARD) format as the output.
+**The `cardx` package** includes a separate function for each method. Alternatively, you can use `cardx::ard_categorical_ci(data = act, variables = respn, method ='wilson')` for example. This invokes the code for the selected method but returns an analysis results dataset (ARD) format as the output.
 
-**The {PropCIs} package** contains separate functions to produce CIs for various methods, including Blaker's 'exact' method and Mid-P which aren't available in {cardx} but are produced by SAS PROC FREQ. We found results agreed with SAS to the 5th decimal place. For methods given by both {PropCIs} and {cardx}, the results generally aligned to at least the 7th decimal place, but some methods (Wilson & mid-P) are only output with 4 dps.
+**The `PropCIs` package** contains separate functions to produce CIs for various methods, including Blaker's 'exact' method and Mid-P which aren't available in `cardx` but are produced by SAS PROC FREQ. We found results agreed with SAS to the 5th decimal place. For methods given by both `PropCIs` and `cardx`, the results generally aligned to at least the 7th decimal place, but some methods (Wilson & mid-P) are only output with 4 dps.
 
-**The {ratesci} package** includes the `rateci()` function which produces a wide selection of CIs for a proportion - note, the methods for conservative coverage are obtained with the `cc` argument.
+**The `ratesci` package** includes the `rateci()` function which produces a wide selection of CIs for a proportion - note, the methods for conservative coverage are obtained with the `cc` argument.
 
-**The {DescTools} package** has a function `BinomCI()` that produces a variety of methods.
+**The `DescTools` package** has a function `BinomCI()` that produces a variety of methods.
 
-**The {cicalc} package** ... \[TBC\]
+**The `cicalc` package** ... \[TBC\]
 
-**In the {Hmisc} package,** `binconf()` produces CIs using either the Clopper-Pearson, Wilson or Wald method. In this example (x=36 and n=154), the results match the cardx package.
+**In the `Hmisc` package,** `binconf()` produces CIs using either the Clopper-Pearson, Wilson or Wald method. In this example (x=36 and n=154), the results match the cardx package.
 
 ```{=html}
 <!--#
@@ -92,21 +92,21 @@ Documentation reports that the method uses F distribution to compute exact inter
 -->
 ```
 
-**The {RBesT} package** produces CIs using the Clopper-Pearson method with the `BinaryExactCI()` function. (Prior to version 1.8-0, the function produced erroneous results for boundary cases where x = 0 or x = N).
+**The `RBesT` package** produces CIs using the Clopper-Pearson method with the `BinaryExactCI()` function. (Prior to version 1.8-0, the function produced erroneous results for boundary cases where x = 0 or x = N).
 
-Another package producing many of the above intervals is **{contingencytables}**, but the format of its output objects is not very easy to work with.
+Another package producing many of the above intervals is **`contingencytables`**, but the format of its output objects is not very easy to work with.
 
 # Methods for Calculating Confidence Intervals for a single proportion using R
 
 For more technical derivation and characteristics of each of the methods listed below, see the corresponding [SAS page](https://psiaims.github.io/CAMIS/SAS/ci_for_prop.html).
 
-Most of the methods are demonstrated below using the {cardx} package.
+Most of the methods are demonstrated below using the `cardx` package.
 
 ## Clopper-Pearson (Exact or binomial CI) Method
 
 The Clopper-Pearson 'Exact' CI is one of the most popular methods - it is often a preferred 'safe option' to avoid the known deficiencies of the Wald method and guarantee coverage of at least the nominal confidence level, but it can be excessively conservative (too wide an interval compared to the interval containing the true population proportion 95% of the time).
 
-The {cardx} package calculates the Clopper-Pearson interval by calling the `stats::binom.test()` function.
+The `cardx` package calculates the Clopper-Pearson interval by calling the `stats::binom.test()` function.
 
 ```{r}
 cardx::proportion_ci_clopper_pearson(act2, conf.level = 0.95) |>
@@ -156,7 +156,7 @@ cardx::proportion_ci_wilson(act2, conf.level = 0.95, correct = FALSE) |>
   select(-(statistic:parameter))
 ```
 
-A recent improvement to the Wilson Score method introduces a skewness correction in order to address the asymmetric one-sided coverage probabilities[@laud2017]. The resulting Skewness Corrected Asymptotic Score (SCAS) method can be obtained from the {ratesci} package. Note in this example the interval is shifted downwards by about 0.0015.
+A recent improvement to the Wilson Score method introduces a skewness correction in order to address the asymmetric one-sided coverage probabilities[@laud2017]. The resulting Skewness Corrected Asymptotic Score (SCAS) method can be obtained from the `ratesci` package. Note in this example the interval is shifted downwards by about 0.0015.
 
 ```{r}
 ratesci::rateci(x = 36, n = 154)$scas |>
@@ -165,7 +165,7 @@ ratesci::rateci(x = 36, n = 154)$scas |>
 
 ## Agresti-Coull Method
 
-The {cardx} package calculates the Agresti-Coull method using the equation from the published method by Alan Agresti & Brent Coull based on adding 2 successes and 2 failures before computing the wald CI. The CI is truncated, when it overshoots the boundary (\<0 or \>1).
+The `cardx` package calculates the Agresti-Coull method using the equation from the published method by Alan Agresti & Brent Coull based on adding 2 successes and 2 failures before computing the wald CI. The CI is truncated, when it overshoots the boundary (\<0 or \>1).
 
 ```{r}
 # cardx package agresti_coull method
@@ -185,7 +185,7 @@ cardx::proportion_ci_jeffreys(act2, conf.level = 0.95) |>
 
 ## Binomial based mid-P Method
 
-The table below (from {ratesci}) includes two versions of the mid-P interval, one derived iteratively from binomial tail proportions and another from quantiles of a beta distribution. These have been claimed to be equivalent[@brown2001], but it seems they are not quite identical - the beta version is very close to the Jeffreys interval. The first version closely matches with the result (0.17200131, 0.30545883) from SAS PROC FREQ:
+The table below (from `ratesci`) includes two versions of the mid-P interval, one derived iteratively from binomial tail proportions and another from quantiles of a beta distribution. These have been claimed to be equivalent[@brown2001], but it seems they are not quite identical - the beta version is very close to the Jeffreys interval. The first version closely matches with the result (0.17200131, 0.30545883) from SAS PROC FREQ:
 
 ```{r}
 ratesci::rateci(x = 36, n = 154, precis = 10)$estimates[,,1] |>
@@ -193,7 +193,7 @@ ratesci::rateci(x = 36, n = 154, precis = 10)$estimates[,,1] |>
 
 ```
 
-The mid-P result from {DescTools} doesn't quite match with either of the above results, beyond the 4th decimal place, even with increased precision using the `tol` argument (which according to the documentation only affects the Blaker method). The documentation indicates that the mid-P interval is derived from the F-distribution, which suggests there are actually 3 slightly different versions of 'mid-P'.
+The mid-P result from `DescTools` doesn't quite match with either of the above results, beyond the 4th decimal place, even with increased precision using the `tol` argument (which according to the documentation only affects the Blaker method). The documentation indicates that the mid-P interval is derived from the F-distribution, which suggests there are actually 3 slightly different versions of 'mid-P'.
 
 ```{r}
 DescTools::BinomCI(x = 36, n = 154, 
@@ -211,7 +211,7 @@ PropCIs::midPci(x = 36, n = 154, conf.level = 0.95)
 
 ## Blaker Method
 
-The Blaker 'exact' CI matching SAS output (to at least 7 dps) may be obtained as follows from {ratesci}, or from the dedicated {BlakerCI} package. Output from `DescTools::BinomCI` and `PropCIs::blakerci()` is less precise, matching only to 4 decimal places.
+The Blaker 'exact' CI matching SAS output (to at least 7 dps) may be obtained as follows from `ratesci`, or from the dedicated `BlakerCI` package. Output from `DescTools::BinomCI` and `PropCIs::blakerci()` is less precise, matching only to 4 decimal places.
 
 ```{r}
 options(digits=8)
@@ -224,7 +224,7 @@ ratesci::rateci(36, 154, cc = TRUE)$blaker |>
 
 Continuity adjustments (at a magnitude of $\gamma / N$ where conventionally $\gamma = 0.5$ but smaller values may be used) can be applied to the Wald, Wilson and SCAS formulae.
 
-Here is an example of the adjusted Wilson interval from {cardx}:
+Here is an example of the adjusted Wilson interval from `cardx`:
 
 ```{r}
 # cardx package Wilson method with continuity correction
@@ -246,7 +246,7 @@ ratesci::rateci(x = 36, n = 154, cc = 0.5)$estimates |>
 
 The consistency of CIs for a proportion with a hypothesis test depends on what test is specified. Some confidence interval methods are derived by inverting a test, and therefore guarantee consistency. This includes Clopper Pearson (exact binomial test from `prop.test()`), Wilson Score (asymptotic binomial test from `binom.test()` using the standard error estimated under the null hypothesis), and mid-P (exact test with mid-P adjustment, e.g. from `exactci::binom.exact(..., midp = TRUE)`), although given the observations above, it would be important to select the right version of the mid-P interval. For the SCAS method, the CI is consistent with a skewness-corrected version of the asymptotic test (output by the `ratesci::scoreci()` function).
 
-The output from some of the {cardx} functions (e.g. `proportion_ci_wilson()`) and `proportion_ci_clopperpearson()` includes a p-value, which is not mentioned in the package documentation. It is a test against a null hypothesis of p=0.5, which is the default value used by the underlying `binom.test` and `prop.test` functions. If a test against a specified value of p was required, then those underlying functions should be used to obtain the p-value, as there is no facility to select a different null value in the {cardx} functions.
+The output from some of the `cardx` functions (e.g. `proportion_ci_wilson()`) and `proportion_ci_clopperpearson()` includes a p-value, which is not mentioned in the package documentation. It is a test against a null hypothesis of p=0.5, which is the default value used by the underlying `binom.test` and `prop.test` functions. If a test against a specified value of p was required, then those underlying functions should be used to obtain the p-value, as there is no facility to select a different null value in the `cardx` functions.
 
 # Stratified Score methods
 

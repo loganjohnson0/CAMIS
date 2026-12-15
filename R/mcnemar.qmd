@@ -14,7 +14,7 @@ freq_tbl <- table("age12" = colds$age12, "age14" = colds$age14)
 freq_tbl
 ```
 
-## Example Code using {stats}
+## Example Code using `stats`
 
 McNemar's test can also be performed using `stats::mcnemar.test` as shown below, using the same table `X` as in the previous section.
 
@@ -28,7 +28,7 @@ The other possible input to `mcnemar.test` is `correct =` which is a true/false 
 stats::mcnemar.test(freq_tbl, correct = FALSE)
 ```
 
-## Example Code using {coin}
+## Example Code using `coin`
 
 McNemar test is calculated [without continuity correction]{.underline} which corresponds to SAS FREQ procedure (see [R v SAS McNemar's test](https://psiaims.github.io/CAMIS/Comp/r-sas_mcnemar.html) for more details).
 
@@ -49,7 +49,7 @@ coin::mh_test(freq_tbl, distribution = "exact")
 
 ```
 
-#### Calculating Confidence Intervals with {vcd}
+#### Calculating Confidence Intervals with `vcd`
 
 It is common when calculating McNemar, to also want to check the level agreement between the two rates. To do this we use Cohen's Kappa and its associated confidence intervals. To do this, we use the `vcd` package as follows:
 
@@ -62,11 +62,11 @@ confint(cohen_kappa, level = 0.95)
 
 #### Using the `epibasix::mcnemar` function
 
-Another package that is sometimes used to calculate McNemar is {epibasix}. *This package isn't recommended by CAMIS*. It was found that the author is no longer maintaining the package and there was no documentation available for certain methods used. Therefore, the use of the {epibasix} package is advised against and other packages may be more suitable.
+Another package that is sometimes used to calculate McNemar is `epibasix`. *This package isn't recommended by CAMIS*. It was found that the author is no longer maintaining the package and there was no documentation available for certain methods used. Therefore, the use of the `epibasix` package is advised against and other packages may be more suitable.
 
 #### Results
 
-`stats::mcnemar.test` and `coin::mh_test` are both sutiable options for calculating McNemar. The {coin} package also has a variety of other marginal homogeneity test, for more information [see here](https://psiaims.github.io/CAMIS/R/marginal_homogeneity_tests.html). `stats::mcnemar.test` uses a continuity correction as default but does allow for this to be removed. This function does not output any other coefficients for agreement or proportions but (if required) these can be achieved within other functions or packages in R.
+`stats::mcnemar.test` and `coin::mh_test` are both sutiable options for calculating McNemar. The `coin` package also has a variety of other marginal homogeneity test, for more information [see here](https://psiaims.github.io/CAMIS/R/marginal_homogeneity_tests.html). `stats::mcnemar.test` uses a continuity correction as default but does allow for this to be removed. This function does not output any other coefficients for agreement or proportions but (if required) these can be achieved within other functions or packages in R.
 
 ## Reference
 

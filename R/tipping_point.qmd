@@ -453,7 +453,7 @@ perform_tipp_analysis <- function(delta_control, delta_intervention) {
 
 Now, let's apply this function to the antidepressant data as follows:
 
-**Note:** here we are adding some parallelisation using {furrr} to speed things up.
+**Note:** here we are adding some parallelisation using `furrr` to speed things up.
 
 ```{r}
 #| label: MAR_v1_tipping_point_analysis

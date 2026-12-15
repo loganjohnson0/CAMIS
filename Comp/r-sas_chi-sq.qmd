@@ -311,7 +311,7 @@ Alternatively, SAS also produces the adjusted chi-square value by default. It is
 
 # Egon Pearson 'N-1' Chi-Squared Test
 
-The 'N-1' corrected $\chi^2$ test for association in a 2x2 table (for matching a Miettinen-Nurminen confidence interval) is not available in SAS PROC FREQ, but can be obtained from the `%SCORECI` macro (see [this page](https://psiaims.github.io/CAMIS/SAS/ci_for_2indep_prop.html) for details). It is also produced by the corresponding {ratesci} package for R (and in the form of a z-statistic from `gsDesign::testBinomial(..., adj=1)`).
+The 'N-1' corrected $\chi^2$ test for association in a 2x2 table (for matching a Miettinen-Nurminen confidence interval) is not available in SAS PROC FREQ, but can be obtained from the `%SCORECI` macro (see [this page](https://psiaims.github.io/CAMIS/SAS/ci_for_2indep_prop.html) for details). It is also produced by the corresponding `ratesci` package for R (and in the form of a z-statistic from `gsDesign::testBinomial(..., adj=1)`).
 
 # Fisher's Exact Test
 

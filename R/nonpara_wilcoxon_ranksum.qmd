@@ -24,11 +24,11 @@ A tie in the data exists when an observation in group A, has the same result as 
 
 There are three main implementations of the Wilcoxon rank sum test in R.
 
--   [stats::wilcox.test()](https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/wilcox.test)
+- [stats::wilcox.test()](https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/wilcox.test)
 
--   [coin::wilcox_test()](https://cran.r-project.org/web/packages/coin/coin.pdf)
+- [coin::wilcox_test()](https://cran.r-project.org/web/packages/coin/coin.pdf)
 
--   [asht::wmwTest()](https://cran.r-project.org/web/packages/asht/asht.pdf)
+- [asht::wmwTest()](https://cran.r-project.org/web/packages/asht/asht.pdf)
 
 The `stats` package implements various classic statistical tests, including Wilcoxon rank sum test. Although this is arguably the most commonly applied package, this one does not account for any ties in the data. To account for ties in the data, the `coin` or `asht` package should be used.
 
@@ -162,7 +162,6 @@ coin::wilcox_test(
 )
 ```
 
-
 For doing an approximative (Monte Carlo) (with 500 and 500000 samples) the following code can be used.
 
 ```{r}
@@ -182,12 +181,11 @@ coin::wilcox_test(
 
 <!-- *Note:* the distribution argument only effects the p-value and estimate of difference in location. In contrast, `coin` consistently calculated the exact Hodges-Lehmann confidence intervals. -->
 
-
 ## asht::wmwTest()
 
-The `asht::wmwTest()` function calculates the Wilcoxon-Mann-Whitney test (normal approximation, exact complete enumeration, and exact Monte Carlo implementation) together with confidence intervals on the Mann-Whitney parameter, Pr[X<Y] + 0.5 Pr[X=Y].
+The `asht::wmwTest()` function calculates the Wilcoxon-Mann-Whitney test (normal approximation, exact complete enumeration, and exact Monte Carlo implementation) together with confidence intervals on the Mann-Whitney parameter, Pr\[X\<Y\] + 0.5 Pr\[X=Y\].
 
-By default, the function returns the normal approximation using a continuity correction when $combination(m+n, m)>5000$, where $m$ and $n$ are the sample sizes in the two groups, respectively. Otherwise by default (thus for small sample sizes), the exact Wilcoxon rank sum test is performed. The `correct` argument is available to turn-off the continuity correction. The `alternative` argument is available for one-sided testing. By default, the 95% confidence interval is calculated for the Mann-Whitney parameter (use argument `conf.int` and `conf.level` to change these defaults.). Details on the calculation of the confidence interval are provided in Newcombe (2006) \[Newcombe, Robert G. (2006). Confidence intervals for an effect size measure based on the Mann-Whitney statistic. Part 2: asymptotic methods and evaluation. Statistics in medicine 25(4): 559-573\].
+By default, the function returns the normal approximation using a continuity correction when $combination(m+n, m)>5000$, where $m$ and $n$ are the sample sizes in the two groups, respectively. Otherwise by default (thus for small sample sizes), the exact Wilcoxon rank sum test is performed. The `correct` argument is available to turn-off the continuity correction. The `alternative` argument is available for one-sided testing. By default, the 95% confidence interval is calculated for the Mann-Whitney parameter (use argument `conf.int` and `conf.level` to change these defaults.). Details on the calculation of the confidence interval are provided in @newcombe2006.
 
 ```{r}
 asht::wmwTest(bw_s, bw_ns)
@@ -204,10 +202,9 @@ asht::wmwTest(
 )
 ```
 
-
 ## Useful References
 
--   [Methods and Formulae](https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/nonparametrics/how-to/1-sample-wilcoxon/methods-and-formulas/methods-and-formulas)
--   [Mann Whitney is not about medians in general](https://github.com/adrianolszewski/Mann-Whitney-is-not-about-medians-in-general/blob/main/Mann_Whitney_Wilcoxon_fails_as_test_of_medians_literature.md)
--   [Relationship between walsh averages and WRS](https://stats.stackexchange.com/questions/215889/prove-the-relationship-between-walsh-averages-and-wilcoxon-signed-rank-test)
--   [Hodges Lehmann Problems](https://aakinshin.net/posts/r-hodges-lehmann-problems)
+- [Methods and Formulae](https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/nonparametrics/how-to/1-sample-wilcoxon/methods-and-formulas/methods-and-formulas)
+- [Mann Whitney is not about medians in general](https://github.com/adrianolszewski/Mann-Whitney-is-not-about-medians-in-general/blob/main/Mann_Whitney_Wilcoxon_fails_as_test_of_medians_literature.md)
+- [Relationship between walsh averages and WRS](https://stats.stackexchange.com/questions/215889/prove-the-relationship-between-walsh-averages-and-wilcoxon-signed-rank-test)
+- [Hodges Lehmann Problems](https://aakinshin.net/posts/r-hodges-lehmann-problems)

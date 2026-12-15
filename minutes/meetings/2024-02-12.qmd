@@ -54,7 +54,7 @@ knitr::kable(
 
 -   Volunteers requested for:
 
-    -   Openstatsware Bayesian MMRM  {brms.mmrm} package input :  Christine/Orla
+    -   Openstatsware Bayesian MMRM  `brms.mmrm` package input :  Christine/Orla
 
     -   MMRM - Volunteer please to look at Proc Mixed vs Proc GLIMMIX for the SAS/mmrm.qmd file (Stephen McCawille & Leon Shi may be able to look at this in future ).
 

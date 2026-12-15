@@ -226,7 +226,6 @@ run;
 knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRDCI_ExactAM.png")
 ```
 
-
 ``` sas
 *** MN and SCAS methods from %SCORECI macro;
 *** First manipulate the data to a form for input to the macro;
@@ -411,6 +410,7 @@ knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRRCI_ExactAM.png"
          contrast = RR, 
          converge = 1E-4);
 ```
+
 Selected relevant parts of the `%SCORECI` output are shown below.
 
 ```{r}
@@ -478,6 +478,7 @@ knitr::include_graphics("../images/ci_for_prop/binomial_2sampleORCI_Exact.png")
          contrast = OR, 
          converge = 1E-4);
 ```
+
 Selected relevant parts of the `%SCORECI` output are shown below.
 
 ```{r}
@@ -486,6 +487,5 @@ Selected relevant parts of the `%SCORECI` output are shown below.
 #| out-width: 75% 
 knitr::include_graphics("../images/ci_for_prop/binomial_2sampleORCI_scoreci.png")
 ```
-
 
 # References

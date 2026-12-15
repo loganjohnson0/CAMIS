@@ -19,7 +19,7 @@ website:
             href: publication/white_paper.qmd
           - text: "Conferences"
             icon: "easel3-fill"
-            href: publication/conference.qmd
+            href: /publication/conference.qmd
           - text: "Academic Projects"
             icon: "mortarboard-fill"
             href: publication/dissertation.qmd
@@ -40,7 +40,7 @@ website:
             href: contribution/contribution.qmd
           - text: "Get Started with a New R Package"
             icon: "box-fill"
-            href: contribution/package_review.qmd
+            href: /contribution/package_review.qmd
     tools:
     - icon: github
       text: "Source Code"

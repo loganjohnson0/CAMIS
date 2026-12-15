@@ -18,7 +18,7 @@ Suppose we have two treatments (A and B), we want to calculate the difference in
 
 This page is a placeholder whilst further content is being developed.
 
-Package to use for EAIR CIs {ratesci}. For more information see [here](https://petelaud.github.io/ratesci/)
+Package to use for EAIR CIs `ratesci`. For more information see [here](https://petelaud.github.io/ratesci/)
 
 ```         
 NOTE that: skew = FALSE indicates no skewness correction which gives us the miettinen-nurminen method 

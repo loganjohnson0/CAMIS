@@ -12,7 +12,7 @@ library(coin)
 
 The Hodges-Lehman estimator (Hodges and Lehmann 1962) provides a point estimate which is associated with the Wilcoxon rank sum statistics based on location shift. This is typically used for the 2-sample comparison with small sample size. Note: The Hodges-Lehman estimates the median of the difference and not the difference of the medians. The corresponding distribution-free confidence interval is also based on the Wilcoxon rank sum statistics (Moses).
 
-There are several packages covering this functionality. However, we will focus on the wilcox.test function implemented in R base. The {coin} package provides further resources to derive various types of confidence intervals for the pairwise comparison case. This package is very flexible and uses the functions of related packages.
+There are several packages covering this functionality. However, we will focus on the wilcox.test function implemented in R base. The `coin` package provides further resources to derive various types of confidence intervals for the pairwise comparison case. This package is very flexible and uses the functions of related packages.
 
 *Hodges, J. L. and Lehmann, E. L. (1962) Rank methods for combination of independent experiments in analysis of variance. Annals of Mathematical Statistics, 33, 482-4.*
 
@@ -35,7 +35,7 @@ all$treat <- treat
 
 # Hodges-Lehmann estimate (and confidence interval)
 
-## {base}
+## `base`
 
 The base function provides the Hodges-Lehmann estimate and the Moses confidence interval. The function will provide warnings in case of ties in the data and will not provide the exact confidence interval.
 
@@ -55,7 +55,7 @@ wt$conf.int
 stats::wilcox.test(all$value ~ all$treat, exact = TRUE, conf.int = TRUE)
 ```
 
-## {coin}
+## `coin`
 
 ```{r}
 coin::wilcox_test(value ~ as.factor(treat), data = all, conf.int = TRUE)

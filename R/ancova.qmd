@@ -99,7 +99,7 @@ model_table |>
 ### Sums of Squares Tables {.unnumbered}
 
 #### Type I
-This can be calculated using, the base R {stats} package or the {rstatix} package. Both give the same result.
+This can be calculated using, the base R `stats` package or the `rstatix` package. Both give the same result.
 
 ##### stats
 
@@ -118,7 +118,7 @@ df_sas |>
 
 #### Type II
 
-This can be calculated using the {car} package or the {rstatix} package. Both give the same result.
+This can be calculated using the `car` package or the `rstatix` package. Both give the same result.
 
 ##### car
 
@@ -137,7 +137,7 @@ df_sas |>
 
 #### Type III
 
-This can be calculated using the base R {stats} package, the {car} package or the {rstatix} package. All give the same result.
+This can be calculated using the base R `stats` package, the `car` package or the `rstatix` package. All give the same result.
 
 Note: Calculating type III sums of squares in R is a bit tricky, because the multi-way ANOVA model is over-paramerterised. So when running the linear model we need to select a design matrix that sums to zero. In R those options will be either `"contr.sum"` or `"contr.poly"`
 
