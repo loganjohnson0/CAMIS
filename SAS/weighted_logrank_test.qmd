@@ -85,7 +85,7 @@ run;
 #| echo: false
 #| fig-align: center
 #| out-width: 40%
-knitr::include_graphics("../images/weighted_log_rank/peto peto.png")
+knitr::include_graphics("../images/weighted_log_rank/peto_peto.png")
 ```
 
 ### b). Modified Peto Peto
@@ -104,7 +104,7 @@ run;
 #| echo: false
 #| fig-align: center
 #| out-width: 40%
-knitr::include_graphics("../images/weighted_log_rank/Modified Peto Peto.png")
+knitr::include_graphics("../images/weighted_log_rank/modified_peto_peto.png")
 ```
 
 ### c). Tarone-Ware.
@@ -142,7 +142,7 @@ run;
 #| echo: false
 #| fig-align: center
 #| out-width: 40%
-knitr::include_graphics("../images/weighted_log_rank/gehan wilcoxon.png")
+knitr::include_graphics("../images/weighted_log_rank/gehan_wilcoxon.png")
 ```
 
 ### e). Fleming-Harrington
@@ -268,7 +268,7 @@ Note: Do not edit the SAS macro. Run this code below the SAS macro:
 #| echo: false
 #| fig-align: center
 #| out-width: 75%
-knitr::include_graphics("../images/weighted_log_rank/Max-comb plot.png")
+knitr::include_graphics("../images/weighted_log_rank/max-comb_plot.png")
 ```
 
 ```{r}
@@ -276,7 +276,7 @@ knitr::include_graphics("../images/weighted_log_rank/Max-comb plot.png")
 #| echo: false
 #| fig-align: center
 #| out-width: 60%
-knitr::include_graphics("../images/weighted_log_rank/MaxC test stat.png")
+knitr::include_graphics("../images/weighted_log_rank/maxc_test_stat.png")
 ```
 
 ### ii). Stratified Max-Combo.
@@ -312,7 +312,7 @@ proc lifetest data=one;
 #| echo: false
 #| fig-align: center
 #| out-width: 75%
-knitr::include_graphics("../images/weighted_log_rank/stratified Max Combo.png")
+knitr::include_graphics("../images/weighted_log_rank/stratified_max_combo.png")
 ```
 
 ```{r}
@@ -320,7 +320,7 @@ knitr::include_graphics("../images/weighted_log_rank/stratified Max Combo.png")
 #| echo: false
 #| fig-align: center
 #| out-width: 30%
-knitr::include_graphics("../images/weighted_log_rank/stratifed MaxC test stat.png")
+knitr::include_graphics("../images/weighted_log_rank/stratifed_maxc_test_stat.png")
 ```
 
 To change the choice of weight, modify the `weight =` list in the macro to any desired ($\rho,\gamma$) pairs. The macro supports combined multiple weights `weights = %str(0,0 1,0 0,1 1,1)` by default. These correspond to the Fleming–Harrington class $G(\rho,\gamma)$, where:
@@ -346,7 +346,7 @@ To change the choice of weight, modify the `weight =` list in the macro to any d
 #| echo: false
 #| fig-align: center
 #| out-width: 30%
-knitr::include_graphics("../images/weighted_log_rank/weight choice.png")
+knitr::include_graphics("../images/weighted_log_rank/weight_choice.png")
 ```
 
 # 3. Summary Results for Weighted Log-rank.

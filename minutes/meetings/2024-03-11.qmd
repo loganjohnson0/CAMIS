@@ -1,6 +1,6 @@
 ---
 title: "How to select packages, Content & Conferences"
-date: "11 Mar 2024"
+date: 2024-03-11
 categories:
   - 2024
 output:

@@ -2,7 +2,8 @@
 title: "R/SAS Chi-Squared and Fisher's Exact Comparison"
 ---
 
-```{r setup}
+```{r}
+#| label: setup
 #| include: false
 knitr::opts_chunk$set(echo = TRUE)
 ```
@@ -45,7 +46,8 @@ Pearson's chi-square statistic, the continuity-adjusted chi-square statistic, de
 
 ## R packages
 
-```{r load-packages}
+```{r}
+#| label: load-packages
 #| output: false
 #| message: false
 

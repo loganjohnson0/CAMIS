@@ -2,6 +2,7 @@ project:
   type: website
   pre-render: "utils/quarto_check_pkg_dependencies.R"
 
+
 website:
   favicon: "images/logo.png"
   site-url: "https://psiaims.github.io/CAMIS/"
@@ -59,5 +60,7 @@ format:
 
 execute:
   freeze: auto
+
+quarto-required: "^2"
 
 editor: visual

@@ -54,5 +54,4 @@ b3 = round(regression$coefficients[4], 4)
 
 From the coefficients table b0,b1,b2,b3 are estimated as b0=`r b0` b1=`r b1` b2=`r b2` b3=`r b3`
 
-
 The resulting regression model for height, age and gender based on the available data is $height= `r b0` + `r b1`\times female + `r b2`\times age `r b3`\times fem\_age$

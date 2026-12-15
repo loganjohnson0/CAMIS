@@ -1,6 +1,6 @@
 ---
 title: "Website structure update, Team list, Conferences"
-date: "12 Feb 2024"
+date: 2024-02-12
 categories:
   - 2024
 output:

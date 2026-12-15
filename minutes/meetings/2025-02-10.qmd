@@ -1,6 +1,6 @@
 ---
 title: "General meeting updates"
-date: "10 Feb 2025"
+date: 2025-02-10
 categories:
   - 2025
 output:

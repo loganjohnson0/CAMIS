@@ -151,7 +151,7 @@ run;
 #| echo: false
 #| fig-align: center
 #| out-width: 75%
-knitr::include_graphics("../images/survival_aft/R_vs_SAS_Picture 1.png")
+knitr::include_graphics("../images/survival_aft/r_vs_sas_picture_1.png")
 ```
 
 ```{r}
@@ -159,7 +159,7 @@ knitr::include_graphics("../images/survival_aft/R_vs_SAS_Picture 1.png")
 #| echo: false
 #| fig-align: center
 #| out-width: 75%
-knitr::include_graphics("../images/survival_aft/R_vs_SAS_Picture 2.png")
+knitr::include_graphics("../images/survival_aft/r_vs_sas_picture_2.png")
 ```
 
 ``` sas
@@ -175,7 +175,7 @@ run;
 #| echo: false
 #| fig-align: center
 #| out-width: 75%
-knitr::include_graphics("../images/survival_aft/R_vs_SAS_Picture 3.png")
+knitr::include_graphics("../images/survival_aft/r_vs_sas_picture_3.png")
 ```
 
 # AFT using Log-Normal Distribution
@@ -265,7 +265,7 @@ run;
 #| echo: false
 #| fig-align: center
 #| out-width: 75%
-knitr::include_graphics("../images/survival_aft/R_vs_SAS_Picture 4.png")
+knitr::include_graphics("../images/survival_aft/r_vs_sas_picture_4.png")
 ```
 
 ```{r}
@@ -273,7 +273,7 @@ knitr::include_graphics("../images/survival_aft/R_vs_SAS_Picture 4.png")
 #| echo: false
 #| fig-align: center
 #| out-width: 75%
-knitr::include_graphics("../images/survival_aft/R_vs_SAS_Picture 5.png")
+knitr::include_graphics("../images/survival_aft/r_vs_sas_picture_5.png")
 ```
 
 ``` sas
@@ -288,7 +288,7 @@ run;
 #| echo: false
 #| fig-align: center
 #| out-width: 75%
-knitr::include_graphics("../images/survival_aft/R_vs_SAS_Picture 6.png")
+knitr::include_graphics("../images/survival_aft/r_vs_sas_picture_6.png")
 ```
 
 # AFT using Log-Logistic Distribution
@@ -375,7 +375,7 @@ run;
 #| echo: false
 #| fig-align: center
 #| out-width: 75%
-knitr::include_graphics("../images/survival_aft/R_vs_SAS_Picture 7.png")
+knitr::include_graphics("../images/survival_aft/r_vs_sas_picture_7.png")
 ```
 
 ```{r}
@@ -383,7 +383,7 @@ knitr::include_graphics("../images/survival_aft/R_vs_SAS_Picture 7.png")
 #| echo: false
 #| fig-align: center
 #| out-width: 75%
-knitr::include_graphics("../images/survival_aft/R_vs_SAS_Picture 8.png")
+knitr::include_graphics("../images/survival_aft/r_vs_sas_picture_8.png")
 ```
 
 ``` sas
@@ -398,7 +398,7 @@ run;
 #| echo: false
 #| fig-align: center
 #| out-width: 75%
-knitr::include_graphics("../images/survival_aft/R_vs_SAS_Picture 9.png")
+knitr::include_graphics("../images/survival_aft/r_vs_sas_picture_9.png")
 ```
 
 # Conclusions

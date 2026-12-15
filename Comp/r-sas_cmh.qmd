@@ -17,7 +17,8 @@ library(tidyr)
 
 The CMH procedure tests for conditional independence in partial contingency tables for a 2 x 2 x K design. However, it can be generalized to tables of X x Y x K dimensions.
 
-```{r, fig.width=10}
+```{r}
+#| fig-width: 10
 #| fig-align: center
 knitr::include_graphics('../images/cmh/img.png')
 ```

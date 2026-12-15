@@ -1,6 +1,6 @@
 ---
 title: "2026 content & conferences updates" 
-date: "11 May 2026" 
+date: 2026-05-11
 categories:   
   - 2026 
 output:   

@@ -1,6 +1,6 @@
 ---
 title: "New Blog, CI content & Log-normal t-test updates " 
-date: "13 July 2026" 
+date: 2026-07-13
 categories:   
   - 2026 
 output:   

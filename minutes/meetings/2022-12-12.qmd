@@ -1,6 +1,6 @@
 ---
 title: "Restart Meeting"
-date: "12Dec2022"
+date: 2022-12-12
 categories:
   - 2022
 output:
@@ -32,10 +32,10 @@ Please consider which areas of the project you would like to be involved with: \
 
 # Repository roadmap : Lyn
 
--   Sample website & templates – mid January 2022
--   Feedback on website/templates – EOB Feb 2022
--   Revisions – March 2022
--   Launch – April 2022
+- Sample website & templates – mid January 2022
+- Feedback on website/templates – EOB Feb 2022
+- Revisions – March 2022
+- Launch – April 2022
 
 # White paper status update: Min-Hua
 
@@ -47,10 +47,10 @@ Need to identify who were the previous stream leads to check with them we can pu
 
 # Questions/ AOB - All
 
--   Future meeting plan – Lyn set up directly so can be quickly adjust/ add more meetings if necessary?
--   Name change: CAMIS: Comparing analysis method implementations in software
--   Do we need our own logo. CAMIS. Volunteers?
--   Supported by PHUSE & PSI & ASA. Assign rep (or reps) for each organization.
--   Extend membership given many previous members no longer on project
--   Volunteer needed – can someone create a comparison using any method (but comparing SAS to Python/Julia or R to Python/Julia) – so we can test up with not just R Vs SAS.
--   AOB.
+- Future meeting plan – Lyn set up directly so can be quickly adjust/ add more meetings if necessary?
+- Name change: CAMIS: Comparing analysis method implementations in software
+- Do we need our own logo. CAMIS. Volunteers?
+- Supported by PHUSE & PSI & ASA. Assign rep (or reps) for each organization.
+- Extend membership given many previous members no longer on project
+- Volunteer needed – can someone create a comparison using any method (but comparing SAS to Python/Julia or R to Python/Julia) – so we can test up with not just R Vs SAS.
+- AOB.

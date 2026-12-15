@@ -1,6 +1,6 @@
 ---
 title: "White Paper, Website, Launch Plan"
-date: "17Apr2023"
+date: 2023-04-17
 categories:
   - 2023
 output:

@@ -1,6 +1,6 @@
 ---
 title: "CAMIS End of Year Thank you"
-date: "09 December 2024"
+date: 2024-12-09
 categories:
   - 2024
 output:

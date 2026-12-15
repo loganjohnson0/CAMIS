@@ -1,6 +1,6 @@
 ---
 title: "Blogs, New content, Conferences"
-date: "14 Apr 2025"
+date: 2025-04-14
 categories:
   - 2025
 output:

@@ -1,6 +1,6 @@
 ---
 title: "2026 PHUSE EU Call for papers" 
-date: "13 April 2026" 
+date: 2026-04-13
 categories:   
   - 2026 
 output:   

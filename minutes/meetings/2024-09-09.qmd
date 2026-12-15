@@ -1,6 +1,6 @@
 ---
 title: "Lessons learnt- Novartis Hackathon, Diversity Alliance, OSTCDA"
-date: "9 Sept 2024"
+date: 2024-09-09
 categories:
   - 2024
 output:
