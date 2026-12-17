@@ -12,21 +12,14 @@ Given the extensive number of parameters and arguments available in both `PROC P
 
 ## Options
 
-+-------------------+-----------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Option            | PROC PSMATCH                                                                      | weightit                                                                                                                                                                                                                                                         |
-+===================+===================================================================================+==================================================================================================================================================================================================================================================================+
-| PS methods        | logistic regression                                                               | glm, gbm, covariate balancing propensity score (CBPS) algorithm, non-parametric CBPS, entropy balancing, inverse probability tilting, optimization-based weighting, PS weighting using SuperLearner, bayesian additive regression trees (BART), energy balancing |
-+-------------------+-----------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Estimands         | ATT, ATE                                                                          | ATT, ATE, ATC, for some methods ATO, ATM, ATOS                                                                                                                                                                                                                   |
-+-------------------+-----------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Region            | Always used; *allobs*, *treated* or *cs* (common support), with allowed extension | Not available                                                                                                                                                                                                                                                    |
-+-------------------+-----------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Stabilize weights | Available as logical, only for ATE                                                | Available as logical or formula when used with continuous treatments or when estimand is ATE                                                                                                                                                                     |
-+-------------------+-----------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Moments           | Not available                                                                     | Some methods allows to set the greatest power of each covariate to be balanced                                                                                                                                                                                   |
-+-------------------+-----------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Interactions      | Not available                                                                     | Some methods allows to set the first-order interactions of the covariates to be balanced                                                                                                                                                                         |
-+-------------------+-----------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Option | PROC PSMATCH | weightit |
+|-----|-----------------------|------------------------------------------------------------------------|
+| PS methods | logistic regression | glm, gbm, covariate balancing propensity score (CBPS) algorithm, non-parametric CBPS, entropy balancing, inverse probability tilting, optimization-based weighting, PS weighting using SuperLearner, bayesian additive regression trees (BART), energy balancing |
+| Estimands | ATT, ATE | ATT, ATE, ATC, for some methods ATO, ATM, ATOS |
+| Region | Always used; *allobs*, *treated* or *cs* (common support), with allowed extension | Not available |
+| Stabilize weights | Available as logical, only for ATE | Available as logical or formula when used with continuous treatments or when estimand is ATE |
+| Moments | Not available | Some methods allows to set the greatest power of each covariate to be balanced |
+| Interactions | Not available | Some methods allows to set the first-order interactions of the covariates to be balanced |
 
 ## Output
 
@@ -52,33 +45,13 @@ In SAS, descriptive statistics for assessing balance are primarily generated thr
 
 ### Figures
 
-+----------------------------+------------------------------------------------------------------------------------+----------------------------------------------------------------------+
-| Plot type                  | R                                                                                  | SAS                                                                  |
-+============================+====================================================================================+======================================================================+
-| Love plot                  | -   [plot()]{.underline}: -                                                        | **Displayed for:** all/region/matched/weighted matched, trt/control. |
-|                            |                                                                                    |                                                                      |
-|                            | -   [cobalt:]{.underline} many different settings.                                 | **Includes** PS, all numeric and binary variables.                   |
-+----------------------------+------------------------------------------------------------------------------------+----------------------------------------------------------------------+
-| General distribution plots | -   [plot():]{.underline} -                                                        | **Displayed for:** all/region/weighted, trt/control.                 |
-|                            |                                                                                    |                                                                      |
-|                            | -   [cobalt]{.underline} : Highly customizable plots.                              | **Includes** PS and all variables.                                   |
-|                            |                                                                                    |                                                                      |
-|                            |                                                                                    | For PS and numeric - boxplots, character - barplots.                 |
-+----------------------------+------------------------------------------------------------------------------------+----------------------------------------------------------------------+
-| eCDF plots                 | [plot():]{.underline} -                                                            | **Displayed for:** all/region/weighted, trt/control.                 |
-|                            |                                                                                    |                                                                      |
-|                            |                                                                                    | **Includes** PS and all numeric variables.                           |
-+----------------------------+------------------------------------------------------------------------------------+----------------------------------------------------------------------+
-| Cloud plots                | [plot():]{.underline} -                                                            | **Displayed for:** all/region, trt/control.                          |
-|                            |                                                                                    |                                                                      |
-|                            |                                                                                    | **Includes** PS, weights and all numeric variables.                  |
-|                            |                                                                                    |                                                                      |
-|                            |                                                                                    | Presented as 2 separate clouds per variable.                         |
-+----------------------------+------------------------------------------------------------------------------------+----------------------------------------------------------------------+
-| PS weights histogram       | -   [plot()]{.underline}: **Displayed for:** trt/control. **Includes** PS weigths. | \-                                                                   |
-|                            |                                                                                    |                                                                      |
-|                            | -   [cobalt]{.underline}: Highly customizable plots.                               |                                                                      |
-+----------------------------+------------------------------------------------------------------------------------+----------------------------------------------------------------------+
+| Plot type | R | SAS |
+|---------------|----------------------------------------------|--------------------------------------|
+| Love plot | • [plot()]{.underline}: - `<br>`{=html} • [cobalt:]{.underline} many different settings. | **Displayed for:** all/region/matched/weighted matched, trt/control. `<br>`{=html} **Includes** PS, all numeric and binary variables. |
+| General distribution plots | • [plot():]{.underline} - `<br>`{=html} • [cobalt]{.underline} : Highly customizable plots. | **Displayed for:** all/region/weighted, trt/control. `<br>`{=html} **Includes** PS and all variables. `<br>`{=html} For PS and numeric - boxplots, character - barplots. |
+| eCDF plots | [plot():]{.underline} - | **Displayed for:** all/region/weighted, trt/control. `<br>`{=html} **Includes** PS and all numeric variables. |
+| Cloud plots | [plot():]{.underline} - | **Displayed for:** all/region, trt/control. `<br>`{=html} **Includes** PS, weights and all numeric variables. `<br>`{=html} Presented as 2 separate clouds per variable. |
+| PS weights histogram | • [plot()]{.underline}: **Displayed for:** trt/control. **Includes** PS weigths. `<br>`{=html} • [cobalt]{.underline}: Highly customizable plots. | \- |
 
 # Dataset
 

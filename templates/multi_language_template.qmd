@@ -14,23 +14,16 @@ This first section should provide a brief background on the methodology with lin
 
 When comparing between languages, it is helpful to have a table with links to the pages with deeper dive of each language for a given method method. For example, this table shows summaries for ANCOVA between R and SAS:
 
-+-----------------------------------------------+-------------------------+---------------------------+---------------+------------------------------------------------------------------------------------------+
-| Analysis                                      | Supported in R          | Supported in SAS          | Results Match | Notes                                                                                    |
-+===============================================+=========================+===========================+===============+==========================================================================================+
-| ANCOVA using general linear model and lsmeans | [Yes](../R/ancova.html) | [Yes](../SAS/ancova.html) | [Yes](#comp)  | `GLM()` function from **sasLM** with `EMEANS=TRUE` is the easiest to use and matches SAS |
-+-----------------------------------------------+-------------------------+---------------------------+---------------+------------------------------------------------------------------------------------------+
+| Analysis | Supported in R | Supported in SAS | Results Match | Notes |
+|-----------------------|------------|-------------|-------|--------------------------------------------|
+| ANCOVA using general linear model and lsmeans | [Yes](../R/ancova.html) | [Yes](../SAS/ancova.html) | [Yes](#comp) | `GLM()` function from **sasLM** with `EMEANS=TRUE` is the easiest to use and matches SAS |
 
 Further, this table provides a summary of the examples that will be showcased further down in the document related to Poisson regression in R and SAS:
 
-+-----------------------------------+-----------------------------------+-------------------------------------+--------------------+----------------------------------------------------------+
-| Analysis                          | Supported in R                    | Supported in SAS                    | Results Match      | Notes                                                    |
-+===================================+===================================+=====================================+====================+==========================================================+
-| [Scenario 1: Basic Functionality] | Example: [Yes](../R/example_link) | Example: [Yes](../SAS/example_link) | Example 1: Yes     | Specific settings or packages required for exact match   |
-|                                   |                                   |                                     |                    |                                                          |
-|                                   |                                   |                                     | Example 2: No      |                                                          |
-+-----------------------------------+-----------------------------------+-------------------------------------+--------------------+----------------------------------------------------------+
-| [Scenario 2: Advanced Feature]    | Example: [Yes](../R/example_link) | Example: [Yes](../SAS/example_link) | Example 3: Partial | Special considerations for data structure or assumptions |
-+-----------------------------------+-----------------------------------+-------------------------------------+--------------------+----------------------------------------------------------+
+| Analysis | Supported in R | Supported in SAS | Results Match | Notes |
+|-------------------|-------------------|--------------------|-----------|-------------------------------|
+| [Scenario 1: Basic Functionality] | Example: [Yes](../R/example_link) | Example: [Yes](../SAS/example_link) | Example 1: Yes `<br>`{=html} Example 2: No | Specific settings or packages required for exact match |
+| [Scenario 2: Advanced Feature] | Example: [Yes](../R/example_link) | Example: [Yes](../SAS/example_link) | Example 3: Partial | Special considerations for data structure or assumptions |
 
 ## Libraries or Extensions Needed
 
@@ -159,15 +152,11 @@ Describe key options utilized in the code, along with a screenshot showcasing th
 
 Provide a detailed comparison of the results obtained from the comparison of the langauges and methods. Highlight any differences/similarities and provide explanations if possible.
 
-+------------------------------------+----------+------------+----------+----------+
-| Statistic                          | R Result | SAS Result | Match    | Notes    |
-+====================================+==========+============+==========+==========+
-| Degrees of Freedom                 | 98       | 98         | Yes      |          |
-+------------------------------------+----------+------------+----------+----------+
-| Coefficient Estimate for Predictor | 0.1      | 0.1        | Yes      |          |
-+------------------------------------+----------+------------+----------+----------+
-| p-value                            | 0.05     | 0.05       | Yes      |          |
-+------------------------------------+----------+------------+----------+----------+
+| Statistic | R Result | SAS Result | Match | Notes |
+|----------------------------------------------|-------------|---------------|-------------|-------------|
+| Degrees of Freedom | 98 | 98 | Yes | |
+| Coefficient Estimate for Predictor | 0.1 | 0.1 | Yes | |
+| p-value | 0.05 | 0.05 | Yes | |
 
 ## Special Considerations
 

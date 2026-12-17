@@ -14,177 +14,55 @@ Note that if the number of responses in both groups is zero, SAS fails to produc
 
 # Proportion Difference
 
-+---------------------------------------------------------------+---------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------+
-| Analysis of Two Independent Sample Proportions                | Supported in R                        | Supported in SAS               | Results Match                                                                             |
-+===============================================================+=======================================+================================+===========================================================================================+
-| Normal approximation (Wald Method)                            | Yes `ratesci` `rdci()`                | Yes (default)                  | Yes and results match by hand calculation                                                 |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | Yes `DescTools`                       |                                |                                                                                           |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | `BinomDiffCI(..,method = c("wald"))`  |                                |                                                                                           |
-+---------------------------------------------------------------+---------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------+
-| Agresti-Caffo                                                 | Yes `ratesci` `rdci()`                | Yes                            | Yes                                                                                       |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | Yes `DescTools`                       |                                |                                                                                           |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | `BinomDiffCI(..,method=c("ac"))`      |                                |                                                                                           |
-+---------------------------------------------------------------+---------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------+
-| MOVER Wilson (Newcombe hybrid score) method                   | Yes `ratesci` `rdci()`                | Yes ('Newcombe')               | Yes and results match by hand calculation.                                                |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | Yes `DescTools`                       |                                | **Warning**: `DescTools` 'method=score' not to be confused with Asymptotic Score methods. |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | `BinomDiffCI(..,method=c("score"))`   |                                |                                                                                           |
-+---------------------------------------------------------------+---------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------+
-| MOVER Jeffreys                                                | Yes `ratesci` `rdci()`                | No                             | NA                                                                                        |
-+---------------------------------------------------------------+---------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------+
-| Miettinen-Nurminen Asymptotic Score                           | Yes `ratesci` `rdci()`                | Yes                            | Yes                                                                                       |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | Yes `DescTools`                       |                                |                                                                                           |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | `BinomDiffCI(..,method=c("mn"))`      |                                |                                                                                           |
-+---------------------------------------------------------------+---------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------+
-| Mee Asymptotic Score                                          | Yes `ratesci` `rdci()`                | Yes ('Miettinen-Nurminen-Mee') | Yes                                                                                       |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | Yes `DescTools`                       |                                |                                                                                           |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | `BinomDiffCI(..,method=c("mn"))`      |                                |                                                                                           |
-+---------------------------------------------------------------+---------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------+
-| Skewness-corrected Asymptotic Score                           | Yes `ratesci` `rdci()`                | No                             | NA                                                                                        |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | Yes `ratesci`                         |                                |                                                                                           |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | `scasci(..,contrast="RD")`            |                                |                                                                                           |
-+---------------------------------------------------------------+---------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------+
-|                                                               |                                       |                                |                                                                                           |
-+---------------------------------------------------------------+---------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------+
-| Normal approximation (Wald Method) with continuity correction | Yes `ratesci` `rdci(..., cc=TRUE)`    | Yes                            | Yes                                                                                       |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | Yes `DescTools`                       |                                |                                                                                           |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | `BinomDiffCI(..,method=c("waldcc"))`  |                                |                                                                                           |
-+---------------------------------------------------------------+---------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------+
-| Hauck-Anderson continuity adjusted                            | Yes `ratesci` `rdci(..., cc=TRUE)`    | Yes                            | Yes                                                                                       |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | Yes `DescTools`                       |                                |                                                                                           |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | `BinomDiffCI(..,method=c("ha"))`      |                                |                                                                                           |
-+---------------------------------------------------------------+---------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------+
-| MOVER Wilson (Newcombe) method with continuity adjustment     | Yes `ratesci` `rdci(..., cc=TRUE)`    | Yes ('Newcombe (Corrected)')   | Yes                                                                                       |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | Yes `DescTools`                       |                                |                                                                                           |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | `BinomDiffCI(..,method=c("scorecc"))` |                                |                                                                                           |
-+---------------------------------------------------------------+---------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------+
-| MOVER Jeffreys with continuity adjustment                     | Yes `ratesci` `rdci(..., cc=TRUE)`    | No                             | NA                                                                                        |
-+---------------------------------------------------------------+---------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------+
-| Asymptotic Score methods with continuity adjustment           | Yes `ratesci` `rdci(..., cc=TRUE)`    | No                             | NA                                                                                        |
-+---------------------------------------------------------------+---------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------+
-| 'Exact' Chan-Zhang                                            | Yes `Exact`                           | Yes (default)                  | Yes                                                                                       |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | `exact.test(..,method="z-pooled",`    | `METHOD=SCORE`                 |                                                                                           |
-|                                                               | `tsmethod="central",conf.int=TRUE)`   |                                |                                                                                           |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | Yes `exact2x2`                        |                                |                                                                                           |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | `uncondExact2x2(..,method="score")`   |                                |                                                                                           |
-+---------------------------------------------------------------+---------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------+
-| 'Exact' Agresti-Min                                           | Yes `Exact`                           | Yes                            | Yes                                                                                       |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | `exact.test(..,method="z-pooled",`    | `METHOD=SCORE2`                |                                                                                           |
-|                                                               | `tsmethod="square",conf.int=TRUE)`    |                                |                                                                                           |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | Yes `exact2x2`                        |                                |                                                                                           |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | `uncondExact2x2(..,method="score",`   |                                |                                                                                           |
-|                                                               | `tsmethod="square")`                  |                                |                                                                                           |
-+---------------------------------------------------------------+---------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------+
-| 'Exact' Santner-Snell                                         | Yes `Exact`                           | Yes                            | Yes (`tern` to four decimals; `Exact` to three)                                           |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | `exact.test(..,conf.int=TRUE,`        | `METHOD=NOSCORE`               |                                                                                           |
-|                                                               | `method="santner and snell")`         |                                |                                                                                           |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | Yes `tern`                            |                                |                                                                                           |
-|                                                               |                                       |                                |                                                                                           |
-|                                                               | `prop_diff_uncond_exact()`            |                                |                                                                                           |
-+---------------------------------------------------------------+---------------------------------------+--------------------------------+-------------------------------------------------------------------------------------------+
+| Analysis of Two Independent Sample Proportions | Supported in R | Supported in SAS | Results Match |
+|----------------------------|-----------------|--------------|----------------------------------------|
+| Normal approximation (Wald Method) | Yes `ratesci` `rdci()` `<br>`{=html} Yes `DescTools` `<br>`{=html} `BinomDiffCI(..,method = c("wald"))` | Yes (default) | Yes and results match by hand calculation |
+| Agresti-Caffo | Yes `ratesci` `rdci()` `<br>`{=html} Yes `DescTools` `<br>`{=html} `BinomDiffCI(..,method=c("ac"))` | Yes | Yes |
+| MOVER Wilson (Newcombe hybrid score) method | Yes `ratesci` `rdci()` `<br>`{=html} Yes `DescTools` `<br>`{=html} `BinomDiffCI(..,method=c("score"))` | Yes ('Newcombe') | Yes and results match by hand calculation. `<br>`{=html} **Warning**: `DescTools` 'method=score' not to be confused with Asymptotic Score methods. |
+| MOVER Jeffreys | Yes `ratesci` `rdci()` | No | NA |
+| Miettinen-Nurminen Asymptotic Score | Yes `ratesci` `rdci()` `<br>`{=html} Yes `DescTools` `<br>`{=html} `BinomDiffCI(..,method=c("mn"))` | Yes | Yes |
+| Mee Asymptotic Score | Yes `ratesci` `rdci()` `<br>`{=html} Yes `DescTools` `<br>`{=html} `BinomDiffCI(..,method=c("mn"))` | Yes ('Miettinen-Nurminen-Mee') | Yes |
+| Skewness-corrected Asymptotic Score | Yes `ratesci` `rdci()` `<br>`{=html} Yes `ratesci` `<br>`{=html} `scasci(..,contrast="RD")` | No | NA |
+| | | | |
+| Normal approximation (Wald Method) with continuity correction | Yes `ratesci` `rdci(..., cc=TRUE)` `<br>`{=html} Yes `DescTools` `<br>`{=html} `BinomDiffCI(..,method=c("waldcc"))` | Yes | Yes |
+| Hauck-Anderson continuity adjusted | Yes `ratesci` `rdci(..., cc=TRUE)` `<br>`{=html} Yes `DescTools` `<br>`{=html} `BinomDiffCI(..,method=c("ha"))` | Yes | Yes |
+| MOVER Wilson (Newcombe) method with continuity adjustment | Yes `ratesci` `rdci(..., cc=TRUE)` `<br>`{=html} Yes `DescTools` `<br>`{=html} `BinomDiffCI(..,method=c("scorecc"))` | Yes ('Newcombe (Corrected)') | Yes |
+| MOVER Jeffreys with continuity adjustment | Yes `ratesci` `rdci(..., cc=TRUE)` | No | NA |
+| Asymptotic Score methods with continuity adjustment | Yes `ratesci` `rdci(..., cc=TRUE)` | No | NA |
+| 'Exact' Chan-Zhang | Yes `Exact` `<br>`{=html} `exact.test(..,method="z-pooled",` `tsmethod="central",conf.int=TRUE)` `<br>`{=html} Yes `exact2x2` `<br>`{=html} `uncondExact2x2(..,method="score")` | Yes (default) `<br>`{=html} `METHOD=SCORE` | Yes |
+| 'Exact' Agresti-Min | Yes `Exact` `<br>`{=html} `exact.test(..,method="z-pooled",` `tsmethod="square",conf.int=TRUE)` `<br>`{=html} Yes `exact2x2` `<br>`{=html} `uncondExact2x2(..,method="score",` `tsmethod="square")` | Yes `<br>`{=html} `METHOD=SCORE2` | Yes |
+| 'Exact' Santner-Snell | Yes `Exact` `<br>`{=html} `exact.test(..,conf.int=TRUE,` `method="santner and snell")` `<br>`{=html} Yes `tern` `<br>`{=html} `prop_diff_uncond_exact()` | Yes `<br>`{=html} `METHOD=NOSCORE` | Yes (`tern` to four decimals; `Exact` to three) |
 
 # Relative Risk
 
 (Continuity-adjusted methods omitted for brevity)
 
-+------------------------------------------------+-----------------------------------------+--------------------------+---------------+
-| Analysis of Two Independent Sample Proportions | Supported in R                          | Supported in SAS         | Results Match |
-+================================================+=========================================+==========================+===============+
-| Normal approximation (Wald/Katz log Method)    | Yes `ratesci` `rrci()`                  | Yes (default)            | Yes           |
-|                                                |                                         |                          |               |
-|                                                | Yes `DescTools`                         |                          |               |
-|                                                |                                         |                          |               |
-|                                                | `BinomRatioCI(..,method=c("katz.log"))` |                          |               |
-+------------------------------------------------+-----------------------------------------+--------------------------+---------------+
-| Likelihood ratio                               | No                                      | Yes                      | NA            |
-|                                                |                                         |                          |               |
-|                                                |                                         | `CL=LR`                  |               |
-+------------------------------------------------+-----------------------------------------+--------------------------+---------------+
-| MOVER-R Wilson                                 | Yes `ratesci` `rrci()`                  | No                       | NA            |
-+------------------------------------------------+-----------------------------------------+--------------------------+---------------+
-| MOVER-R Jeffreys                               | Yes `ratesci` `rrci()`                  | No                       | NA            |
-+------------------------------------------------+-----------------------------------------+--------------------------+---------------+
-| Miettinen-Nurminen Asymptotic Score            | Yes `ratesci` `rrci()`                  | Yes ('Score')            | Yes           |
-|                                                |                                         |                          |               |
-|                                                | Yes `DescTools`                         | `CL=score`               |               |
-|                                                |                                         |                          |               |
-|                                                | `BinomRatioCI(..,method=c("mn"))`       |                          |               |
-+------------------------------------------------+-----------------------------------------+--------------------------+---------------+
-| Koopman Asymptotic Score                       | Yes `ratesci` `rrci()`                  | Yes                      | Yes           |
-|                                                |                                         |                          |               |
-|                                                | Yes `DescTools`                         | `CL=(score(correct=no))` |               |
-|                                                |                                         |                          |               |
-|                                                | `BinomDiffCI(..,method=c("mn"))`        |                          |               |
-+------------------------------------------------+-----------------------------------------+--------------------------+---------------+
-| Skewness-corrected Asymptotic Score            | Yes `ratesci` `rrci()`                  | No                       | NA            |
-+------------------------------------------------+-----------------------------------------+--------------------------+---------------+
-| Continuity adjusted methods                    | Yes `ratesci` `rrci(..., cc=TRUE)`      | No                       | NA            |
-+------------------------------------------------+-----------------------------------------+--------------------------+---------------+
+| Analysis of Two Independent Sample Proportions | Supported in R | Supported in SAS | Results Match |
+|-------------------------------------|--------------------------------|--------------------|------------|
+| Normal approximation (Wald/Katz log Method) | Yes `ratesci` `rrci()` `<br>`{=html} Yes `DescTools` `<br>`{=html} `BinomRatioCI(..,method=c("katz.log"))` | Yes (default) | Yes |
+| Likelihood ratio | No | Yes `<br>`{=html} `CL=LR` | NA |
+| MOVER-R Wilson | Yes `ratesci` `rrci()` | No | NA |
+| MOVER-R Jeffreys | Yes `ratesci` `rrci()` | No | NA |
+| Miettinen-Nurminen Asymptotic Score | Yes `ratesci` `rrci()` `<br>`{=html} Yes `DescTools` `<br>`{=html} `BinomRatioCI(..,method=c("mn"))` | Yes ('Score') `<br>`{=html} `CL=score` | Yes |
+| Koopman Asymptotic Score | Yes `ratesci` `rrci()` `<br>`{=html} Yes `DescTools` `<br>`{=html} `BinomDiffCI(..,method=c("mn"))` | Yes `<br>`{=html} `CL=(score(correct=no))` | Yes |
+| Skewness-corrected Asymptotic Score | Yes `ratesci` `rrci()` | No | NA |
+| Continuity adjusted methods | Yes `ratesci` `rrci(..., cc=TRUE)` | No | NA |
 
 # Odds Ratio
 
 (Continuity-adjusted methods omitted for brevity)
 
-+------------------------------------------------+---------------------------+--------------------------+---------------+
-| Analysis of Two Independent Sample Proportions | Supported in R            | Supported in SAS         | Results Match |
-+================================================+===========================+==========================+===============+
-| Normal approximation (Wald/Woolf logit Method) | Yes `ratesci` `orci()`    | Yes (default)            | Yes           |
-|                                                |                           |                          |               |
-|                                                | Yes `contingencytables`   |                          |               |
-|                                                |                           |                          |               |
-|                                                | `Woolf_logit_CI_2x2()`    |                          |               |
-+------------------------------------------------+---------------------------+--------------------------+---------------+
-| Likelihood ratio                               | No                        | Yes                      | NA            |
-|                                                |                           |                          |               |
-|                                                |                           | `CL=LR`                  |               |
-+------------------------------------------------+---------------------------+--------------------------+---------------+
-| Mid-P                                          | Yes `contingencytables`   | Yes                      | Yes           |
-|                                                |                           |                          |               |
-|                                                | `Cornfield_midP_CI_2x2()` |                          |               |
-+------------------------------------------------+---------------------------+--------------------------+---------------+
-| MOVER-R Wilson                                 | Yes `ratesci` `orci()`    | No                       | NA            |
-+------------------------------------------------+---------------------------+--------------------------+---------------+
-| MOVER-R Jeffreys                               | Yes `ratesci` `orci()`    | No                       | NA            |
-+------------------------------------------------+---------------------------+--------------------------+---------------+
-| Miettinen-Nurminen Asymptotic Score            | Yes `ratesci` `orci()`    | Yes ('Score')            | Yes           |
-|                                                |                           |                          |               |
-|                                                |                           | `CL=score`               |               |
-+------------------------------------------------+---------------------------+--------------------------+---------------+
-| Uncorrected Asymptotic Score                   | Yes `ratesci` `orci()`    | Yes                      | Yes           |
-|                                                |                           |                          |               |
-|                                                |                           | `CL=(score(correct=no))` |               |
-+------------------------------------------------+---------------------------+--------------------------+---------------+
-| Skewness-corrected Asymptotic Score            | Yes `ratesci` `orci()`    | No                       | NA            |
-+------------------------------------------------+---------------------------+--------------------------+---------------+
-| Continuity adjusted methods                    | Yes `ratesci`             | No                       | NA            |
-|                                                |                           |                          |               |
-|                                                | `orci(..., cc=TRUE)`      |                          |               |
-+------------------------------------------------+---------------------------+--------------------------+---------------+
+| Analysis of Two Independent Sample Proportions | Supported in R | Supported in SAS | Results Match |
+|-----------------------------------------|-----------------------|----------------------|-------------|
+| Normal approximation (Wald/Woolf logit Method) | Yes `ratesci` `orci()` `<br>`{=html} Yes `contingencytables` `<br>`{=html} `Woolf_logit_CI_2x2()` | Yes (default) | Yes |
+| Likelihood ratio | No | Yes `<br>`{=html} `CL=LR` | NA |
+| Mid-P | Yes `contingencytables` `<br>`{=html} `Cornfield_midP_CI_2x2()` | Yes | Yes |
+| MOVER-R Wilson | Yes `ratesci` `orci()` | No | NA |
+| MOVER-R Jeffreys | Yes `ratesci` `orci()` | No | NA |
+| Miettinen-Nurminen Asymptotic Score | Yes `ratesci` `orci()` | Yes ('Score') `<br>`{=html} `CL=score` | Yes |
+| Uncorrected Asymptotic Score | Yes `ratesci` `orci()` | Yes `<br>`{=html} `CL=(score(correct=no))` | Yes |
+| Skewness-corrected Asymptotic Score | Yes `ratesci` `orci()` | No | NA |
+| Continuity adjusted methods | Yes `ratesci` `<br>`{=html} `orci(..., cc=TRUE)` | No | NA |
 
 ## Prerequisites: R Packages
 

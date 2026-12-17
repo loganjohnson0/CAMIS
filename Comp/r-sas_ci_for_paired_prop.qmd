@@ -205,14 +205,10 @@ The text below is removed, because the logic is flawed. Generally, reliable conc
 
 Calculating the Normal approximation and Wilson methods by hand and comparing it to the Exact method gave similar results for the 1 example demonstrated indicating as long as the proportion of responders is not close to 0 or 1, then the faster computation of the approximation methods may be easier to implement than the exact method and produce similar results. Hence {ExactCIdiff} is not recommended for most scenarios. The original table is retained below for reference.
 
-+-------------+----------------------------------------------------------------------------------------------+--------------+--------------+
-| Method Name | Calculated Using matched pair example from R & SAS pages                                     | Lower 95% CI | Upper 95% CI |
-+=============+==============================================================================================+==============+==============+
-| Exact       | R                                                                                            | -0.00339     | 0.38065      |
-+-------------+----------------------------------------------------------------------------------------------+--------------+--------------+
-| Normal      | by hand using equation from SAS page                                                        | 0.00911      | 0.38289      |
-+-------------+----------------------------------------------------------------------------------------------+--------------+--------------+
-| MOVER       | by hand using equation from SAS page                                                        | 0.00032      | 0.36739      |
-+-------------+----------------------------------------------------------------------------------------------+--------------+--------------+
+| Method Name | Calculated Using matched pair example from R & SAS pages | Lower 95% CI | Upper 95% CI |
+|----------|----------------------------------------------------------------------|----------|----------|
+| Exact | R | -0.00339 | 0.38065 |
+| Normal | by hand using equation from SAS page | 0.00911 | 0.38289 |
+| MOVER | by hand using equation from SAS page | 0.00032 | 0.36739 |
 -->
 ```

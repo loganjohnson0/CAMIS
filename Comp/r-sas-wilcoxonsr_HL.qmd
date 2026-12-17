@@ -12,21 +12,13 @@ This section compares the implementation of Wilcoxon signed-rank test in R, SAS 
 
 The following table provides an overview of the methods support comparability between R, SAS and StatXact for the new analysis point.
 
-+-----------------------------------------------------+----------------+------------------+-----------------------+----------------------------------------------------------------------------------------------------------------+
-| Analysis                                            | Supported in R | Supported in SAS | Supported in StatXact | Notes                                                                                                          |
-+=====================================================+================+==================+=======================+================================================================================================================+
-| Wilcoxon signed-rank test with p value only         | YES            | YES              | YES                   | Available in all, but results match only between R and StatXact. See details on p value on each software page. |
-+-----------------------------------------------------+----------------+------------------+-----------------------+----------------------------------------------------------------------------------------------------------------+
-| Hodges-Lehmann estimator                            | YES            | NO               | YES                   | Available in R and StatXact only. In SAS needs to be derived manually.                                         |
-+-----------------------------------------------------+----------------+------------------+-----------------------+----------------------------------------------------------------------------------------------------------------+
-| Exact/non-exact method                              | YES            | NO               | YES                   | Stats package in R and StatXact support both options. SAS applies a default one depending on N.                |
-|                                                     |                |                  |                       |                                                                                                                |
-| Non-exact method with/without continuity correction | YES            | NO               | NO                    | Only Stats package in R support both options.                                                                  |
-+-----------------------------------------------------+----------------+------------------+-----------------------+----------------------------------------------------------------------------------------------------------------+
-| Dataset with "0" differences                        | YES            | NO               | YES                   | SAS ignores 0s. In R only Coin package supports.                                                               |
-+-----------------------------------------------------+----------------+------------------+-----------------------+----------------------------------------------------------------------------------------------------------------+
-| Dataset with ties                                   | YES            | YES              | YES                   | Supported in SAS and StatXact. In R only in Coin.                                                              |
-+-----------------------------------------------------+----------------+------------------+-----------------------+----------------------------------------------------------------------------------------------------------------+
+| Analysis | Supported in R | Supported in SAS | Supported in StatXact | Notes |
+|------------------------|-------|--------|----------|--------------------------------------------------|
+| Wilcoxon signed-rank test with p value only | YES | YES | YES | Available in all, but results match only between R and StatXact. See details on p value on each software page. |
+| Hodges-Lehmann estimator | YES | NO | YES | Available in R and StatXact only. In SAS needs to be derived manually. |
+| Exact/non-exact method `<br>`{=html} Non-exact method with/without continuity correction | YES `<br>`{=html} YES | NO `<br>`{=html} NO | YES `<br>`{=html} NO | Stats package in R and StatXact support both options. SAS applies a default one depending on N. `<br>`{=html} Only Stats package in R support both options. |
+| Dataset with "0" differences | YES | NO | YES | SAS ignores 0s. In R only Coin package supports. |
+| Dataset with ties | YES | YES | YES | Supported in SAS and StatXact. In R only in Coin. |
 
 ## Example Data
 
