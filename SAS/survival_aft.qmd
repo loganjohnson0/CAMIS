@@ -70,7 +70,7 @@ proc lifereg data=ovarian outest=estimates;
 #| echo: false
 #| fig-align: center
 #| out-width: 75%
-knitr::include_graphics("../images/survival_aft/SAS_Picture 1.png")
+knitr::include_graphics("../images/survival_aft/sas_picture_1.png")
 ```
 
 ``` sas 
@@ -101,7 +101,7 @@ knitr::include_graphics("../images/survival_aft/SAS_Picture 1.png")
 #| echo: false
 #| fig-align: center
 #| out-width: 75%
-knitr::include_graphics("../images/survival_aft/SAS_Picture 2.png")
+knitr::include_graphics("../images/survival_aft/sas_picture_2.png")
 ```
 
 ### Interpretation
@@ -178,7 +178,7 @@ run;
 #| echo: false
 #| fig-align: center
 #| out-width: 75%
-knitr::include_graphics("../images/survival_aft/SAS_Picture 3.png")
+knitr::include_graphics("../images/survival_aft/sas_picture_3.png")
 ```
 
 ``` sas
@@ -202,7 +202,7 @@ knitr::include_graphics("../images/survival_aft/SAS_Picture 3.png")
 #| echo: false
 #| fig-align: center
 #| out-width: 75%
-knitr::include_graphics("../images/survival_aft/SAS_Picture 4.png")
+knitr::include_graphics("../images/survival_aft/sas_picture_4.png")
 ```
 
 # AFT with log-logistic
@@ -235,7 +235,7 @@ run;
 #| echo: false
 #| fig-align: center
 #| out-width: 75%
-knitr::include_graphics("../images/survival_aft/SAS_Picture 5.png")
+knitr::include_graphics("../images/survival_aft/sas_picture_5.png")
 ```
 
 ``` sas
@@ -259,7 +259,7 @@ knitr::include_graphics("../images/survival_aft/SAS_Picture 5.png")
 #| echo: false
 #| fig-align: center
 #| out-width: 75%
-knitr::include_graphics("../images/survival_aft/SAS_Picture 6.png")
+knitr::include_graphics("../images/survival_aft/sas_picture_6.png")
 ```
 
 ## RERERENCES
