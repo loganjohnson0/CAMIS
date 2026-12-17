@@ -20,7 +20,7 @@ library(tidyverse)
 knitr::include_graphics("../images/survival_competing_risks/cr.jpg")
 ```
 
-As this document aims to provide syntax for estimating and testing cause-specific hazard ratios using Cox's PH model for competing risks, we assume that readers have working knowledge of a competing risks framework. The [Reference] below list a few literature for a quick refresher on this topic.
+As this document aims to provide syntax for estimating and testing cause-specific hazard ratios using Cox's PH model for competing risks, we assume that readers have working knowledge of a competing risks framework. The [Reference](#reference) below list a few literature for a quick refresher on this topic.
 
 The syntax given here produce results match that produced by the default settings of SAS PROC PHREG (see the companion SAS document). This is usually necessary if validating results from the two software is the objective.
 

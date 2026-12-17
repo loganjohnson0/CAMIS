@@ -54,7 +54,7 @@ Penalized Likelihood can be used too, but it is known that in binary data **it u
 
 # EXAMPLE DATA
 
-A SAS data of clinical trial data comparing two treatments for a respiratory disorder available in ["Gee Model for Binary Data"](https://documentation.sas.com/doc/en/statug/15.2/statug_code_genmex5.htm) in the SAS/STAT Sample Program Library [1] is used to create these examples.
+A SAS data of clinical trial data comparing two treatments for a respiratory disorder available in ["Gee Model for Binary Data"](https://documentation.sas.com/doc/en/statug/15.2/statug_code_genmex5.htm) in the SAS/STAT Sample Program Library \[1\] is used to create these examples.
 
 To uniquely identify subjects, a new variable USUBJID was created by concatenating SITE and ID. Variables TREATMENT, BASELINE, and VISIT were renamed to TRTP, BASE, and AVISITN.
 
@@ -91,9 +91,9 @@ run;
 
 ```
 
-[1] Option to set up the ddff (BW=Between-Within, which is the default). Other options include: infinite (none), Kenwardroger, Residual, etc.
+\[1\] Option to set up the ddff (BW=Between-Within, which is the default). Other options include: infinite (none), Kenwardroger, Residual, etc.
 
-[2] Covariance structure of G (residuals covariance matrix). Variance components (VC) by default.
+\[2\] Covariance structure of G (residuals covariance matrix). Variance components (VC) by default.
 
 ```{r}
 #| echo: false
@@ -146,9 +146,9 @@ knitr::include_graphics("../images/glmm/SAS_Image_3.png")
 
 # SANDWICH SE 
 
-As exposed in the R section, the paper by Li. P. and Redden, D.T. (2015) [2], suggests using the Between-Within denominator degrees of freedom approximation method when using GLMMs in randomized trials with binary outcomes and small sample size, which is the default option in GLIMMIX.
+As exposed in the R section, the paper by Li. P. and Redden, D.T. (2015) \[2\], suggests using the Between-Within denominator degrees of freedom approximation method when using GLMMs in randomized trials with binary outcomes and small sample size, which is the default option in GLIMMIX.
 
-Additionally, FDA advises "*sponsors to consider using of robust SE method such as the Huber-White "sandwich" SE, particularly when the model does not include treatment by covariate interaction*. [3]" The Sandwich S.E. is easily obtained by adding the `empirical` option in the procedure.
+Additionally, FDA advises "*sponsors to consider using of robust SE method such as the Huber-White "sandwich" SE, particularly when the model does not include treatment by covariate interaction*. \[3\]" The Sandwich S.E. is easily obtained by adding the `empirical` option in the procedure.
 
 The example below is done using GHQ with n=5 points, but it also works for Laplace approximation.
 
@@ -288,10 +288,10 @@ knitr::include_graphics("../images/glmm/SAS_Image_9.png")
 
 # REFERENCES
 
-[1] [SAS Institute Inc.. SAS Help Center. The GEE procedure.](https://documentation.sas.com/doc/en/statug/15.2/statug_gee_examples01.htm)
+\[1\] [SAS Institute Inc.. SAS Help Center. The GEE procedure.](https://documentation.sas.com/doc/en/statug/15.2/statug_gee_examples01.htm)
 
-[2] [Li, P., & Redden, D. T. (2015). Comparing denominator degrees of freedom approximations for the generalized linear mixed model in analyzing binary outcome in small sample cluster-randomized trials. BMC Medical Research Methodology, 15, 38.](https://bmcmedresmethodol.biomedcentral.com/articles/10.1186/s12874-015-0026-x)
+\[2\] [Li, P., & Redden, D. T. (2015). Comparing denominator degrees of freedom approximations for the generalized linear mixed model in analyzing binary outcome in small sample cluster-randomized trials. BMC Medical Research Methodology, 15, 38.](https://bmcmedresmethodol.biomedcentral.com/articles/10.1186/s12874-015-0026-x)
 
-[3] [U.S. Food and Drug Administration. (2023). Adjusting for Covariates in Randomized Clinical Trials for Drugs and Biological Products: Guidance for Industry. Center for Drug Evaluation and Research (CDER), Center for Biologics Evaluation and Research (CBER).](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/adjusting-covariates-randomized-clinical-trials-drugs-and-biological-products)
+\[3\] [U.S. Food and Drug Administration. (2023). Adjusting for Covariates in Randomized Clinical Trials for Drugs and Biological Products: Guidance for Industry. Center for Drug Evaluation and Research (CDER), Center for Biologics Evaluation and Research (CBER).](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/adjusting-covariates-randomized-clinical-trials-drugs-and-biological-products)
 
-[4] [SAS/STAT® 13.1 User’s Guide The GLIMMIX Procedure](https://support.sas.com/documentation/onlinedoc/stat/131/glimmix.pdf)
+\[4\] [SAS/STAT® 13.1 User’s Guide The GLIMMIX Procedure](https://support.sas.com/documentation/onlinedoc/stat/131/glimmix.pdf)

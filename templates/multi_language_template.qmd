@@ -22,8 +22,8 @@ Further, this table provides a summary of the examples that will be showcased fu
 
 | Analysis | Supported in R | Supported in SAS | Results Match | Notes |
 |-------------------|-------------------|--------------------|-----------|-------------------------------|
-| [Scenario 1: Basic Functionality] | Example: [Yes](../R/example_link) | Example: [Yes](../SAS/example_link) | Example 1: Yes `<br>`{=html} Example 2: No | Specific settings or packages required for exact match |
-| [Scenario 2: Advanced Feature] | Example: [Yes](../R/example_link) | Example: [Yes](../SAS/example_link) | Example 3: Partial | Special considerations for data structure or assumptions |
+| \[Scenario 1: Basic Functionality\] | Example: [Yes](../R/example_link) | Example: [Yes](../SAS/example_link) | Example 1: Yes `<br>`{=html} Example 2: No | Specific settings or packages required for exact match |
+| \[Scenario 2: Advanced Feature\] | Example: [Yes](../R/example_link) | Example: [Yes](../SAS/example_link) | Example 3: Partial | Special considerations for data structure or assumptions |
 
 ## Libraries or Extensions Needed
 

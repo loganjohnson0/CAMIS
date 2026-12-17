@@ -174,7 +174,7 @@ MOVER-NW CI: (1.003963, 1.84443). MOVER-NJ CI: (1.004783, 1.851871)
 
 ## Asymptotic Score Methods
 
-Two score methods have also been developed for paired relative risk, which have been shown to be algebraically equivalent[@nam2002; \@tang2003]. A proposed skewness-corrected version (SCASu) and another with an added 'N-1' variance bias correction (SCAS) is currently under review for publication.
+Two score methods have also been developed for paired relative risk, which have been shown to be algebraically equivalent[@nam2002; @tang2003]. A proposed skewness-corrected version (SCASu) and another with an added 'N-1' variance bias correction (SCAS) is currently under review for publication.
 
 These methods are available for SAS via the `%PAIRBINCI` macro. The Tang interval is (1.000639, 1.85982), the SCASu version is (1.00064, 1.867063) and the SCAS CI is (0.997176, 1.874279).
 

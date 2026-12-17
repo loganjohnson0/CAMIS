@@ -116,7 +116,7 @@ dat_wide |>
 
 ## Complete case analysis
 
-A complete case analysis is performed using mixed model for repeated measures (MMRM) with covariates: treatment [THERAPY], gender [GENDER], visit [VISIT] as factors; baseline score [BASVAL] as continuous; and visit-by-treatment [THERAPY * VISIT] interaction, and visit-by-baseline [BASVAL * VISIT] interaction. An unstructured covariance matrix is used.
+A complete case analysis is performed using mixed model for repeated measures (MMRM) with covariates: treatment \[THERAPY\], gender \[GENDER\], visit \[VISIT\] as factors; baseline score \[BASVAL\] as continuous; and visit-by-treatment \[THERAPY * VISIT\] interaction, and visit-by-baseline \[BASVAL * VISIT\] interaction. An unstructured covariance matrix is used.
 
 ```{r}
 #| label: mmrm fit
@@ -155,7 +155,7 @@ em_contrast |>
   fmt_number(decimals = 3)
 ```
 
-The treatment difference at visit 7 is of interest, and is estimated to be -2.829 (se=1.117) with 95% CI of [-5.035 to -0.622] (p=0.0123).
+The treatment difference at visit 7 is of interest, and is estimated to be -2.829 (se=1.117) with 95% CI of \[-5.035 to -0.622\] (p=0.0123).
 
 
 ## rbmi: MAR approach
@@ -585,7 +585,7 @@ poolObj |>
 
 
 ## Summary of results
-In the table we present the results of the different imputation strategies (and with varying number, *M*, of multiple imputation draws). Note that the results can be (slightly) different from the results above due to a possible different seed. The table show the contrast at Visit 7 between DRUG and PLACEBO [DRUG - PLACEBO]:
+In the table we present the results of the different imputation strategies (and with varying number, *M*, of multiple imputation draws). Note that the results can be (slightly) different from the results above due to a possible different seed. The table show the contrast at Visit 7 between DRUG and PLACEBO \[DRUG - PLACEBO\]:
 
 | Method            | Estimate | SE    | 95% CI           | p-value |
 |-------------------|----------|-------|------------------|---------|
@@ -618,7 +618,7 @@ method <- rbmi::method_approxbayes(
 )
 ```
 
-In the table we present the results of the approximate Bayesian approach for a CR imputation strategy. The table show the contrast at Visit 7 between DRUG and PLACEBO [DRUG - PLACEBO]:
+In the table we present the results of the approximate Bayesian approach for a CR imputation strategy. The table show the contrast at Visit 7 between DRUG and PLACEBO \[DRUG - PLACEBO\]:
 
 | Method            | Estimate | SE    | 95% CI           | p-value |
 |-------------------|----------|-------|------------------|---------|
@@ -692,7 +692,7 @@ The following code then performs the analysis and pooling
 mmrm_analyse_mi_function(Impute_Obj = imputeObj)
 ```
 
-In the table we present the results of the Bayesian approach for a CR imputation strategy with an MMRM analysis model. The table show the contrast at Visit 7 between DRUG and PLACEBO [DRUG - PLACEBO]:
+In the table we present the results of the Bayesian approach for a CR imputation strategy with an MMRM analysis model. The table show the contrast at Visit 7 between DRUG and PLACEBO \[DRUG - PLACEBO\]:
 
 | Method            | Estimate | SE    | 95% CI           | p-value |
 |-------------------|----------|-------|------------------|---------|
