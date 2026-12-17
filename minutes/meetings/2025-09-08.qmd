@@ -2,7 +2,7 @@
 title: "Content updates"
 date: 2025-09-08
 categories:
-  - 2025
+  - "2025"
 output:
   html_document: 
     toc: true

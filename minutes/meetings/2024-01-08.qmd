@@ -2,7 +2,7 @@
 title: "CAMIS-ONCO, Conferences, Academic & regulatory input plans"
 date: 2024-01-08
 categories:
-  - 2024
+  - "2024"
 output:
   html_document: 
     toc: true

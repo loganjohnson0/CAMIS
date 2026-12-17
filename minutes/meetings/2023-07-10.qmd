@@ -2,7 +2,7 @@
 title: "Plan for Advertising CAMIS progress"
 date: 2023-07-10
 categories:
-  - 2023
+  - "2023"
 output:
   html_document: 
     toc: true

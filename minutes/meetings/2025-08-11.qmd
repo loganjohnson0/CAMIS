@@ -2,7 +2,7 @@
 title: "Tipping point, ISBC Poster"
 date: 2025-08-11
 categories:
-  - 2025
+  - "2025"
 output:
   html_document: 
     toc: true

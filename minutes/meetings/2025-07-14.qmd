@@ -2,7 +2,7 @@
 title: "Package selection"
 date: 2025-07-14
 categories:
-  - 2025
+  - "2025"
 output:
   html_document: 
     toc: true

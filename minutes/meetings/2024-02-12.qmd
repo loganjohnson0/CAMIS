@@ -2,7 +2,7 @@
 title: "Website structure update, Team list, Conferences"
 date: 2024-02-12
 categories:
-  - 2024
+  - "2024"
 output:
   html_document: 
     toc: true

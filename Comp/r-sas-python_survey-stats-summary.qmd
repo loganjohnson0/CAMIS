@@ -26,6 +26,8 @@ The following table shows different survey summary statistics, the capabilities 
 For the full R, SAS, and Python code and results used for this comparison, see below:
 
 ::: {.callout-note collapse="true" appearance="minimal" title="Show Code"}
+Code is shown for R, SAS and Python in turn.
+
 ## R
 
 ```{r}

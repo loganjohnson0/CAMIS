@@ -2,7 +2,7 @@
 title: "Repo Content Growth, Conferences 2024 & Advertising, CAMIS-ONCO & Dissertation project kick off"
 date: 2024-06-10
 categories:
-  - 2024
+  - "2024"
 output:
   html_document: 
     toc: true

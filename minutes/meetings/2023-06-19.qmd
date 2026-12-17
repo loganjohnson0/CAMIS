@@ -2,7 +2,7 @@
 title: "White Paper Finalization, Advertising CAMIS"
 date: 2023-06-19
 categories:
-  - 2023
+  - "2023"
 output:
   html_document: 
     toc: true

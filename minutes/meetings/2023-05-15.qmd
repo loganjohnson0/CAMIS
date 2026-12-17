@@ -2,7 +2,7 @@
 title: "White Paper, Website, Launch Plan"
 date: 2023-05-15
 categories:
-  - 2023
+  - "2023"
 output:
   html_document: 
     toc: true

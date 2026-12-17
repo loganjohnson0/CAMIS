@@ -2,7 +2,7 @@
 title: "GDPR for PHUSE WGs & Latest repo updates"
 date: 2025-03-10
 categories:
-  - 2025
+  - "2025"
 output:
   html_document: 
     toc: true

@@ -2,7 +2,7 @@
 title: "2026 Welcome Abi !" 
 date: 2026-06-08
 categories:   
-  - 2026 
+  - "2026"
 output:   
   html_document:      
     toc: true     

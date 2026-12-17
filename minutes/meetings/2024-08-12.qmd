@@ -2,7 +2,7 @@
 title: "Novartis Hackathon & Content growth"
 date: 2024-08-12
 categories:
-  - 2024
+  - "2024"
 output:
   html_document: 
     toc: true

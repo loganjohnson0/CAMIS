@@ -2,7 +2,7 @@
 title: "Blogs, New content, Conferences (2)"
 date: 2025-05-12
 categories:
-  - 2025
+  - "2025"
 output:
   html_document: 
     toc: true

@@ -2,7 +2,7 @@
 title: "End of year summary, plan for 2024"
 date: 2023-11-20
 categories:
-  - 2023
+  - "2023"
 output:
   html_document: 
     toc: true
