@@ -2,7 +2,8 @@
 title: "R vs SAS Two-Sample T-Test"
 ---
 
-```{r setup}
+```{r}
+#| label: setup
 #| include: false
 knitr::opts_chunk$set(echo = TRUE)
 ```
@@ -41,7 +42,8 @@ R: `stats::t.test()` and log-transformation / back-transformation approach for l
 
 ## R packages
 
-```{r load-packages}
+```{r}
+#| label: load-packages
 #| output: false 
 #| message: false 
 library(tibble) # for example data
