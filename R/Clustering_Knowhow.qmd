@@ -16,7 +16,7 @@ Clustering is a method of segregating unlabeled data or data points into differe
 
 For Example, In the graph given below, we can clearly see that the data points can be grouped into 3 clusters
 
-![](../images/Clustering/clustering_ex.PNG) <br>
+![](../images/Clustering/clustering_ex.PNG)
 
 ## **Type of Clustering Algorithm**
 
@@ -33,7 +33,7 @@ Partitioning methods group data points on the basis of their closeness. The simi
 
 The primary drawback for these algorithms is we need to pre define the number of clusters before allocating the data points to a group.
 
-One of the popular centroid based clustering technique is K means Clustering. <br>
+One of the popular centroid based clustering technique is K means Clustering.
 
 #### **K Means Clustering**
 
@@ -59,7 +59,7 @@ K means is an iterative clustering algorithm that works in these 5 steps:
 
     ![](../images/Clustering/kmeans_5.png)
 
-We will repeat the 4th and 5th steps until no further switching of data points between two clusters for two successive repeats. <br>
+We will repeat the 4th and 5th steps until no further switching of data points between two clusters for two successive repeats.
 
 #### K-Means Clustering in R
 
@@ -112,10 +112,8 @@ head(df1)
 
 ```
 
-<br>
-
 We have separated the CustomerID and Genre from the dataset. The reason for removing these variables from the cluster dataset as Kmeans can handle only numerical variables.\
-To create cluster with categorical or ordinal variable we can use k-Medoid clustering. <br>
+To create cluster with categorical or ordinal variable we can use k-Medoid clustering.
 
 ```{r}
 df1 <- df1[, 4:5]

@@ -120,7 +120,7 @@ trial01 <- trial01 |>
 
 The following set of tables compare how to configure particular parameters / attributes of the methodologies.
 
-| Attribute | SAS <br> `PROC LOGISTIC` | R <br>`stats::glm` | Description | Note |
+| Attribute | SAS `<br>`{=html} `PROC LOGISTIC` | R `<br>`{=html} `stats::glm` | Description | Note |
 |:-------------:|:-------------:|:-------------:|:--------------|:--------------|
 | Likelihood optimization algorithm | Default | Default | Fisher's scoring method (i.e., iteratively reweighted least squares (IRLS)) | For logistic regression, parameter estimates and covariance matrices estimated should be the same for both Fisher's and Newton-Raphson algorithm for maximum likelihood. |
 | Convergence criteria | Default | NA | Specifies relative gradient convergence criterion (GCONV=1E--8) | In`PROC LOGISTIC` there are three other convergence criteria which can be specified. However, there is no exact criterion that matches the criteria in `stats::glm`. |
@@ -189,15 +189,15 @@ The following set of tables compare how to configure particular parameters / att
 
 ## Parameterisation Comparison
 
-| Attribute | SAS <br> `PROC LOGISTIC` w/ Firth option | R <br>`logistf::logistf` | Description | Note |
+| Attribute | SAS `<br>`{=html} `PROC LOGISTIC` w/ Firth option | R `<br>`{=html} `logistf::logistf` | Description | Note |
 |:-------------:|:--------------|:--------------|:--------------|:--------------|
-| Likelihood optimization algorithm | Default | `control =`<br>`logistf.control` <br>`(fit =“IRLS”)` | Fisher's scoring method (i.e., iteratively reweighted least squares (IRLS)) |  |
+| Likelihood optimization algorithm | Default | `control =` `<br>`{=html} `logistf.control` `<br>`{=html} `(fit =“IRLS”)` | Fisher's scoring method (i.e., iteratively reweighted least squares (IRLS)) |  |
 | Likelihood optimization algorithm | `TECHNIQUE = NEWTON` | Default | Newton-Raphson algorithm |  |
 | Convergence criteria | Default | NA | Specifies relative gradient convergence criterion (GCONV=1E--8). | In`PROC LOGISTIC` there are three other convergence criteria which can be specified. If more than one convergence criterion is specified, the optimization is terminated as soon as one of the criteria is satisfied. |
 | Convergence criteria | NA | Default | Specifies three criteria that need to be met: the change in log likelihood is less than lconv (default is 1E-5), the maximum absolute element of the score vector is less than gconv (default is 1E-5), and the maximum absolute change in beta is less than xconv (default is 1E-5). | The gconv criteria in `logistif` is different from `GCONV` in SAS. The lconv criteria is also not exactly the same as the `ABSFCONV` or `FCONV` in `PROC LOGISTIC` in SAS, although the criteria use log likelihood. However, the `xconv` in R and `XCONV` in SAS seems to be consistent. |
 | Convergence criteria | `XCONV = 1E–8` | `control = logistf.control( xconv = 1E–8, lconv = 1, gconv = 1)` | Specifies the maximum absolute change in beta \< 1E--8. | In `logistf`, three convergence criteria are checked at the same time. So here we use a large convergence criteria value for `lconv` and `gconv` to mimic the scenario where only `xconv` is checked. |
 | Confidence interval (CI) estimation method | Default | `pl= FALSE` | Wald CI | For `logistf`: "Note that from version 1.24.1 on, the variance-covariance matrix is based on the second derivative of the likelihood of the augmented data rather than the original data, which proved to be a better approximation if the user chooses to set a higher value for the penalty strength." This could cause differences in standard error estimates in R vs SAS for Firth logistic regression, and consequently results in differences in the corresponding Wald CI estimates and hypothesis tests results (e.g., p-values). |
-| Confidence interval (CI) estimation method | `CLPARM = PL` <br> `CLODDS = PL` | Default | Profile likelihood-based CI | For Firth's bias-reduced logistic regression, it makes more sense to use penalized likelihood-based CI so it is consistent with the parameter estimation method which uses penalized maximum likelihood. |
+| Confidence interval (CI) estimation method | `CLPARM = PL` `<br>`{=html} `CLODDS = PL` | Default | Profile likelihood-based CI | For Firth's bias-reduced logistic regression, it makes more sense to use penalized likelihood-based CI so it is consistent with the parameter estimation method which uses penalized maximum likelihood. |
 | Hypothesis tests for regression coefficients | Default | pl= FALSE | Wald tests, which are based on estimates for the regression coefficients and its corresponding standard error. |  |
 | Hypothesis tests for regression coefficients | NA | Default | "Likelihood ratio tests", which are based on profile penalized log likelihood. | In SAS, when the model statement option `CLPARM = PL` is specified, the CI will be calculated based on profile likelihood. However, the hypothesis testing method is still a Wald method. This could cause results mismatch in the p-value. |
 

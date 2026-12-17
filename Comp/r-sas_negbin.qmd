@@ -70,7 +70,7 @@ Let's walk through the conclusions for [Table 1](#tbl-1):
 -   Methods for hypothesis testing for model coefficients are equivalent in SAS and R.
 -   Least-square or marginal means are not directly available in R but equivalent estimation as in SAS is possible with additional packages
 
-| Attribute | SAS <br> `PROC GENMOD` | R <br>`MASS::glm.nb` | Note |
+| Attribute | SAS `<br>`{=html} `PROC GENMOD` | R `<br>`{=html} `MASS::glm.nb` | Note |
 |:----------------:|:----------------:|:----------------:|:-----------------|
 | Negative binomial parameterization | Variance of the negative binomial is given by $\mu + k\mu^2$ and the dispersion parameter `k` is estimated. Overdispersion increases as `k` goes to infinity. | Variance of the negative binomial is given by $\mu + \frac{\mu^2}{\theta}$ and the scale parameter `theta` is estimated. Overdispersion increases as `theta` goes to zero. | $k=\frac{1}{\theta}$ |
 | Likelihood optimization algorithm | Ridge-stabilized Newton-Raphson algorithm | Iteratively reweighted least squares (IWLS) | It seems SAS performs simultaneous optimization on all parameters (i.e. including dispersion). R uses an alternating process, where glm coefficients are fitted given a fixed theta and then theta is estimated given fixed coefficients until convergence. |
