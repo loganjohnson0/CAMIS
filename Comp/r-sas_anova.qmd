@@ -103,11 +103,11 @@ Provided below is a detailed comparison of the results obtained from both SAS an
 
 | Statistic                       | R Result | SAS Result | Match |
 |---------------------------------|----------|------------|-------|
-| ***contrast estimate C vs A***  | 0.109    | 0.109      | Yes   |
+| *__contrast estimate C vs A__*  | 0.109    | 0.109      | Yes   |
 | SE                              | 1.80     | 1.80       | Yes   |
 | t-ratio                         | 0.06     | 0.06       | Yes   |
 | p-value                         | 0.9521   | 0.9521     | Yes   |
-| ***contrast estimate E vs CA*** | 6.783    | 6.783      | Yes   |
+| *__contrast estimate E vs CA__* | 6.783    | 6.783      | Yes   |
 | SE                              | 3.28     | 3.28       | Yes   |
 | t-ratio                         | 2.07     | 2.07       | Yes   |
 | p-value                         | 0.0488   | 0.0488     | Yes   |

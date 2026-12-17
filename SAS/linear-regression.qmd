@@ -59,7 +59,7 @@ run;
 
 ### Regression Analysis
 
-Next, we fit a regression model, representing the relationships between gender, age, height and the interaction variable created in the datastep above. We again use a where statement to restrict the analysis to those who are less than or equal to 19 years old. We use the clb option to get a 95% confidence interval for each of the parameters in the model. The model that we are fitting is ***height = b0 + b1 x female + b2 x age + b3 x fem_age + e***
+Next, we fit a regression model, representing the relationships between gender, age, height and the interaction variable created in the datastep above. We again use a where statement to restrict the analysis to those who are less than or equal to 19 years old. We use the clb option to get a 95% confidence interval for each of the parameters in the model. The model that we are fitting is *__height = b0 + b1 x female + b2 x age + b3 x fem_age + e__*
 
 ```sas
 proc reg data=htwt2;
@@ -101,4 +101,4 @@ We examine the parameter estimates in the output below.
 
 From the parameter estimates table the coefficients b0,b1,b2,b3 are estimated as b0=28.88 b1=13.61 b2=2.03 b3=-0.92942
 
-The resulting regression model for height, age and gender based on the available data is ***height=28.88281 + 13.61231 x female + 2.03130 x age -0.92943 x fem_age***
+The resulting regression model for height, age and gender based on the available data is *__height=28.88281 + 13.61231 x female + 2.03130 x age -0.92943 x fem_age__*

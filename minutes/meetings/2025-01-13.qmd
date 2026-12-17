@@ -30,7 +30,7 @@ knitr::kable(
 
 **2025 Objectives**
 
-***Communication***
+*__Communication__*
 
 ```         
     -   Expanding awareness within companies
@@ -52,7 +52,7 @@ knitr::kable(
     -   Expand awareness to university contacts. Michael Kane can provide introductions through R medicine. Will raise at next meeting to see if we can find an interested professor. There is a desire for students to want projects in pharma topics (master students) -- especially regulatory. We are happy to offer presentations/ workshops to anything they want. (Stephen Waugh could present his experience?)
 ```
 
-***Conferences***
+*__Conferences__*
 
 If anyone can attend to represent us let us know, we can help with abstracts / slides.
 
@@ -74,13 +74,13 @@ If anyone can attend to represent us let us know, we can help with abstracts / s
     -   PSI Conference -- we have 2 talks.
 ```
 
-***Improving social media frequency***
+*__Improving social media frequency__*
 
 Blogs to summarise What are the latest repo updates, how do we showcase this on the website? Or by blogs (but how do people get made aware of them)!!!.
 
 ACTION: Lyn to speak Harshil. Focused Role just to write Monthly blogs. -- Bring in extra person to help if needed.
 
-***Improving Technical back end***
+*__Improving Technical back end__*
 
 When lyn tested new posit workbench method. Can do demo & give access to frequent contributors who struggle with package control using renv / rendering.
 
@@ -88,8 +88,8 @@ When lyn tested new posit workbench method. Can do demo & give access to frequen
 -   Strategy for how to make Comparison pages more stable with respect to R version changes
 -   Possibility to include checks which run the code & check for change
 
-***Key Topics to update*** MMRM (Stephen Waugh), CMH (lyn), Sample size (Agnieszka & Andisheh & Molly), re-organize logistic regression (Lyn/Chi), reference based multiple imputation (Yannick), Miriam (Generalized MMRM)\*\*
+*__Key Topics to update__* MMRM (Stephen Waugh), CMH (lyn), Sample size (Agnieszka & Andisheh & Molly), re-organize logistic regression (Lyn/Chi), reference based multiple imputation (Yannick), Miriam (Generalized MMRM)\*\*
 
-***Highlights of key content that has been updated & Summary of findings.***
+*__Highlights of key content that has been updated & Summary of findings.__*
 
 Coin package: Martin PPD to edit Wilcoxon signed rank Lyn let agnieska know. Stephen McCawille -- propensity scores restriction on SAS so used R: to talk to christina.
