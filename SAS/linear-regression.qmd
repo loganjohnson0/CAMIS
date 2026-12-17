@@ -15,7 +15,7 @@ proc means data=htwt;
 run;
 ```
 
-``` default
+```default
                     Descriptive Statistics for HTWT Data Set                  
                              The MEANS Procedure
 
@@ -33,7 +33,7 @@ proc freq data=htwt;
 run;
 ```
 
-``` default
+```default
     Oneway Frequency Tabulation for Sex for HTWT Data Set                    
                     The FREQ Procedure
 
@@ -69,7 +69,7 @@ run;
 quit;
 ```
 
-``` default
+```default
                         Number of Observations Read         219
                         Number of Observations Used         219
 
@@ -89,7 +89,7 @@ quit;
 
 We examine the parameter estimates in the output below.
 
-``` default
+```default
                             Parameter Estimates
                             Parameter       Standard
        Variable     DF       Estimate          Error    t Value    Pr > |t|       95% Confidence Limits

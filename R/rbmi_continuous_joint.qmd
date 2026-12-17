@@ -24,39 +24,42 @@ library(mice) # only used md.pattern()
 ## Reference-based multiple imputation (rbmi)
 
 ### Methodology introduction
+
 Reference-based multiple imputation methods have become popular for handling missing data, as well as for conducting sensitivity analyses, in randomized clinical trials. In the context of a repeatedly measured continuous endpoint assuming a multivariate normal model, [Carpenter et al. (2013)](https://www.tandfonline.com/doi/full/10.1080/10543406.2013.834911) proposed a framework to extend the usual MAR-based MI approach by postulating assumptions about the joint distribution of pre- and post-deviation data. Under this framework, one makes qualitative assumptions about how individuals’ missing outcomes relate to those observed in relevant groups in the trial, based on plausible clinical scenarios. Statistical analysis then proceeds using the method of multiple imputation ([Rubin 1976](https://doi.org/10.1093/biomet/63.3.581), [Rubin 1987]((https://onlinelibrary.wiley.com/doi/book/10.1002/9780470316696))).
 
 In general, multiple imputation of a repeatedly measured continuous outcome can be done via 2 computational routes ([Roger 2022](https://baselbiometrics.github.io/home/docs/talks/20221208/5_JamesRoger%2020121118.pdf)):
 
 1.  Stepwise: split problem into separate imputations of data at each visit
 
-    -   requires monotone missingness, such as missingness due to withdrawal
+    - requires monotone missingness, such as missingness due to withdrawal
 
-    -   conditions on the imputed values at previous visit
+    - conditions on the imputed values at previous visit
 
-    -   Bayesian linear regression problem is much simpler with monotone missing, as one can sample directly using conjugate priors
+    - Bayesian linear regression problem is much simpler with monotone missing, as one can sample directly using conjugate priors
 
 2.  One-step approach (joint modelling): Fit a Bayesian full multivariate normal repeated measures model using MCMC and then draw a sample.
 
 Here, we illustrate reference-based multiple imputation of a continuous outcome measured repeatedly via the so-called one-step approach.
 
 ### rbmi package
+
 The `rbmi` package [Gower-Page et al. (2022)](https://joss.theoj.org/papers/10.21105/joss.04251) will be used for the one-step approach of the reference-based multiple imputation using R. The package implements standard and reference based multiple imputation methods for continuous longitudinal endpoints . In particular, this package supports deterministic conditional mean imputation and jackknifing as described in [Wolbers et al. (2022)](https://onlinelibrary.wiley.com/doi/full/10.1002/pst.2234), convential MI based on Bayesian posterior draws as described in [Carpenter et al. (2013)](https://www.tandfonline.com/doi/full/10.1080/10543406.2013.834911), and bootstrapped maximum likelihood imputation as described in [von Hippel and Bartlett (2021)](https://doi.org/10.1214/20-STS793).
 
 The following standard and reference-based multiple imputation approaches will be illustrated here:
 
--   MAR (Missing At Random)
+- MAR (Missing At Random)
 
 -   CIR (Copy Increment from Reference)
 
--   J2R (Jump to Reference)
+- J2R (Jump to Reference)
 
--   CR (Copy Reference)
+- CR (Copy Reference)
 
 ## Data used
+
 A publicly available example [dataset](https://r-packages.io/datasets/antidepressant_data) from an antidepressant clinical trial of an active drug versus placebo is used. Overall, data of 172 patients is available with 88 patients receiving placebo and 84 receiving active drug. This data is also used in the `rbmi` package [quickstart vignette](https://cran.r-project.org/web/packages/rbmi/vignettes/quickstart.html).
 
-The relevant endpoint is the Hamilton 17-item depression rating scale (HAMD17) which was assessed at baseline and at weeks 1, 2, 4, and 6 (visits 4-7). Study drug discontinuation occurred in 24% (20/84) of subjects from the active drug and 26% (23/88) of subjects from placebo. All data after study drug discontinuation are missing. 
+The relevant endpoint is the Hamilton 17-item depression rating scale (HAMD17) which was assessed at baseline and at weeks 1, 2, 4, and 6 (visits 4-7). Study drug discontinuation occurred in 24% (20/84) of subjects from the active drug and 26% (23/88) of subjects from placebo. All data after study drug discontinuation are missing.
 
 ```{r}
 #| label: create data
@@ -96,7 +99,7 @@ dat |>
   dplyr::summarise(N = n(), MEAN = mean(CHANGE))
 ```
 
-The missingness pattern is show below (1=observed data point (blue), 0=missing data point (red)). The incomplete data is primarily monotone in nature. 128 patients have complete data for all visits (all 1's at each visit). 20, 10 and 13 patients have 1, 2 or 3  monotone missing data, respectively. Further, there is a single additional intermittent missing observation (patient 3618).
+The missingness pattern is show below (1=observed data point (blue), 0=missing data point (red)). The incomplete data is primarily monotone in nature. 128 patients have complete data for all visits (all 1's at each visit). 20, 10 and 13 patients have 1, 2 or 3 monotone missing data, respectively. Further, there is a single additional intermittent missing observation (patient 3618).
 
 ```{r}
 #| label: explore data 2
@@ -162,6 +165,7 @@ The treatment difference at visit 7 is of interest, and is estimated to be -2.82
 The code presented here is based on the `rbmi` package  [quickstart vignette](https://cran.r-project.org/web/packages/rbmi/vignettes/quickstart.html).
 
 ### Create needed datasets and specify imputation strategy
+
 `rbmi` expects its input dataset to be complete; that is, there must be one row per subject for each visit (note: in clinical trials ADAMs typically do not have this required complete data structure). Missing outcome values should be coded as `NA`, while missing covariate values are not allowed. If the dataset is incomplete, then the `expand_locf()` function can be used to add any missing rows, using LOCF imputation to carry forward the observed baseline covariate values to visits with missing outcomes.
 
 ```{r}
@@ -213,6 +217,7 @@ dat_ice <- dat_ice[-which(dat_ice$PATIENT == 3618), ]
 ```
 
 ### Fit imputation model and draw posterior parameters
+
 The `vars` object using using `set_vars()` defines the names of key variables in the dataset and the covariates included in the imputation model. If you wish to include interaction terms these need to be added in the covariates input.
 
 The `method` object specifies the statistical method used to fit the imputation models and to create imputed datasets.
@@ -269,6 +274,7 @@ MI_10 |>
 ```
 
 ### Analyse imputed datasets
+
 The next step is to run the analysis model on each imputed dataset. This is done by defining an analysis function and then calling the `analyse()` function to apply this function to each imputed dataset. The `ancova()` function provided by the `rbmi` package which fits a separate ANCOVA model for the outcomes from each visit is used.
 
 The `ancova()` function uses the `set_vars()` function which determines the names of the key variables within the data and the covariates (in addition to the treatment group) for which the analysis model will be adjusted.
@@ -400,6 +406,7 @@ poolObj |>
 ```
 
 ## rbmi: MNAR JR approach
+
 The following changes need to be made in the code above to apply the Jump to Reference (JR) approach in `rbmi`. For `dat_ice` the strategy need to be changed to JR. In the `impute()` step the `references` need to be specified. Here we set the reference for the DRUG group to PLACEBO.
 
 ```{r}
@@ -704,7 +711,7 @@ In the table we present the results of the Bayesian approach for a CR imputation
 
 [Carpenter JR, Roger JH & Kenward MG (2013)](https://doi.org/10.1080/10543406.2013.834911). Analysis of Longitudinal Trials with Protocol Deviation: A Framework for Relevant, Accessible Assumptions, and Inference via MI. *Journal of Biopharmaceutical Statistics* 23: 1352-1371.
 
-[Gower-Page C, Noci A & Wolbers M (2022)](https://doi.org/10.21105/joss.04251). rbmi: A R package for standard and reference-based multiple imputation methods. *Journal of Open Source Software* 7(74): 4251.  
+[Gower-Page C, Noci A & Wolbers M (2022)](https://doi.org/10.21105/joss.04251). rbmi: A R package for standard and reference-based multiple imputation methods. *Journal of Open Source Software* 7(74): 4251.
 
 [rbmi: Reference Based Multiple Imputation](https://cran.r-project.org/web/packages/rbmi/index.html)
 
@@ -716,7 +723,7 @@ In the table we present the results of the Bayesian approach for a CR imputation
 
 [Rubin DB (1987)](https://onlinelibrary.wiley.com/doi/book/10.1002/9780470316696). *Multiple Imputation for Nonresponse in Surveys*. New York: John Wiley & Sons.
 
-[von Hippel PT & Bartlett JW (2021)](https://doi.org/10.1214/20-STS793). Maximum likelihood multiple imputation: Faster imputations and consistent standard errors without posterior draws. *Statistical Science* 36(3): 400–420. 
+[von Hippel PT & Bartlett JW (2021)](https://doi.org/10.1214/20-STS793). Maximum likelihood multiple imputation: Faster imputations and consistent standard errors without posterior draws. *Statistical Science* 36(3): 400–420.
 
 [Wolbers M, Noci A, Delmar P, Gower-Page C, Yiu S & Bartlett JW (2022)](https://onlinelibrary.wiley.com/doi/full/10.1002/pst.2234). Standard and reference-based conditional mean imputation. *Pharmaceutical Statistics* 21(6): 1246-1257.
 
@@ -730,6 +737,4 @@ si <- sessioninfo::session_info(c(
 ))
 si
 ```
-
 :::
-

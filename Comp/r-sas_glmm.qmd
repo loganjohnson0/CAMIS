@@ -6,14 +6,13 @@ title: "Generalized Linear Mixed Models (GLMM)"
 
 This page consists of the following parts:
 
-1. This part explores different GLMM estimation methods (Gaussian–Hermite Quadrature (GHQ), Laplace approximation, or Penalized Quasi‑Likelihood (PQL)) for a binary data example.
+1.  This part explores different GLMM estimation methods (Gaussian–Hermite Quadrature (GHQ), Laplace approximation, or Penalized Quasi‑Likelihood (PQL)) for a binary data example.
 
-2. This part provides a guide for translating common SAS `PROC GLIMMIX` model specifications into R, with 10 examples.
-
+2.  This part provides a guide for translating common SAS `PROC GLIMMIX` model specifications into R, with 10 examples.
 
 # 1. Comparing Different GLMM Estimation Methods for Binary Data Example
 
-## Overview 
+## Overview
 
 Differences between SAS and R, (and even between different functions/procedures within same software) can lead to different results. These differences do not imply that one tool is more reliable than another but rather reflect variations in default settings and computational methods.
 
@@ -60,7 +59,6 @@ BW: Between-Within, Inf: Infinite.
 | Naive | Residual | GLIMMIX with method=RSPL & ddfm=residual | MASS::glmmPQL | Aprox. ^(1)^ |
 
 (1): Results differ because of the different computation methods (PQL vs. RSPL)
-
 
 ## GHQ Details
 
@@ -143,7 +141,6 @@ knitr::include_graphics("../images/glmm/R_vs_SAS_Image_6.png")
 ### Nominal variables
 
 GLMM with nominal outcome is created with GLIMMIX (See corresponding SAS section), However, no R functions equivalent to SAS's GLIMMIX procedure have been identified for handling multinomial distributions in a frequentist framwork.
-
 
 # 2. SAS GLIMMIX to R
 
@@ -305,6 +302,7 @@ Read the SAS model in this order:
 6.  Select the R package based on the model feature being translated.
 
 #### Decision Tree for Selecting the R Implementation
+
 ```{r}
 #| echo: false
 #| fig-align: center
@@ -1351,7 +1349,6 @@ pairs(
 | 6     |          2.795 |                   2.98 |                   2.80 |
 
 The `glmmTMB` model gave the same effect direction and a close treatment pattern, but its AR(1) term is a latent conditional approximation rather than the same SAS R-side residual covariance. For this scenario, `geepack` is the better sensitivity check for the repeated-measures marginal pattern, while `glmmTMB` is the conditional GLMM approximation.
-
 
 ## Scenario 6: Timepoint-Specific Responder Rates from a Binary GLIMMIX Model
 
@@ -2687,7 +2684,6 @@ If covariance estimates differ, confirm whether the same G-side or R-side struct
 This article shows that many `PROC GLIMMIX` analyses can be translated into R with direct or close agreement when the model structure and estimand are carefully aligned. Standard GLMMs, Gaussian repeated-measures models, ordinal mixed models, count models, and post-fit contrasts can usually be reproduced or closely approximated using established R packages.
 
 The main limitations arise when SAS uses modelling features that are not implemented in the same way in R, particularly R-side covariance structures for non-Gaussian outcomes. In such cases, the R model should be presented as an approximation or sensitivity analysis rather than an exact replacement. Clear documentation of the model specification, data preparation, estimation method, and post-fit estimand is essential for defensible cross-software comparison.
-
 
 # References
 

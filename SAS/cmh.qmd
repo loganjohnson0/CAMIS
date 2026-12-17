@@ -175,7 +175,6 @@ SAS v9.4 documentation (Specification): https://documentation.sas.com/doc/en/pgm
 
 SAS v9.4 documentation (Theoretical Basis + Formulas): https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/procstat/procstat_freq_details92.htm
 
-SAS Viya documentation:
-https://documentation.sas.com/doc/en/pgmsascdc/v_080/statug/statug_freq_syntax08.htm
+SAS Viya documentation: https://documentation.sas.com/doc/en/pgmsascdc/v_080/statug/statug_freq_syntax08.htm
 
 Created using : SAS release:9.04.01M7P08062020

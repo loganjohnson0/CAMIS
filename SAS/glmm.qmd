@@ -28,13 +28,13 @@ B: vector of fixed effects coefficients (p x 1)., b: vector of random effects.
 
 **Link Function:**
 
--   Dichotomous response variable: probit (in case of rare events complementary log-log may be preferable).
+- Dichotomous response variable: probit (in case of rare events complementary log-log may be preferable).
 
--   Outcomes with more than two categories:
+- Outcomes with more than two categories:
 
-    -   Ordinal variable: cumulative
+  - Ordinal variable: cumulative
 
-    -   Nominal variable: generalized logit
+  - Nominal variable: generalized logit
 
 **Random Effects**
 
@@ -44,9 +44,9 @@ GLMM are conditional models and estimate subject-average effects, and the intra-
 
 Maximum likelihood, based on approximations:
 
--   Gauss Hermite Quadrature (GHQ): Integral split in a given number of points.
+- Gauss Hermite Quadrature (GHQ): Integral split in a given number of points.
 
--   Laplace: A specific case of GHQ, using 1 point.
+- Laplace: A specific case of GHQ, using 1 point.
 
 Penalized Likelihood can be used too, but it is known that in binary data **it underestimates variance components and biased results.**
 
@@ -60,7 +60,7 @@ To uniquely identify subjects, a new variable USUBJID was created by concatenati
 
 Additionally, two variables were created using randomly generated values to simulate variables with more than two categories. One was an ordinal variable with values 1, 2, and 3; the other was a nominal variable with categories 'liver', 'lung', and 'bone'. The following SAS code was used:
 
-```sas
+``` sas
 proc format; 
   value respmulti 
   1='Liver' 
@@ -82,13 +82,12 @@ GLMM with GHQ approximation can be fitted using `PROC GLIMMIX` by specifying `qu
 
 Unlike in GEE models, which computed the robust Sandwich S.E. by default, the GLIMMIX procedure displays the model-based S.E. (also called naïve S.E. in R) by default.
 
-```sas
+``` sas
 proc glimmix data=resp method=quad(qpoints=5);
 class trtp(ref="P") avisitn(ref='1') usubjid;
 model outcome=trtp avisitn trtp*avisitn/dist=bin link=logit solution ddfm=BW;/*1*/;
 random intercept /subject=usubjid /*type=vc [2]*/;
 run;
-
 ```
 
 \[1\] Option to set up the ddff (BW=Between-Within, which is the default). Other options include: infinite (none), Kenwardroger, Residual, etc.
@@ -106,13 +105,12 @@ knitr::include_graphics("../images/glmm/SAS_Image_1.png")
 
 Laplace is a particular GHQ where only one point is used. In SAS, it can be obtained in the method statement using either `method=quad(qpoints=<n>)` or `method=Laplace`. Both approaches return similar results with slight differences in later decimal places (See Appendix 1).
 
-```sas
+``` sas
 proc glimmix data=resp method=laplace;
 class trtp(ref="A") avisitn(ref='1') usubjid;
 model outcome=trtp avisitn trtp*avisitn/dist=bin link=logit solution ddfm=BW;
 random intercept /subject=usubjid /*type=vc*/;
 run;
-
 ```
 
 ```{r}
@@ -128,13 +126,12 @@ The PQL approach uses linear approximations instead of likelihood, making it **l
 
 In SAS, this is implemented by default using the Residual Pseudo-Likelihood method (`method=RSPL)`, which is a refinement of PQL which incorporates residual adjustments to better approximate the marginal likelihood, in the GLIMMIX procedure.
 
-```sas
+``` sas
 proc glimmix data=resp method=rspl;
 class trtp(ref="A") avisitn(ref='1') usubjid;
 model outcome=trtp avisitn trtp*avisitn/ dist=bin link=logit solution ddfm=residual;
 random intercept /subject=usubjid;
 run;
-
 ```
 
 ```{r}
@@ -144,7 +141,7 @@ run;
 knitr::include_graphics("../images/glmm/SAS_Image_3.png")
 ```
 
-# SANDWICH SE 
+# SANDWICH SE
 
 As exposed in the R section, the paper by Li. P. and Redden, D.T. (2015) \[2\], suggests using the Between-Within denominator degrees of freedom approximation method when using GLMMs in randomized trials with binary outcomes and small sample size, which is the default option in GLIMMIX.
 
@@ -152,13 +149,12 @@ Additionally, FDA advises "*sponsors to consider using of robust SE method such 
 
 The example below is done using GHQ with n=5 points, but it also works for Laplace approximation.
 
-```sas
+``` sas
 proc glimmix data=resp method=quad(qpoints=5) empirical;
 class trtp(ref="A") avisitn(ref='1') usubjid;
 model outcome=trtp avisitn trtp*avisitn/dist=bin link=logit solution ddfm=BW;
 random intercept /subject=usubjid;
 run;
-
 
 ```
 
@@ -173,15 +169,15 @@ knitr::include_graphics("../images/glmm/SAS_Image_4.png")
 
 Predicted probabilities and odds ratios (ORs) can be obtained in SAS using the `LSMEANS` statement:
 
--   The ILINK option provides back-transformed predicted probabilities.
+- The ILINK option provides back-transformed predicted probabilities.
 
--   The DIFF option, combined with either EXP or ODDSRATIO, computes ORs.
+- The DIFF option, combined with either EXP or ODDSRATIO, computes ORs.
 
--   CL computes confidence intervals.
+- CL computes confidence intervals.
 
     The example below is done using GHQ with n=5 points, but it also works for Laplace approximation.
 
-```sas
+``` sas
 proc glimmix data=resp method=quad(qpoints=5) empirical;
 class trtp(ref="P") avisitn(ref='1') usubjid; 
 model outcome=trtp avisitn trtp*avisitn  / dist=bin link=logit solution  ddfm=betwithin ;
@@ -189,7 +185,6 @@ lsmeans  trtp*avisitn /cl  ilink oddsratio diff;
 random intercept /subject=usubjid ;
 ods output LSMeans = Lsmeans Diffs=Diffs1;
 run; 
-
 ```
 
 **Predicted Probabilities**
@@ -218,14 +213,13 @@ One notable limitation is that the `LSMEANS` statement does not work as expected
 
 ### Ordinal variable
 
-```sas
+``` sas
 proc glimmix data=resp method=quad(qpoints=5) empirical;
-	class trtp(ref="P") avisitn(ref='1') usubjid; 
-	model respord=trtp avisitn trtp*avisitn base / dist=multinomial link=cumlogit solution oddsratio ddfm=betwithin;
-	random intercept /subject=usubjid;
-	ods output ParameterEstimates=ParamMulti_ord;
+    class trtp(ref="P") avisitn(ref='1') usubjid; 
+    model respord=trtp avisitn trtp*avisitn base / dist=multinomial link=cumlogit solution oddsratio ddfm=betwithin;
+    random intercept /subject=usubjid;
+    ods output ParameterEstimates=ParamMulti_ord;
 run; 
-
 ```
 
 ```{r}
@@ -237,15 +231,14 @@ knitr::include_graphics("../images/glmm/SAS_Image_7.png")
 
 ### Nominal variable
 
-```sas
+``` sas
 proc glimmix data=resp method=quad(qpoints=5) ;
-	class trtp(ref="P") avisitn(ref='1') usubjid respnom; 
-	model respnom(order=freq ref=first)=trtp avisitn trtp*avisitn base / dist=multinomial link=glogit  solution ddfm=betwithin ;
-	random intercept /subject=usubjid group=respnom;
-	*lsmeans trtp*avisitn/ diff=control ilink cl oddsratio;
-	ods output ParameterEstimates=ParamMulti_nom;
+    class trtp(ref="P") avisitn(ref='1') usubjid respnom; 
+    model respnom(order=freq ref=first)=trtp avisitn trtp*avisitn base / dist=multinomial link=glogit  solution ddfm=betwithin ;
+    random intercept /subject=usubjid group=respnom;
+    *lsmeans trtp*avisitn/ diff=control ilink cl oddsratio;
+    ods output ParameterEstimates=ParamMulti_nom;
 run; 
-
 ```
 
 ```{r}
@@ -259,7 +252,7 @@ knitr::include_graphics("../images/glmm/SAS_Image_8.png")
 
 ### Laplace: GLIMMIX with method=Laplace vs method=quad(qpoints=1)
 
-```sas
+``` sas
 proc glimmix data=resp method=laplace empirical; 
 class trtp(ref="P") avisitn(ref='1') usubjid;  
 model outcome=trtp avisitn trtp*avisitn/ dist=bin link=logit solution ddfm=BW; 
@@ -276,7 +269,6 @@ run;
 
 proc compare base=ParameterLaplace compare=ParameterGHQ_1p criterion=0.00000001; 
 run; 
-
 ```
 
 ```{r}

@@ -20,8 +20,7 @@ The following table shows the tobit regression analysis, the capabilities of eac
 
 ### Normally distributed data assumption
 
-Here is a table of comparison values between the R functions `censReg::censReg`, `survival::survreg`, `VGAM::vglm`, and SAS `PROC LIFEREG` for the dataset used.
-The statistics around the treatment effect (difference between group A and B, B-A) are provided. Further we also present the estimate of $\sigma$. All numbers are rounded to 4 digits
+Here is a table of comparison values between the R functions `censReg::censReg`, `survival::survreg`, `VGAM::vglm`, and SAS `PROC LIFEREG` for the dataset used. The statistics around the treatment effect (difference between group A and B, B-A) are provided. Further we also present the estimate of $\sigma$. All numbers are rounded to 4 digits
 
 | Statistic          | censReg()  | survreg() | vglm() | LIFEREG | Match | Notes |
 |--------------------|------------|-----------|--------|---------|-------|-------|
@@ -35,6 +34,7 @@ The statistics around the treatment effect (difference between group A and B, B-
 Note: The results of `VGAM::vglm()` are slightly different since an iteratively reweighted least squares (IRLS) algorithm is used for estimation.
 
 ### Note: one-sided p-values
+
 Using SAS `PROC LIFEREG`, one-sided p-values can be easily obtained by adding `UPPER` (in the presented data example this corresponds with $H_1: \mu_B>\mu_A$) or `LOWER` (this corresponds with $H_1: \mu_B<\mu_A$) in the `estimate` statement. In the presented data example, the obtained p-values are:
 
 - `UPPER`: $p_{one-sided} = 0.0119$
@@ -49,10 +49,9 @@ Using R, no option is available with `censReg::censReg` or `survival::survreg` t
 
 For a left one-sided p-value this should be done the other way around. Applying this rule to the results obtained in R, gives similar one-sided p-values as SAS for the presented data example.
 
-
 # Summary and Recommendation
 
-Comparison between SAS `PROC LIFEREG` and R functions `censReg::censReg` and `survival::survreg` show identical results for the dataset tried. 
+Comparison between SAS `PROC LIFEREG` and R functions `censReg::censReg` and `survival::survreg` show identical results for the dataset tried.
 
 Historically and typically the Tobit model is based on the assumption of normal distributed data. Within SAS `PROC LIFEREG` and R `survival::survreg` multiple other different distributional assumption are possible. These include *weibull*, *exponential*, *gaussian*, *logistic*, *lognormal* and *loglogistic* for `survival::survreg`. These include *EXPONENTIAL*, *GAMMA*, *LLOGISTIC*, *LOGISTIC*, *LOGNORMAL*, *NORMAL*, *WEIBULL* for `PROC LIFEREG`.
 

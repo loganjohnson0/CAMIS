@@ -34,7 +34,7 @@ The table below indicates the proportions that are estimated from the data (note
 |-----------------------|---------------|---------------|-----------|
 | Active Response = Yes | $p_{11}$ | $p_{12}$ | $p_1$ |
 | Active Response = No | $p_{21}$ | $p_{22}$ | $(1-p_1)$ |
-| Total | $p_2$ | $(1-p_2)$ | |
+| Total | $p_2$ | $(1-p_2)$ |  |
 
 The proportions of subjects responding on each treatment are:
 

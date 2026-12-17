@@ -28,13 +28,13 @@ B: vector of fixed effects coefficients (p x 1)., b: vector of random effects.
 
 **Link Function:**
 
--   Dichotomous response variable: probit (in case of rare events complementary log-log may be preferable).
+- Dichotomous response variable: probit (in case of rare events complementary log-log may be preferable).
 
--   Outcomes with more than two categories:
+- Outcomes with more than two categories:
 
-    -   Ordinal variable: cumulative
+  - Ordinal variable: cumulative
 
-    -   Nominal variable: generalized logit
+  - Nominal variable: generalized logit
 
 **Random Effects**
 
@@ -44,9 +44,9 @@ GLMM are conditional models and estimate subject-average effects, and the intra-
 
 Maximum likelihood, based on approximations:
 
--   Gauss Hermite Quadrature (GHQ): Integral split in a given number of points.
+- Gauss Hermite Quadrature (GHQ): Integral split in a given number of points.
 
--   Laplace: A specific case of GHQ, using 1 point.
+- Laplace: A specific case of GHQ, using 1 point.
 
 Penalized Likelihood can be used too, but it is known that in binary data it underestimates variance components and biased results.
 

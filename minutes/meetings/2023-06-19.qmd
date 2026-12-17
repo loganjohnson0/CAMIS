@@ -28,13 +28,13 @@ knitr::kable(
 
 # Agenda
 
--   Team announcements - Lyn
--   White paper - Lyn
--   Website progress - Christina
--   Conferences feedback (PSI/IASCT)- Lyn/Christina/Martin/Molly/Aiming/Harshal
--   Conference planning - All
--   CAMIS-ONCO - Soma Sekhar
--   AOB
+- Team announcements - Lyn
+- White paper - Lyn
+- Website progress - Christina
+- Conferences feedback (PSI/IASCT)- Lyn/Christina/Martin/Molly/Aiming/Harshal
+- Conference planning - All
+- CAMIS-ONCO - Soma Sekhar
+- AOB
 
 # Meeting minutes
 
@@ -108,32 +108,32 @@ Lessons learnt for conferences:
 
 **CAMIS- ONCO: Soma Sekhar**
 
--   No update this month, carry to next month. Validation of endpoints (primary/secondary oncology endpoints). Propose to do poster at PHUSE CSS. Once Mia's survival section is loaded. Sema Sekhar to review. Then highlight what's missing - what else you want to add. Max combo. BICR vs RECIST? In future we can discuss how these fit with current CAMIS structure. Focus on the Stats method ideally. ACTION :Christina to email Semar Sekhar once Survival is live on Website.
+- No update this month, carry to next month. Validation of endpoints (primary/secondary oncology endpoints). Propose to do poster at PHUSE CSS. Once Mia's survival section is loaded. Sema Sekhar to review. Then highlight what's missing - what else you want to add. Max combo. BICR vs RECIST? In future we can discuss how these fit with current CAMIS structure. Focus on the Stats method ideally. ACTION :Christina to email Semar Sekhar once Survival is live on Website.
 
 **Previous meeting notes/ Key Information**
 
--   Contacts for Organizations/ Societies
+- Contacts for Organizations/ Societies
 
-    -   PSI /EFSPI (Martin)
+  - PSI /EFSPI (Martin)
 
-    -   R Consortium / PHUSE / RSS (Lyn)
+  - R Consortium / PHUSE / RSS (Lyn)
 
-    -   IASCT (Harshal)
+  - IASCT (Harshal)
 
-    -   ASA (Leon) - TBC who are ASA to reach out to? If Ben has any contacts that Leon could use please let him know.
+  - ASA (Leon) - TBC who are ASA to reach out to? If Ben has any contacts that Leon could use please let him know.
 
-    -   SAS - Contact TBC.
+  - SAS - Contact TBC.
 
--   Roles
+- Roles
 
-    -   Lyn Taylor - Lead
+  - Lyn Taylor - Lead
 
-    -   Christina Fillmore - Website/ co-lead
+  - Christina Fillmore - Website/ co-lead
 
-    -   Soma Sekhar Sriadibhatla- CAMIS ONCO
+  - Soma Sekhar Sriadibhatla- CAMIS ONCO
 
-    -   Harshal Khanolkar - Social media rep
+  - Harshal Khanolkar - Social media rep
 
-    -   Linear models team - Brian Varney, Vikash Jain,
+  - Linear models team - Brian Varney, Vikash Jain,
 
-    -   MMRM - Ben Arancibia / Kevin Kunzmann
+  - MMRM - Ben Arancibia / Kevin Kunzmann

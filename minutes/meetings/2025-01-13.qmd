@@ -84,9 +84,9 @@ ACTION: Lyn to speak Harshil. Focused Role just to write Monthly blogs. -- Bring
 
 When lyn tested new posit workbench method. Can do demo & give access to frequent contributors who struggle with package control using renv / rendering.
 
--   Christina & Michael Walsh will update us at a later meeting. (Eg. PRs with dummy website views)
--   Strategy for how to make Comparison pages more stable with respect to R version changes
--   Possibility to include checks which run the code & check for change
+- Christina & Michael Walsh will update us at a later meeting. (Eg. PRs with dummy website views)
+- Strategy for how to make Comparison pages more stable with respect to R version changes
+- Possibility to include checks which run the code & check for change
 
 *__Key Topics to update__* MMRM (Stephen Waugh), CMH (lyn), Sample size (Agnieszka & Andisheh & Molly), re-organize logistic regression (Lyn/Chi), reference based multiple imputation (Yannick), Miriam (Generalized MMRM)\*\*
 

@@ -22,15 +22,15 @@ The aim is to identify the most suitable R package for each `PROC GLIMMIX` scena
 
 This article focuses on `PROC GLIMMIX` scenarios where the SAS model includes one or more of the following features:
 
--   non-Gaussian outcomes
--   random intercepts or random slopes
--   G-side covariance structures
--   R-side residual covariance structures
--   repeated-measures structures
--   overdispersion or zero inflation
--   ordinal response models
--   spatial or temporal correlation structures
--   `LSMEANS`, `ILINK`, odds ratios, and post-fit contrasts
+- non-Gaussian outcomes
+- random intercepts or random slopes
+- G-side covariance structures
+- R-side residual covariance structures
+- repeated-measures structures
+- overdispersion or zero inflation
+- ordinal response models
+- spatial or temporal correlation structures
+- `LSMEANS`, `ILINK`, odds ratios, and post-fit contrasts
 
 The article does not treat R packages as interchangeable replacements for SAS. Instead, each R implementation is selected according to the `PROC GLIMMIX` model structure, the estimand, and the output required for interpretation.
 
@@ -126,21 +126,21 @@ Before fitting each model, the analysis data should be prepared consistently in 
 
 For each scenario, the following checks should be completed before comparing model outputs:
 
--   Apply the same analysis filters in both languages, including `PARAMCD`, population flags, analysis flags, and baseline exclusions.
+- Apply the same analysis filters in both languages, including `PARAMCD`, population flags, analysis flags, and baseline exclusions.
 
--   Confirm that the same response variable, treatment variable, subject or site identifier, visit variable, and covariates are used.
+- Confirm that the same response variable, treatment variable, subject or site identifier, visit variable, and covariates are used.
 
--   Align categorical reference levels for treatment, sex, race, visit, and any other class variables.
+- Align categorical reference levels for treatment, sex, race, visit, and any other class variables.
 
--   Confirm that binary outcomes use the same event definition in SAS and R.
+- Confirm that binary outcomes use the same event definition in SAS and R.
 
--   Confirm that ordinal outcomes use the same category ordering before comparing cumulative-logit estimates.
+- Confirm that ordinal outcomes use the same category ordering before comparing cumulative-logit estimates.
 
--   Create derived variables consistently, including centred or scaled covariates, visit factors, and log-offset terms.
+- Create derived variables consistently, including centred or scaled covariates, visit factors, and log-offset terms.
 
--   Sort repeated-measures data by subject or site and visit before fitting models with correlation or covariance structures.
+- Sort repeated-measures data by subject or site and visit before fitting models with correlation or covariance structures.
 
--   Verify that the number of observations, number of subjects or sites, and maximum records per cluster match across R and SAS.
+- Verify that the number of observations, number of subjects or sites, and maximum records per cluster match across R and SAS.
 
 These checks help ensure that any remaining differences are attributable to software implementation, estimation method, covariance parameterisation, or post-fit inference rather than inconsistencies in the analysis dataset.
 
@@ -188,17 +188,17 @@ The comparison between R and SAS should be interpreted using a hierarchy of equi
 
 For each scenario, equivalence is assessed using the following criteria:
 
--   **Model specification:** the same response variable, covariates, treatment groups, reference levels, distribution, link function, clustering variable, and random-effects or covariance structure are used where supported.
+- **Model specification:** the same response variable, covariates, treatment groups, reference levels, distribution, link function, clustering variable, and random-effects or covariance structure are used where supported.
 
--   **Analysis population:** the same records are included after applying population flags, analysis flags, parameter filters, visit restrictions, and baseline exclusions.
+- **Analysis population:** the same records are included after applying population flags, analysis flags, parameter filters, visit restrictions, and baseline exclusions.
 
--   **Fixed-effect estimates:** treatment effects and key covariate effects have the same direction, similar magnitude, and comparable standard errors.
+- **Fixed-effect estimates:** treatment effects and key covariate effects have the same direction, similar magnitude, and comparable standard errors.
 
--   **Covariance parameters:** random-effect variances, standard deviations, correlations, and residual variance estimates are comparable when the same structure is available in both languages.
+- **Covariance parameters:** random-effect variances, standard deviations, correlations, and residual variance estimates are comparable when the same structure is available in both languages.
 
--   **Post-fit estimands:** LS-means, response-scale estimates, odds ratios, rate ratios, treatment differences, and contrasts are compared on the same interpretation scale.
+- **Post-fit estimands:** LS-means, response-scale estimates, odds ratios, rate ratios, treatment differences, and contrasts are compared on the same interpretation scale.
 
--   **Clinical or statistical conclusion:** the overall interpretation remains consistent, even where fit statistics, p-values, or confidence intervals differ slightly.
+- **Clinical or statistical conclusion:** the overall interpretation remains consistent, even where fit statistics, p-values, or confidence intervals differ slightly.
 
 AIC, BIC, denominator degrees of freedom, and p-values are treated as secondary comparison criteria unless they are central to the analysis objective. Differences in these quantities should be interpreted in the context of the estimation method and software-specific implementation.
 
@@ -2508,17 +2508,17 @@ Approximate translation is required when the SAS model uses features that are no
 
 Direct equivalence should not be claimed when the R implementation changes the estimand, covariance structure, or parameterisation of the SAS model. This is most relevant when:
 
--   SAS uses R-side covariance for binary or count outcomes.
+- SAS uses R-side covariance for binary or count outcomes.
 
--   R uses GEE as a marginal sensitivity analysis for a conditional GLIMMIX model.
+- R uses GEE as a marginal sensitivity analysis for a conditional GLIMMIX model.
 
--   Ordinal cumulative-logit models use different sign conventions.
+- Ordinal cumulative-logit models use different sign conventions.
 
--   Negative binomial or overdispersion parameters are reported on different scales.
+- Negative binomial or overdispersion parameters are reported on different scales.
 
--   Offset-adjusted response-scale means differ, even when rate ratios agree.
+- Offset-adjusted response-scale means differ, even when rate ratios agree.
 
--   AIC, BIC, degrees of freedom, or p-values differ because of software-specific implementation choices.
+- AIC, BIC, degrees of freedom, or p-values differ because of software-specific implementation choices.
 
 In these cases, the translation should be described as close, approximate, or sensitivity-based.
 

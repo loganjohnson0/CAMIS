@@ -25,17 +25,17 @@ We use `PROC PHREG` in this document.
 
 The bone marrow transplant (BTM) dataset as presented by Guo & So (2018) is used. The dataset has the following variables:
 
--   `Group` has three levels, indicating three disease groups.
+- `Group` has three levels, indicating three disease groups.
 
--   `T` is the disease-free survival time in days. A derived variable `TYears = T/365.25` is used in the analysis.
+- `T` is the disease-free survival time in days. A derived variable `TYears = T/365.25` is used in the analysis.
 
--   `Status` has value 0 if `T` is censored; 1 if `T` is time to relapse; 2 if `T` is time to death.
+- `Status` has value 0 if `T` is censored; 1 if `T` is time to relapse; 2 if `T` is time to death.
 
--   `WaitTime` is the waiting time to transplant in days.
+- `WaitTime` is the waiting time to transplant in days.
 
--   For illustration, a categorical variable `waitCat` is created from `waitTime` as `waitCat = TRUE` if `waitTime > 200`, and `FALSE` otherwise.
+- For illustration, a categorical variable `waitCat` is created from `waitTime` as `waitCat = TRUE` if `waitTime > 200`, and `FALSE` otherwise.
 
-```sas
+``` sas
 proc format;
     value DiseaseGroup 1='ALL'
                       2='AML-Low Risk'
@@ -62,7 +62,7 @@ run;
 
 Starting in SAS/STAT 14.3, all competing events can be estimated together. However, currently this syntax does not allow the `strata` statement.
 
-```sas
+``` sas
 proc phreg data=Bmt;
     title 'Cause-Specific Hazard Regression for Relapse and Death without strata';
     class Group (order=internal ref=first);
@@ -96,7 +96,7 @@ For more information, please see [Guo C and So Y. (2018)](https://support.sas.co
 
 We use `Relapse` as an example.
 
-```sas
+``` sas
 ods output ParameterEstimates=p1;
 proc phreg data=bmt; 
     title 'Cause-Specific Hazard Regression for Relapse with strata';
@@ -120,11 +120,11 @@ Note that if there is no stratification, the results will be the same as from Sy
 
 ## Summary
 
--   In `PROC PHREG`, by default Breslow's method is used for handling ties. To match the default results with R `survival::coxph()` which uses Efron's method, this needs to be requested via `ties = efron` option in the `model` statement.
+- In `PROC PHREG`, by default Breslow's method is used for handling ties. To match the default results with R `survival::coxph()` which uses Efron's method, this needs to be requested via `ties = efron` option in the `model` statement.
 
--   For multi-state models such as a competing risk analysis, the R function `survival::coxph()` by default estimate the standard errors of parameter estimates with a robust sandwich estimator. To match results with R, the option `covsandwich` or `covs` for short, need to be added to the `proc phreg` statement.
+- For multi-state models such as a competing risk analysis, the R function `survival::coxph()` by default estimate the standard errors of parameter estimates with a robust sandwich estimator. To match results with R, the option `covsandwich` or `covs` for short, need to be added to the `proc phreg` statement.
 
--   Due to the different internal numerical estimation methods of R and SAS, results only match up to the 4th decimal places. However, overall consistency can be established between the two for estimating and testing cause-specific hazard ratio using Cox's PH model.
+- Due to the different internal numerical estimation methods of R and SAS, results only match up to the 4th decimal places. However, overall consistency can be established between the two for estimating and testing cause-specific hazard ratio using Cox's PH model.
 
 ## Reference
 

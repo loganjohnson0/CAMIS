@@ -26,21 +26,21 @@ The syntax given here produce results match that produced by the default setting
 
 ## R Package
 
-We use the `survival` package in this document.  
+We use the `survival` package in this document.
 
 ### Data used
 
 The bone marrow transplant (BTM) dataset as presented by Guo & So (2018) is used. The dataset has the following variables:
 
--   `Group` has three levels, indicating three disease groups.
+- `Group` has three levels, indicating three disease groups.
 
--   `T` is the disease-free survival time in days. A derived variable `TYears = T/365.25` is used in the analysis.
+- `T` is the disease-free survival time in days. A derived variable `TYears = T/365.25` is used in the analysis.
 
--   `Status` has value 0 if `T` is censored; 1 if `T` is time to relapse; 2 if `T` is time to death.
+- `Status` has value 0 if `T` is censored; 1 if `T` is time to relapse; 2 if `T` is time to death.
 
--   `WaitTime` is the waiting time to transplant in days.
+- `WaitTime` is the waiting time to transplant in days.
 
--   For illustration, a categorical variable `waitCat` is created from `waitTime` as `waitCat = TRUE` if `waitTime > 200`, and `FALSE` otherwise.
+- For illustration, a categorical variable `waitCat` is created from `waitTime` as `waitCat = TRUE` if `waitTime > 200`, and `FALSE` otherwise.
 
 ```{r}
 #| label: readdata
@@ -106,11 +106,11 @@ The results are identical to those labeled with `1:2` in the earlier outputs und
 
 ## Summary
 
--   In `survival::coxph()` the default method for handling ties is `ties = 'efron'`. To match results with SAS, this needs to be changed to `ties = 'breslow'`.  
+- In `survival::coxph()` the default method for handling ties is `ties = 'efron'`. To match results with SAS, this needs to be changed to `ties = 'breslow'`.
 
--   For multi-state models such as a competing risk analysis, `survival::coxph()` by default estimate the standard errors of parameter estimates with a robust sandwich estimator. To match default results with SAS, this needs to be set to `robust = FALSE`.  
+- For multi-state models such as a competing risk analysis, `survival::coxph()` by default estimate the standard errors of parameter estimates with a robust sandwich estimator. To match default results with SAS, this needs to be set to `robust = FALSE`.
 
--   Due to differences in internal numerical estimation methods of R and SAS, results only match up to the 4th decimal places. However, overall consistency can be established between the two for estimating and testing cause-specific hazard ratio using Cox's PH model.
+- Due to differences in internal numerical estimation methods of R and SAS, results only match up to the 4th decimal places. However, overall consistency can be established between the two for estimating and testing cause-specific hazard ratio using Cox's PH model.
 
 ::: {.callout-note collapse="true" title="Session Info"}
 ```{r}
