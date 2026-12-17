@@ -1,6 +1,6 @@
 ---
 title: "SAS Viya, sasquatch, CAMIS End of Year Nominations, US Connect Poster"
-date: "13 Oct 2025"
+date: 2025-10-13
 categories:
   - 2025
 output:

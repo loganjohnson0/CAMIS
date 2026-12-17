@@ -1,6 +1,6 @@
 ---
 title: "CAMIS-ONCO, Conferences, Academic & regulatory input plans"
-date: "8 Jan 2024"
+date: 2024-01-08
 categories:
   - 2024
 output:

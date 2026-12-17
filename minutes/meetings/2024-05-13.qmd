@@ -1,6 +1,6 @@
 ---
 title: "2024 Goals"
-date: "13 May 2024"
+date: 2024-05-13
 categories:
   - 2024
 output:

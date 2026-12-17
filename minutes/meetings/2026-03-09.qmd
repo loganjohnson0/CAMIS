@@ -1,6 +1,6 @@
 ---
 title: "2026 new content in for GLMM and CI for props" 
-date: "09 March 2026" 
+date: 2026-03-09
 categories:   
   - 2026 
 output:   

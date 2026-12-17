@@ -1,6 +1,6 @@
 ---
 title: "Restart Meeting"
-date: "12Dec2022"
+date: 2022-12-12
 categories:
   - 2022
 output:

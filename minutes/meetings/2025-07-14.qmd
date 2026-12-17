@@ -1,6 +1,6 @@
 ---
 title: "Package selection"
-date: "14 July 2025"
+date: 2025-07-14
 categories:
   - 2025
 output:

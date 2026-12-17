@@ -1,6 +1,6 @@
 ---
 title: "Conference updates & feedback, FDA quartely meeting, CAMIS-ONCO workshop"
-date: "11 Sep 2023"
+date: 2023-09-11
 categories:
   - 2023
 output:

@@ -1,6 +1,6 @@
 ---
 title: "Gen AI for SAS-->R code, Achievements + 2025 objectives"
-date: "14 Oct 2024"
+date: 2024-10-14
 categories:
   - 2024
 output:

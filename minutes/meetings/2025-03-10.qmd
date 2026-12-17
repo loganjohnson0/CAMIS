@@ -1,6 +1,6 @@
 ---
 title: "GDPR for PHUSE WGs & Latest repo updates"
-date: "10 Mar 2025"
+date: 2025-03-10
 categories:
   - 2025
 output:

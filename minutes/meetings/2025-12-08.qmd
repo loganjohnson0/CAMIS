@@ -1,6 +1,6 @@
 ---
 title: "2025 Awards"
-date: "08 December 2025"
+date: 2025-12-08
 categories:
   - 2025
 output:

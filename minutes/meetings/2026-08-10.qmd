@@ -1,6 +1,6 @@
 ---
 title: "New Blog,  updates " 
-date: "10 August 2026" 
+date: 2026-08-10
 categories:   
   - 2026 
 output:   

@@ -1,6 +1,6 @@
 ---
 title: "General linear models is complete"
-date: "8 Apr 2024"
+date: 2024-04-08
 categories:
   - 2024
 output:

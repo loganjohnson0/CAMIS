@@ -1,6 +1,6 @@
 ---
 title: "Novartis Hackathon & Content growth"
-date: "12 Aug 2024"
+date: 2024-08-12
 categories:
   - 2024
 output:
