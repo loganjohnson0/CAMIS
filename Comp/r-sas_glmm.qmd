@@ -568,7 +568,7 @@ or_ci_r
 
 ### SAS
 
-```{{sas}}
+```sas
 {filename scenario temp;}
 
 proc http

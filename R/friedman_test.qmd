@@ -48,9 +48,9 @@ data <- tibble(
 
 ```
 
-### Base R {stats}
+### Base R `stats`
 
-To run a Friedman's test in R you can use the {stats} package. This will return the chi-squared test statistic and p-value. 
+To run a Friedman's test in R you can use the `stats` package. This will return the chi-squared test statistic and p-value. 
 ```{r}
 #| label: friedman-test
 
@@ -60,9 +60,9 @@ friedman_test |>
   broom::tidy()
 ```
 
-### {rstatix}
+### `rstatix`
 
-Alternatively, you can use the {rstatix} package. While these packages give the same results, the {rstatix} results come as a tibble we can easily use. 
+Alternatively, you can use the `rstatix` package. While these packages give the same results, the `rstatix` results come as a tibble we can easily use. 
 ```{r}
 test <- data |>
   rstatix::friedman_test(weight ~ diet | subjid)

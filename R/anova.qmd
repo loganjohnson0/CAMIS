@@ -77,7 +77,7 @@ For a model with two factors, A and B (in that order) the sums of squares will b
 - SS(B | A) for factor B. 
 - SS(AB | B, A) for interaction AB. 
 
-This can be calculated using, the base R {stats} package or the {rstatix} package. Both give the same result. 
+This can be calculated using, the base R `stats` package or the `rstatix` package. Both give the same result. 
 
 ##### stats
 ```{r}
@@ -103,7 +103,7 @@ For a model with two factors, A and B (in that order) the sums of squares will b
 - SS(A | B) for factor A. 
 - SS(B | A) for factor B. 
 
-This can be calculated using the {car} package or the {rstatix} package. Both give the same result.
+This can be calculated using the `car` package or the `rstatix` package. Both give the same result.
 
 
 ##### car
@@ -129,7 +129,7 @@ For a model with two factors, A and B (in that order) the sums of squares will b
 - SS(A | B, AB) for factor A. 
 - SS(B | A, AB) for factor B. 
 
-This can be calculated using the base R {stats} package, the {car} package or the {rstatix} package. All give the same result. 
+This can be calculated using the base R `stats` package, the `car` package or the `rstatix` package. All give the same result. 
 
 Note: Calculating type III sums of squares in R is a bit tricky, because the multi-way ANOVA model is over-paramerterised. So when running the linear model we need to select a design matrix that sums to zero. In R those options will be either `"contr.sum"` or `"contr.poly"`
 

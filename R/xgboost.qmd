@@ -12,15 +12,15 @@ An XGBoost model is based on trees, so we don’t need to do much preprocessing 
 
 There are multiple packages that can be used to to implement xgboost in R.
 
--   [{tidymodels}](https://www.tidymodels.org/)
--   [{xgboost}](https://cran.r-project.org/web/packages/xgboost/index.html)
--   [{caret}](https://cran.r-project.org/web/packages/caret/index.html)
+-   [`tidymodels`](https://www.tidymodels.org/)
+-   [`xgboost`](https://cran.r-project.org/web/packages/xgboost/index.html)
+-   [`caret`](https://cran.r-project.org/web/packages/caret/index.html)
 
-{tidymodels} and {caret} easy ways to access xgboost easily. This example will use {tidymodels} because of the functionality included in {tidymodels} and is being heavily supported by Posit. {caret} was the precursor to {tidymodels} and it is recommended that you use {tidymodels} over {caret} as no new features are being added. 
+`tidymodels` and `caret` easy ways to access xgboost easily. This example will use `tidymodels` because of the functionality included in `tidymodels` and is being heavily supported by Posit. `caret` was the precursor to `tidymodels` and it is recommended that you use `tidymodels` over `caret` as no new features are being added. 
 
 ## Data used
 
-Data used for this example is `birthwt` which is part of the {MASS} package. This data-set considers a number of risk factors associated with birth weight in infants.
+Data used for this example is `birthwt` which is part of the `MASS` package. This data-set considers a number of risk factors associated with birth weight in infants.
 
 ```{r}
 #| output: false
@@ -37,7 +37,7 @@ Our modeling goal using the `birthwt` dataset is to predict whether the birth we
 
 ## Example Code
 
-Use {tidymodels} metadata package to split the data into training and testing data. For classification, we need to change the Low variable into a factor, since currently coded as an integer (0,1).
+Use `tidymodels` metadata package to split the data into training and testing data. For classification, we need to change the Low variable into a factor, since currently coded as an integer (0,1).
 
 ```{r}
 

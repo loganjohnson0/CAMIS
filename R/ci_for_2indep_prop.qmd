@@ -54,7 +54,7 @@ adcibc |>
 
 # Packages
 
-The table below indicates which methods can be produced using each package, for each contrast. Methods are grouped by those that aim to achieve the nominal confidence interval on average, then the 'exact' and continuity adjusted methods that aim to achieve the nominal confidence level as a minimum. 'Exact' methods for RD are covered [below](#exact-methods): {Exact} reproduces all three SAS 'exact' intervals, {exact2x2} reproduces the SAS `METHOD=SCORE` and `METHOD=SCORE2` intervals, and {tern} reproduces `METHOD=NOSCORE`. {ExactCIdiff} also offers an 'exact' method for RD, but run times can be prohibitively long.
+The table below indicates which methods can be produced using each package, for each contrast. Methods are grouped by those that aim to achieve the nominal confidence interval on average, then the 'exact' and continuity adjusted methods that aim to achieve the nominal confidence level as a minimum. 'Exact' methods for RD are covered [below](#exact-methods): `Exact` reproduces all three SAS 'exact' intervals, `exact2x2` reproduces the SAS `METHOD=SCORE` and `METHOD=SCORE2` intervals, and `tern` reproduces `METHOD=NOSCORE`. `ExactCIdiff` also offers an 'exact' method for RD, but run times can be prohibitively long.
 
 |   | ratesci | contingencytables | DescTools | cicalc | gsDesign | PropCIs | cardx |
 |---------|---------|---------|---------|---------|---------|---------|---------|
@@ -74,19 +74,19 @@ The table below indicates which methods can be produced using each package, for 
 | **MN-cc** | RD,RR,OR | \- | \- | \- | \- | \- | \- |
 | **SCAS-cc** | RD,RR,OR | \- | \- | \- | \- | \- | \- |
 
-**The {ratesci} package** has the most extensive coverage of the best-performing methods (Asymptotic Score and MOVER) for all contrasts, including several features not available elsewhere, including the skewness correction for improved symmetrical one-sided coverage (SCAS), corresponding hypothesis tests, an option to apply the MOVER approach with Jeffreys intervals (MOVER-J), and optional 'sliding scale' continuity adjustments across all methods. It also produces a selection of other methods for reference.
+**The `ratesci` package** has the most extensive coverage of the best-performing methods (Asymptotic Score and MOVER) for all contrasts, including several features not available elsewhere, including the skewness correction for improved symmetrical one-sided coverage (SCAS), corresponding hypothesis tests, an option to apply the MOVER approach with Jeffreys intervals (MOVER-J), and optional 'sliding scale' continuity adjustments across all methods. It also produces a selection of other methods for reference.
 
-**The {DescTools} package** has a function `BinomDiffCI()` which produces CIs for RD using numerous different methods including those indicated above plus Brown-Li(Jeffreys), Hauck-Anderson, and Haldane. See [here](https://search.r-project.org/CRAN/refmans/DescTools/html/BinomDiffCI.html) for more detail. The `BinomRatioCI()` function offers several methods for RR CIs, including the approximate (log)normal and Asymptotic Score (Koopman) methods. The methods available for OR are more limited: `OddsRatio()` only has Wald, MLE and mid-P CI methods.
+**The `DescTools` package** has a function `BinomDiffCI()` which produces CIs for RD using numerous different methods including those indicated above plus Brown-Li(Jeffreys), Hauck-Anderson, and Haldane. See [here](https://search.r-project.org/CRAN/refmans/DescTools/html/BinomDiffCI.html) for more detail. The `BinomRatioCI()` function offers several methods for RR CIs, including the approximate (log)normal and Asymptotic Score (Koopman) methods. The methods available for OR are more limited: `OddsRatio()` only has Wald, MLE and mid-P CI methods.
 
-**The {PropCIs} package** has functions `diffscoreci()` for the Miettinen-Nurminen (MN) CI for RD, `riskscoreci()` for the Koopman interval for RR, and `orscoreci()` for the MN CI for OR. It also has functions providing Bayesian tail intervals (with user-specified prior).
+**The `PropCIs` package** has functions `diffscoreci()` for the Miettinen-Nurminen (MN) CI for RD, `riskscoreci()` for the Koopman interval for RR, and `orscoreci()` for the MN CI for OR. It also has functions providing Bayesian tail intervals (with user-specified prior).
 
-**The {contingencytables} package** also provides a good selection of different methods.
+**The `contingencytables` package** also provides a good selection of different methods.
 
-**The {cicalc} package** in general replicates the methods available in SAS, but only for the RD contrast.
+**The `cicalc` package** in general replicates the methods available in SAS, but only for the RD contrast.
 
-**The {gsDesign} package** gives Asymptotic Score intervals (with or without 'N-1' correction) for all contrasts with the `ciBinomial()` function. The package also has functions for the corresponding hypothesis tests, and sample size calculations.
+**The `gsDesign` package** gives Asymptotic Score intervals (with or without 'N-1' correction) for all contrasts with the `ciBinomial()` function. The package also has functions for the corresponding hypothesis tests, and sample size calculations.
 
-**The {cardx} package** has very limited options for comparing proportions - the `cardx::ard_stats_prop_test` function only provides for estimation of RD with the Wald approximate normal method (which is not recommended).
+**The `cardx` package** has very limited options for comparing proportions - the `cardx::ard_stats_prop_test` function only provides for estimation of RD with the Wald approximate normal method (which is not recommended).
 
 ```{=html}
 <!-- #
@@ -151,7 +151,7 @@ cardx::ard_stats_prop_test(
 -->
 ````
 
-### Example code for {DescTools}
+### Example code for `DescTools`
 
 ```{r}
 indat1 <- adcibc2 |>
@@ -208,7 +208,7 @@ DescTools::BinomDiffCI(
   as_tibble(rownames = "Method")
 ```
 
-### Example code for {ratesci}
+### Example code for `ratesci`
 
 ```{r}
 # Selected methods for proximate coverage
@@ -222,7 +222,7 @@ ratesci::rdci(
 )$estimates 
 ```
 
-### Example code for {contingencytables}
+### Example code for `contingencytables`
 
 ```{r}
 
@@ -242,7 +242,7 @@ SAS PROC FREQ offers three 'exact' unconditional methods for RD with the `EXACT 
 | `METHOD=SCORE2` (Agresti-Min) | `Exact::exact.test(method = "z-pooled", tsmethod = "square")`; `exact2x2::uncondExact2x2(method = "score", tsmethod = "square")` | (-0.0371, 0.1821) |
 | `METHOD=NOSCORE` (Santner-Snell) | `Exact::exact.test(method = "santner and snell")`; `tern::prop_diff_uncond_exact()` | (-0.0620, 0.2159) |
 
-### Example code for {Exact}
+### Example code for `Exact`
 
 `Exact::exact.test()` gives all three SAS intervals with `conf.int = TRUE`. It takes a 2x2 table with the groups in rows, and the interval is for the first row minus the second, so the active group goes first. `method = "z-pooled"` uses the score statistic, with `tsmethod = "central"` for two one-sided tests (Chan-Zhang) or `tsmethod = "square"` for a single two-sided test (Agresti-Min), while `method = "santner and snell"` uses the unstandardised difference. The Chan-Zhang and Agresti-Min intervals match SAS to four decimals. The Santner-Snell interval is (-0.06207, 0.21588), so the lower limit rounds to -0.0621 rather than the SAS value of -0.0620. The three calls take about 50 seconds in total for this example.
 
@@ -281,7 +281,7 @@ Exact::exact.test(
 )$conf.int
 ```
 
-### Example code for {exact2x2}
+### Example code for `exact2x2`
 
 `uncondExact2x2()` estimates $p_2 - p_1$ for the arguments `x1, n1, x2, n2`, so the placebo group is given first to obtain the difference active minus placebo. With the default `tsmethod = "central"` the interval inverts two one-sided score tests (Chan-Zhang), while `tsmethod = "square"` inverts a single two-sided score test (Agresti-Min). Each call takes about 20 seconds for this example.
 
@@ -308,11 +308,11 @@ exact2x2::uncondExact2x2(
 )$conf.int
 ```
 
-The option `method = "simple"` (based on the unstandardised difference) gives a narrower interval for this example, (-0.0587, 0.2146), so it does not reproduce SAS `METHOD=NOSCORE`; {tern} is used for that below.
+The option `method = "simple"` (based on the unstandardised difference) gives a narrower interval for this example, (-0.0587, 0.2146), so it does not reproduce SAS `METHOD=NOSCORE`; `tern` is used for that below.
 
-### Example code for {tern}
+### Example code for `tern`
 
-`tern::prop_diff_uncond_exact()` gives the Santner-Snell interval, as SAS `METHOD=NOSCORE`. Versions of {tern} before 0.9.13 could give a narrower interval because tied tables were excluded from the tails (see [tern#1539](https://github.com/pharmaverse/tern/issues/1539)). {tern} is not part of the CAMIS environment, so the code is not run here; with {tern} 0.9.13 it returns (-0.0620, 0.2159).
+`tern::prop_diff_uncond_exact()` gives the Santner-Snell interval, as SAS `METHOD=NOSCORE`. Versions of `tern` before 0.9.13 could give a narrower interval because tied tables were excluded from the tails (see [tern#1539](https://github.com/pharmaverse/tern/issues/1539)). `tern` is not part of the CAMIS environment, so the code is not run here; with `tern` 0.9.13 it returns (-0.0620, 0.2159).
 
 ```{r}
 #| eval: false
@@ -323,7 +323,7 @@ tern::prop_diff_uncond_exact(
 )$diff_ci
 ```
 
-### Example code for {ExactCIdiff}
+### Example code for `ExactCIdiff`
 
 `ExactCIdiff::BinomCI()` implements a different 'exact' method. For the small example in [tern#1539](https://github.com/pharmaverse/tern/issues/1539) (7/15 vs 5/15) it gives the same interval as SAS `METHOD=NOSCORE`, but for this example it did not finish within 10 minutes, so the code is not run here.
 
@@ -345,7 +345,7 @@ The 1-sided performance of selected methods have been compared graphically[@laud
 
 Another relatively recent method, not provided by SAS, is the MOVER approach, which uses a formula adapted from the MOVER (Newcombe Hybrid Score) method for application to ratio contrasts. As for the RD contrast, this may be based on Wilson (MOVER-W) or Jeffreys (MOVER-J) intervals for the proportions in each group.
 
-### Example code for {DescTools}
+### Example code for `DescTools`
 
 ```{r}
 DescTools::BinomRatioCI(
@@ -361,7 +361,7 @@ DescTools::BinomRatioCI(
   as_tibble(rownames = "Method")
 ```
 
-### Example code for {ratesci}
+### Example code for `ratesci`
 
 ```{r}
 # Selected methods for proximate coverage
@@ -375,7 +375,7 @@ ratesci::rrci(
 )$estimates 
 ```
 
-### Example code for {gsDesign}
+### Example code for `gsDesign`
 
 ```{r}
 # Miettinen-Nurminen
@@ -389,7 +389,7 @@ gsDesign::ciBinomial(
 )
 ```
 
-### Example code for {contingencytables}
+### Example code for `contingencytables`
 
 ```{r}
 
@@ -398,7 +398,7 @@ contingencytables::the_2x2_table_CIs_ratio(n = tab2x2)
 
 # Odds Ratio
 
-### Example code for {ratesci}
+### Example code for `ratesci`
 
 ```{r}
 # Selected methods for proximate coverage
@@ -412,7 +412,7 @@ ratesci::orci(
 )$estimates 
 ```
 
-### Example code for {gsDesign}
+### Example code for `gsDesign`
 
 ```{r}
 # Miettinen-Nurminen
@@ -426,9 +426,9 @@ gsDesign::ciBinomial(
 )
 ```
 
-### Example code for {contingencytables}
+### Example code for `contingencytables`
 
-Note there was an error in the {contingencytables} package v3.1.0 for the MOVER-W ("MOVER-R Wilson") method, which has been fixed in v3.1.1.
+Note there was an error in the `contingencytables` package v3.1.0 for the MOVER-W ("MOVER-R Wilson") method, which has been fixed in v3.1.1.
 
 ```{r}
 contingencytables::the_2x2_table_CIs_OR(n = tab2x2)
@@ -436,9 +436,9 @@ contingencytables::the_2x2_table_CIs_OR(n = tab2x2)
 
 # Continuity Adjusted Methods
 
-There are relatively few methods widely available for aligning the minimum coverage with the nominal confidence level. The most versatile option is to use functions from the {ratesci} package, which provides optional continuity adjustments, on a sliding scale from 0 to $0.5/N$, for any of the Asymptotic Score or MOVER methods for any contrast.
+There are relatively few methods widely available for aligning the minimum coverage with the nominal confidence level. The most versatile option is to use functions from the `ratesci` package, which provides optional continuity adjustments, on a sliding scale from 0 to $0.5/N$, for any of the Asymptotic Score or MOVER methods for any contrast.
 
-### Example code for {ratesci}
+### Example code for `ratesci`
 
 ```{r}
 # Selected methods for conservative coverage
@@ -472,10 +472,10 @@ ratesci::rdci(
 
 ## Test for association
 
-The Asymptotic Score methods for all contrasts are inherently consistent with $\chi^2$ tests. What may be less widely known is that there is more than one version of the $\chi^2$ test. The Mee and Koopman methods (without the 'N-1' variance correction) are consistent with the **Karl** Pearson $\chi^2$ (as produced by `stats::chisq.test()`) , while the Miettinen-Nurminen method agrees with the **Egon** Pearson 'N-1' test. (The stratified MN interval agrees with the standard CMH test, which also incorporates the 'N-1' adjustment.) Note that the SCAS (with or without 'N-1' adjustment) also agrees with the same tests for association, because the skewness correction term is zero when $\theta_{RD}=0$ or when $\theta_{RR}$ or $\theta_{OR}=1$. The 'N-1' adjusted $\chi^2$ test is available in the {ratesci} and {gsDesign} packages.
+The Asymptotic Score methods for all contrasts are inherently consistent with $\chi^2$ tests. What may be less widely known is that there is more than one version of the $\chi^2$ test. The Mee and Koopman methods (without the 'N-1' variance correction) are consistent with the **Karl** Pearson $\chi^2$ (as produced by `stats::chisq.test()`) , while the Miettinen-Nurminen method agrees with the **Egon** Pearson 'N-1' test. (The stratified MN interval agrees with the standard CMH test, which also incorporates the 'N-1' adjustment.) Note that the SCAS (with or without 'N-1' adjustment) also agrees with the same tests for association, because the skewness correction term is zero when $\theta_{RD}=0$ or when $\theta_{RR}$ or $\theta_{OR}=1$. The 'N-1' adjusted $\chi^2$ test is available in the `ratesci` and `gsDesign` packages.
 
 ## Non-inferiority test
 
-One important use for CIs for independent proportions is in the analysis of clinical trials aiming to demonstrate non-inferiority for an outcome such as cure rate or relapse rate. The Asymptotic Score methods are naturally suited for this purpose, as they are derived by inverting a score test statistic. Probably the most well-known named test for such analysis is the Farrington-Manning (FM) test, but it is important to note that the FM formula omits the 'N-1' correction factor, so is consistent with the Mee CI, not the Miettinen-Nurminen CI. Non-inferiority tests including the 'N-1' adjustment can be obtained from the {ratesci} and {gsDesign} functions.
+One important use for CIs for independent proportions is in the analysis of clinical trials aiming to demonstrate non-inferiority for an outcome such as cure rate or relapse rate. The Asymptotic Score methods are naturally suited for this purpose, as they are derived by inverting a score test statistic. Probably the most well-known named test for such analysis is the Farrington-Manning (FM) test, but it is important to note that the FM formula omits the 'N-1' correction factor, so is consistent with the Mee CI, not the Miettinen-Nurminen CI. Non-inferiority tests including the 'N-1' adjustment can be obtained from the `ratesci` and `gsDesign` functions.
 
 # References

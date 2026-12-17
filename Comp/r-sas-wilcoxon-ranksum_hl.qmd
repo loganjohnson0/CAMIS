@@ -44,27 +44,27 @@ To view the code implementations, see the [SAS](../SAS/ranksum.qmd) and [R](../R
 
 The following table provides an overview of the supported analyses between R and SAS. A specific comparison of the results and whether they match are provided below.
 
-| Analysis | Supported in R {stats} | Supported in R {coin} | Supported in R {asht} | Supported in SAS | Notes |
+| Analysis | Supported in R `stats` | Supported in R `coin` | Supported in R `asht` | Supported in SAS | Notes |
 |----------|------------------------|-----------------------|-----------------------|------------------|-------|
-| Wilcoxon Rank-Sum -- Normal approximation **with** continuity correction | Yes | No | Yes | Yes | In {coin}, one can add `correct=TRUE`, but note that no error is given and the results of a normal approximation approach **without** continuity correction are provided.
+| Wilcoxon Rank-Sum -- Normal approximation **with** continuity correction | Yes | No | Yes | Yes | In `coin`, one can add `correct=TRUE`, but note that no error is given and the results of a normal approximation approach **without** continuity correction are provided.
 | Wilcoxon Rank-Sum -- Normal approximation **without** continuity correction | Yes | Yes | Yes | Yes |
-| Wilcoxon Rank-Sum -- Exact | Partly | Yes | Partly | Yes | In {stats}, one can only do the exact method when no ties are present.; In {asht}, exact test is possible but the run time is long for larger sample size.
+| Wilcoxon Rank-Sum -- Exact | Partly | Yes | Partly | Yes | In `stats`, one can only do the exact method when no ties are present.; In `asht`, exact test is possible but the run time is long for larger sample size.
 | Wilcoxon Rank-Sum -- Approximative (Monte Carlo simulation) | No | Yes | Yes | Yes | In SAS, "exact wilcoxon / mc n=100000"
 | Hodges-Lehmann estimator -- Asymptotic | Yes | No | No | Yes |
-| Hodges-Lehmann estimator -- Exact | Partly | Yes | No | Yes | In {stats}, one can only do the exact method when no ties are present.
+| Hodges-Lehmann estimator -- Exact | Partly | Yes | No | Yes | In `stats`, one can only do the exact method when no ties are present.
 | Hodges-Lehmann estimator -- Approximative (Monte Carlo simulation) | No | Yes | No | No |
-| Mann-Whitney parameter | No | No | Yes | No | In {asht}, confidence intervals can be obtained using asymptotic approximation, Monte Carlo simulations, or exact methods (for small sample size)
+| Mann-Whitney parameter | No | No | Yes | No | In `asht`, confidence intervals can be obtained using asymptotic approximation, Monte Carlo simulations, or exact methods (for small sample size)
 
 
 ### Wilcoxon Rank Sum test
 
 In the below table the p-values of the Wilcoxon Rank Sum Test with different options are compared.
 
-| Analysis | R {stats} | R {coin} | R {asht} | SAS | Match | Notes |
+| Analysis | R `stats` | R `coin` | R `asht` | SAS | Match | Notes |
 |----------|-----------|----------|----------|-----|-------|-------|
-| Wilcoxon Rank-Sum -- Normal approximation **with** continuity correction | 0.0100 | / | 0.0100 | 0.0100 | Yes | Not possible with {coin}
+| Wilcoxon Rank-Sum -- Normal approximation **with** continuity correction | 0.0100 | / | 0.0100 | 0.0100 | Yes | Not possible with `coin`
 | Wilcoxon Rank-Sum -- Normal approximation **without** continuity correction | 0.0094 | 0.0094 | 0.0094 | 0.0094 | Yes | 
-| Wilcoxon Rank-Sum -- Exact | / | 0.0082 | / | 0.0082 | Yes | Not possible with {stats} since there are ties.; In {asht} run-time very long. 
+| Wilcoxon Rank-Sum -- Exact | / | 0.0082 | / | 0.0082 | Yes | Not possible with `stats` since there are ties.; In `asht` run-time very long. 
 | Wilcoxon Rank-Sum -- Approximative (Monte Carlo simulation) | / | 0.0083 | 0.0083 | 0.0085 | Yes | With 100,000 simulations
 
 
@@ -72,10 +72,10 @@ In the below table the p-values of the Wilcoxon Rank Sum Test with different opt
 
 In the below table the Hodges-Lehmann estimate and 95% confidence intervals are compared.
 
-| Analysis | R {stats} | R {coin} | R {asht} | SAS | Match | Notes |
+| Analysis | R `stats` | R `coin` | R `asht` | SAS | Match | Notes |
 |----------|-----------|----------|----------|-----|-------|-------|
-| Hodges-Lehmann estimator -- Asymptotic | -0.426 (-0.770 to -0.090) | -0.426 (-0.760 to -0.100) | / | -0.425 (-0.770 to -0.090) | No | In {coin}, the CI is the exact CI. The CIs match between {stats} and SAS.
-| Hodges-Lehmann estimator -- Exact | / | -0.425 (-0.760 to -0.100) | / | -0.425 (-0.760 to -0.100) | Yes | Not possible with {stats} since there are ties; In {asht} run-time very long.
+| Hodges-Lehmann estimator -- Asymptotic | -0.426 (-0.770 to -0.090) | -0.426 (-0.760 to -0.100) | / | -0.425 (-0.770 to -0.090) | No | In `coin`, the CI is the exact CI. The CIs match between `stats` and SAS.
+| Hodges-Lehmann estimator -- Exact | / | -0.425 (-0.760 to -0.100) | / | -0.425 (-0.760 to -0.100) | Yes | Not possible with `stats` since there are ties; In `asht` run-time very long.
 | Hodges-Lehmann estimator -- Approximative (Monte Carlo simulation) | / | -0.425 (-0.760 to -0.100) | / | /| / | With 500,000 simulations
 
 
@@ -119,7 +119,7 @@ Suppose we would have the following two hypothesis, where for both Low Dose and 
 
 **Placebo and High Dose group**
 
-Let us the {coin} package in R to compare the Placebo and High Dose group:
+Let us the `coin` package in R to compare the Placebo and High Dose group:
 ```{r}
 # Note: greater implies that H1 is Y1 - Y2 = Placebo - High > 0
 coin::wilcox_test(
@@ -140,7 +140,7 @@ knitr::include_graphics("../images/ranksum/SAS_one_sided_pvalue.png")
 
 **Placebo and Low Dose group**
 
-Let us the {coin} package in R to compare the Placebo and Low Dose group:
+Let us the `coin` package in R to compare the Placebo and Low Dose group:
 ```{r}
 # Note: greater implies that H1 is Y1 - Y2 = Placebo - High > 0
 coin::wilcox_test(
@@ -150,7 +150,7 @@ coin::wilcox_test(
   data = dat_used %>% dplyr::filter(ARM %in% c("Placebo", "Low")))
 ```
 
-In SAS, the following results is obtained. The one-sided p-values clearly do not match ({coin} p-value = 0.9561; SAS p-value = 0.0439). As mentioned above, SAS reports the p-value in the direction of the test statistic. This can cause an *unexpected* one-sided p-value, if your data provides a test statistic in the other directiont than the pre-specified one-sided hypothesis. Do note that $1 - 0.9561 = 0.0439$.
+In SAS, the following results is obtained. The one-sided p-values clearly do not match (`coin` p-value = 0.9561; SAS p-value = 0.0439). As mentioned above, SAS reports the p-value in the direction of the test statistic. This can cause an *unexpected* one-sided p-value, if your data provides a test statistic in the other directiont than the pre-specified one-sided hypothesis. Do note that $1 - 0.9561 = 0.0439$.
 ```{r}
 #| echo: FALSE
 #| fig-align: 'center'
@@ -163,7 +163,7 @@ knitr::include_graphics("../images/ranksum/SAS_one_sided_pvalue2.png")
 
 **Placebo and High Dose group**
 
-Let us the {coin} package in R to compare the Placebo and High Dose group:
+Let us the `coin` package in R to compare the Placebo and High Dose group:
 ```{r}
 # Note: greater implies that H1 is Y1 - Y2 = Placebo - High > 0
 coin::wilcox_test(
@@ -178,7 +178,7 @@ In SAS (see above), the same one-sided p-value of 0.0047 is obtained.
 
 **Placebo and Low Dose group**
 
-Let us the {coin} package in R to compare the Placebo and Low Dose group:
+Let us the `coin` package in R to compare the Placebo and Low Dose group:
 ```{r}
 # Note: greater implies that H1 is Y1 - Y2 = Placebo - High > 0
 coin::wilcox_test(
@@ -188,7 +188,7 @@ coin::wilcox_test(
   data = dat_used %>% dplyr::filter(ARM %in% c("Placebo", "Low")))
 ```
 
-Please see above for the SAS result. The one-sided p-values clearly do not match ({coin} p-value = 0.9574; SAS p-value = 0.0455).
+Please see above for the SAS result. The one-sided p-values clearly do not match (`coin` p-value = 0.9574; SAS p-value = 0.0455).
 
 
 
@@ -198,13 +198,13 @@ Wilcoxon Rank Sum test and the associated Hodges-Lehmann CI are able to be consi
 
 - In SAS the `exact wilcoxon hl` statement is needed to get both the exact p-value and CI.
 
-- In {stats} exact values are only possible when there are no ties and the exact parameter is set to true (`exact = TRUE`). This will give the exact p-value and CI.
+- In `stats` exact values are only possible when there are no ties and the exact parameter is set to true (`exact = TRUE`). This will give the exact p-value and CI.
 
-- In {coin} it is not possible to do a normal approximation **with** continuity correction.
+- In `coin` it is not possible to do a normal approximation **with** continuity correction.
 
-- For the asymptotic Hodges-Lehmann estimator, {stats} and {coin} use an algorithm to define the estimate, whereas SAS provides the *traditional* Hodges-Lehmann estimator. 
+- For the asymptotic Hodges-Lehmann estimator, `stats` and `coin` use an algorithm to define the estimate, whereas SAS provides the *traditional* Hodges-Lehmann estimator. 
 
-If you have a study where you would like to use R for the exact Wilcoxon Rank Sum test and there is the risk of ties, {coin} would be recommended.
+If you have a study where you would like to use R for the exact Wilcoxon Rank Sum test and there is the risk of ties, `coin` would be recommended.
 
 
 

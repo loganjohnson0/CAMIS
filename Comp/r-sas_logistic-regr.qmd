@@ -87,7 +87,7 @@ library(beeca) # for covariate adjustment
 
 ### Logistic regressions
 
-We use the `lung` dataset provided with {survival} R package. Initial data preparation involves generating a new binary outcome based on the weight change.
+We use the `lung` dataset provided with `survival` R package. Initial data preparation involves generating a new binary outcome based on the weight change.
 
 ```{r}
 # the lung dataset is available in ./data/lung_cancer.csv
@@ -100,7 +100,7 @@ glimpse(lung2)
 
 ### g-computation
 
-We use the `trial01` dataset provided with {beeca} R package. Initial data preparation involves setting the treatment indicator as a categorical variable and removing any incomplete cases.
+We use the `trial01` dataset provided with `beeca` R package. Initial data preparation involves setting the treatment indicator as a categorical variable and removing any incomplete cases.
 
 ```{r}
 data("trial01")

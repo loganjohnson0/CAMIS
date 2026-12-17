@@ -38,14 +38,14 @@ There are four identified packages on CRAN, plus one code script published outsi
 ^\#^Klingenberg's implementation of MN weights contains an error.\
 ^\@^Weights defined in Yan & Su 2010[@yan2010]
 
-- [{ratesci}](https://cran.r-project.org/package=ratesci) - `scoreci(..., stratified = TRUE)` includes stratified RD, RR and OR, with options for MN, MH, INV or user-defined weighting. Also includes optional skewness correction via the `skew = TRUE` argument.
-- [{cicalc}](https://cran.r-project.org/web/packages/cicalc/index.html) - `ci_prop_diff_mn_strata()` for stratified RD only, MH weighting, also with option `method = "summary score"` for the Summary Score method, and additional functions `ci_prop_diff_mh_strata()` and `ci_rel_risk_cmh_strata()` for the Mantel-Haenszel methods for RD and RR.
-- [{sasLM}](https://cran.r-project.org/web/packages/cicalc/index.html) - `RDmn(), RRmn() and ORmn()` for all stratified contrasts, MN weighting. `RDinv(), RRinv()` appear to produce approximate normal intervals with inverse variance weighting for RD, RR and similarly `ORcmh()` with MH weighting for OR.
-- [{metalite.ae}](https://cran.r-project.org/web/packages/cicalc/index.html) - `rate_compare()` for stratified RD only, MH weighting applied with the (non-default) `weight = "cmh"` argument.
+- [`ratesci`](https://cran.r-project.org/package=ratesci) - `scoreci(..., stratified = TRUE)` includes stratified RD, RR and OR, with options for MN, MH, INV or user-defined weighting. Also includes optional skewness correction via the `skew = TRUE` argument.
+- [`cicalc`](https://cran.r-project.org/web/packages/cicalc/index.html) - `ci_prop_diff_mn_strata()` for stratified RD only, MH weighting, also with option `method = "summary score"` for the Summary Score method, and additional functions `ci_prop_diff_mh_strata()` and `ci_rel_risk_cmh_strata()` for the Mantel-Haenszel methods for RD and RR.
+- [`sasLM`](https://cran.r-project.org/web/packages/cicalc/index.html) - `RDmn(), RRmn() and ORmn()` for all stratified contrasts, MN weighting. `RDinv(), RRinv()` appear to produce approximate normal intervals with inverse variance weighting for RD, RR and similarly `ORcmh()` with MH weighting for OR.
+- [`metalite.ae`](https://cran.r-project.org/web/packages/cicalc/index.html) - `rate_compare()` for stratified RD only, MH weighting applied with the (non-default) `weight = "cmh"` argument.
 - Publicly-available code associated with a 2014 paper by Klingenberg[@klingenberg2014] at <https://sites.williams.edu/bklingen/files/2013/06/stratMHRD.r>, includes:
   - `strat.MHRD.MN()` which gives the MN CI for RD using MH weights by default (or various other weighting schemes, but the calculation of MN weights contains an error: the `resMLE.MN()` function called by `MN.weights()` does not return estimates of p1 and p2, but rather estimates of the numerator and denominator of the score function)
   - `strat.MHRD()` which offers the approximate Normal Mantel-Haenszel method and Klingenberg's proposed variant of the same, which is implemented in SAS PROC FREQ.
-- The approximate Normal method is also available in the {[contingencytables](https://cran.r-project.org/package=contingencytables)} package `Wald_test_and_CI_common_diff_stratified_2x2()`.
+- The approximate Normal method is also available in the [`contingencytables`](https://cran.r-project.org/package=contingencytables) package `Wald_test_and_CI_common_diff_stratified_2x2()`.
 
 # Data used
 
@@ -106,7 +106,7 @@ indat
 
 Analysis of stratified comparisons of rates is most commonly conducted using the Risk Difference contrast parameter. Example code for producing the Miettinen-Nurminen CI for stratified RD, with either MN or MH weights, is shown below. Notice that the MH weights are the 'first approximation' to the MN weights, so the results are similar, but not identical.
 
-## Example code for {ratesci}
+## Example code for `ratesci`
 
 ```{r}
 # The ratesci::scoreci() function takes input data as vectors of aggregate data per stratum
@@ -148,7 +148,7 @@ ratesci_out1$estimates[, 1:3]
 ratesci_out2$estimates[, 1:3]
 ```
 
-## Example code for {cicalc}
+## Example code for `cicalc`
 
 ```{r}
 #NOTE: set resp as: 1 = responder (event of interest), 0 = non-responders
@@ -220,7 +220,7 @@ if(FALSE) {
 }
 ```
 
-## Example code for {sasLM}
+## Example code for `sasLM`
 
 ```{R}
 # Input dataset must be a data frame with columns named y1, n1, y2, n2
@@ -283,7 +283,7 @@ An alternative to relying on an assumption of a fixed treatment effect across st
 
 # Relative Risk
 
-In some settings, it may be more clinically relevant (or may give more consistent per-stratum estimates) to quantify the treatment effect as a relative risk instead of a difference. Only {ratesci} and {sasLM} provide functions for such analysis. Miettinen and Nurminen applied the same methodology to the estimation of the RR contrast parameter, and Laud proposed the corresponding skewness corrected SCAS method. In the single-stratum case, the skewness correction is found to make substantial improvements to the type 1 error rates for one-sided testing, especially for the RR contrast. Example code for producing the Miettinen-Nurminen and SCAS CIs for stratified RR, with MN weights, is shown below.
+In some settings, it may be more clinically relevant (or may give more consistent per-stratum estimates) to quantify the treatment effect as a relative risk instead of a difference. Only `ratesci` and `sasLM` provide functions for such analysis. Miettinen and Nurminen applied the same methodology to the estimation of the RR contrast parameter, and Laud proposed the corresponding skewness corrected SCAS method. In the single-stratum case, the skewness correction is found to make substantial improvements to the type 1 error rates for one-sided testing, especially for the RR contrast. Example code for producing the Miettinen-Nurminen and SCAS CIs for stratified RR, with MN weights, is shown below.
 
 ```{r}
 # MN method for RR, MN weights:
@@ -332,9 +332,9 @@ ratesci_out4$estimates[, 1:3]
 
 # Odds Ratio
 
-Perhaps more rarely required, a stratified CI may also be produced for an odds ratio contrast. The only R package available for the stratified MN interval in this case is {ratesci}.
+Perhaps more rarely required, a stratified CI may also be produced for an odds ratio contrast. The only R package available for the stratified MN interval in this case is `ratesci`.
 
-The SCAS CI for OR incorporates two separate corrections to the MN formula: one for a skewness correction, and another correction for bias in the score function[@laud2018]. The {sasLM} package `ORmn()` function includes the bias correction, so technically does not give the MN method. (Note the `ORmn1()` function for a single-stratum analysis omits this correction.)
+The SCAS CI for OR incorporates two separate corrections to the MN formula: one for a skewness correction, and another correction for bias in the score function[@laud2018]. The `sasLM` package `ORmn()` function includes the bias correction, so technically does not give the MN method. (Note the `ORmn1()` function for a single-stratum analysis omits this correction.)
 
 It is important to note that for OR, the use of simplified MH weights does not give equivalent results that would match with the CMH test for association. Instead, either MN or INV^\#^ weighting is recommended. The computation of MN weights is simpler for the OR case than for RD and RR, having no iterative element.
 
@@ -495,7 +495,7 @@ ratesci_out6b
 
 ```
 
-{cardx} contains a function `proportion_ci_strat_wilson()` which calculates another type of stratified Wilson CI for unequal proportions[@yan2010], with or without continuity adjustment. {cicalc} offers the same calculation in the `ci_prop_wilson_strata()` function. The underlying methodology used here is different from the {ratesci} version - the interval is constructed from CIs that are calculated separately for each stratum, rather than applying stratification within the score function[@laud2017]. The default weights are those described in the publication, which aim to minimise the weighted sum of the squared interval lengths. The function has the facility to specify other weights (such as proportional to stratum size, for example, or adjusted for known population weights).
+`cardx` contains a function `proportion_ci_strat_wilson()` which calculates another type of stratified Wilson CI for unequal proportions[@yan2010], with or without continuity adjustment. `cicalc` offers the same calculation in the `ci_prop_wilson_strata()` function. The underlying methodology used here is different from the `ratesci` version - the interval is constructed from CIs that are calculated separately for each stratum, rather than applying stratification within the score function[@laud2017]. The default weights are those described in the publication, which aim to minimise the weighted sum of the squared interval lengths. The function has the facility to specify other weights (such as proportional to stratum size, for example, or adjusted for known population weights).
 
 ```{r}
 act <- filter(adcibc, trt == "ACT") 

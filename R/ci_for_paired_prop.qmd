@@ -75,9 +75,9 @@ The estimated paired RD is (35-26)/46 = 0.196. RR is 35/26 = 1.346, and the cond
 
 # Packages
 
-The table below indicates which methods can be produced for paired RD and RR using each package. Methods are grouped by those that aim to achieve the nominal confidence interval on average, then the 'exact' and continuity adjusted methods that aim to achieve the nominal confidence level as a minimum. {ExactCIdiff} appears to be the only package offering an 'exact' method for paired RD, but run times can be prohibitively long.
+The table below indicates which methods can be produced for paired RD and RR using each package. Methods are grouped by those that aim to achieve the nominal confidence interval on average, then the 'exact' and continuity adjusted methods that aim to achieve the nominal confidence level as a minimum. `ExactCIdiff` appears to be the only package offering an 'exact' method for paired RD, but run times can be prohibitively long.
 
-For the conditional OR contrast, both {ratesci} and {contingencytables} offer a selection of transformed intervals.
+For the conditional OR contrast, both `ratesci` and `contingencytables` offer a selection of transformed intervals.
 
 |                            | ratesci | contingencytables | MKinfer | PropCIs |
 |----------------------------|---------|-------------------|---------|---------|
@@ -98,15 +98,15 @@ For the conditional OR contrast, both {ratesci} and {contingencytables} offer a 
 | **Tango/Tang-cc**          | RD,RR   | \-                | \-      | \-      |
 | **SCAS-cc**                | RD,RR   | \-                | \-      | \-      |
 
-**The {ratesci} package** includes the `scorepairci()` function for computing approximate Score confidence intervals for paired RD, RR and OR, with or without skewness correction. The `moverpairci()` function provides MOVER methods for paired RD and RR. The convenience functions `rdpairci()`, `rrpairci()` and `orpairci()` may be used for a side-by-side comparison of computed intervals for each contrast, and these include other inferior methods such as Wald and other normal approximations.
+**The `ratesci` package** includes the `scorepairci()` function for computing approximate Score confidence intervals for paired RD, RR and OR, with or without skewness correction. The `moverpairci()` function provides MOVER methods for paired RD and RR. The convenience functions `rdpairci()`, `rrpairci()` and `orpairci()` may be used for a side-by-side comparison of computed intervals for each contrast, and these include other inferior methods such as Wald and other normal approximations.
 
-**The {contingencytables} package** also provides a selection of different methods, including Wald, MOVER and asymptotic score methods for RD and RR, and transformed Wald, Wilson, Clopper-Pearson and mid-P methods for OR.
+**The `contingencytables` package** also provides a selection of different methods, including Wald, MOVER and asymptotic score methods for RD and RR, and transformed Wald, Wilson, Clopper-Pearson and mid-P methods for OR.
 
-**The {PropCIs} package** offers the `diffpropci.Wald.mp` and `diffpropci.mp` functions for RD only, which give the Wald and Agresti-Min adjusted Wald methods respectively.
+**The `PropCIs` package** offers the `diffpropci.Wald.mp` and `diffpropci.mp` functions for RD only, which give the Wald and Agresti-Min adjusted Wald methods respectively.
 
-**The {MKinfer} package** provides `binomDiffCI()` with a `paired` argument to cater for paired data. When the recommended `method = "wilson-cc"` is used, the MOVER-Wilson method for RD is produced, incorporating Newcombe's adjustment to the estimated correlation (note that here the 'cc' does not refer to a 'continuity correction' in the usual sense).
+**The `MKinfer` package** provides `binomDiffCI()` with a `paired` argument to cater for paired data. When the recommended `method = "wilson-cc"` is used, the MOVER-Wilson method for RD is produced, incorporating Newcombe's adjustment to the estimated correlation (note that here the 'cc' does not refer to a 'continuity correction' in the usual sense).
 
-**The {ExactCIdiff} package** produces exact CIs for paired RD with the `PairedCI()` function. However, it should only be used when the sample size is not too large as it can be computationally intensive with prohibitively long run times.
+**The `ExactCIdiff` package** produces exact CIs for paired RD with the `PairedCI()` function. However, it should only be used when the sample size is not too large as it can be computationally intensive with prohibitively long run times.
 
 # Paired Proportion Difference
 
@@ -125,7 +125,7 @@ library(contingencytables)
 options(digits=6)
 ```
 
-### Example code for {ratesci}
+### Example code for `ratesci`
 
 ```{r}
 
@@ -138,7 +138,7 @@ ratesci::rdpairci(x = x,
 
 ```
 
-### Example code for {contingencytables}
+### Example code for `contingencytables`
 
 ```{r}
 xmat <- matrix(x, nrow = 2, byrow = TRUE)
@@ -149,7 +149,7 @@ contingencytables::the_paired_2x2_table_CIs_difference(xmat)
 
 For technical details on the methods for calculating confidence intervals for a paired RR see the corresponding [SAS page](https://psiaims.github.io/CAMIS/SAS/ci_for_prop.html#methods-for-calculating-confidence-intervals-for-a-matched-pair-proportion).
 
-### Example code for {ratesci}
+### Example code for `ratesci`
 
 ```{r}
 
@@ -159,7 +159,7 @@ ratesci::rrpairci(x = x,
                   precis = 6)
 ```
 
-### Example code for {contingencytables}
+### Example code for `contingencytables`
 
 ```{r}
 
@@ -171,7 +171,7 @@ contingencytables::the_paired_2x2_table_CIs_ratio(xmat)
 
 For technical details on the methods for calculating confidence intervals for a conditional OR from paired date see the corresponding [SAS page](https://psiaims.github.io/CAMIS/SAS/ci_for_prop.html#methods-for-calculating-confidence-intervals-for-a-matched-pair-proportion).
 
-### Example code for {ratesci}
+### Example code for `ratesci`
 
 ```{r}
 
@@ -182,7 +182,7 @@ ratesci::orpairci(x = x,
 
 ```
 
-### Example code for {contingencytables}
+### Example code for `contingencytables`
 
 ```{r}
 contingencytables::the_paired_2x2_table_CIs_OR(xmat)
@@ -190,9 +190,9 @@ contingencytables::the_paired_2x2_table_CIs_OR(xmat)
 
 # Continuity Adjusted Methods
 
-There are relatively few methods widely available for aligning the minimum coverage with the nominal confidence level. The most versatile option is to use functions from the {ratesci} package, which provides optional continuity adjustments, on a sliding scale from 0 to $0.5/N$, for any of the Asymptotic Score or MOVER methods for any contrast.
+There are relatively few methods widely available for aligning the minimum coverage with the nominal confidence level. The most versatile option is to use functions from the `ratesci` package, which provides optional continuity adjustments, on a sliding scale from 0 to $0.5/N$, for any of the Asymptotic Score or MOVER methods for any contrast.
 
-### Example code for {ratesci}
+### Example code for `ratesci`
 
 ```{r}
 # Selected methods for conservative coverage 

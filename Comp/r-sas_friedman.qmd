@@ -33,7 +33,7 @@ Let's see distribution of `df_bp`
 ggpubr::ggboxplot(df_bp, x = "time_point", y = "bp", add = "jitter")
 ```
 
-## Example Code using {rstatix}
+## Example Code using `rstatix`
 
 In R, **friedman_test** can be used to compare multiple means of rank in `bp` grouped by `time_point`, stratified by `subjid`.
 
@@ -43,7 +43,7 @@ res.fried <- df_bp |>
 res.fried
 ```
 
-## Example Code using {PROC FREQ}
+## Example Code using `PROC FREQ`
 
 In SAS, **CMH2** option of PROC FREQ is used to perform Friedman's test.
 

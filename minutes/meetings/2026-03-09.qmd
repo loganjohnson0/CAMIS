@@ -37,7 +37,7 @@ New content in
 
 -   Upgrade of renv to later R version, led to many files changing 100+ files. So make sure you pull down latest repo before you do a PR.
 
--   upgrade also led to different code needed for SAS code / SAS files. Use 3 back ticks & {SAS} instead of {r} and #\|eval: false . see Generalized Linear Mixed Models (GLMM) SAS file as a good example.
+-   upgrade also led to different code needed for SAS code / SAS files. Use 3 back ticks & `SAS` instead of `r` and #\|eval: false . see Generalized Linear Mixed Models (GLMM) SAS file as a good example.
 
 **Ongoing planned new content for 2026**
 
