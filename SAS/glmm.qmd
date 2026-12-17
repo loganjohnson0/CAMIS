@@ -177,7 +177,7 @@ Predicted probabilities and odds ratios (ORs) can be obtained in SAS using the `
 
 -   The DIFF option, combined with either EXP or ODDSRATIO, computes ORs.
 
--    CL computes confidence intervals.
+-   CL computes confidence intervals.
 
     The example below is done using GHQ with n=5 points, but it also works for Laplace approximation.
 

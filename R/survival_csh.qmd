@@ -106,7 +106,7 @@ The results are identical to those labeled with `1:2` in the earlier outputs und
 
 ## Summary
 
--   In `survival::coxph()` the default method for handling ties is `ties = 'efron'`. To match results with SAS, this needs to be changed to `ties = `breslow`.  
+-   In `survival::coxph()` the default method for handling ties is `ties = 'efron'`. To match results with SAS, this needs to be changed to `ties = 'breslow'`.  
 
 -   For multi-state models such as a competing risk analysis, `survival::coxph()` by default estimate the standard errors of parameter estimates with a robust sandwich estimator. To match default results with SAS, this needs to be set to `robust = FALSE`.  
 
