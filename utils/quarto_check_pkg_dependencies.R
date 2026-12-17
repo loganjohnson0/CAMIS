@@ -22,8 +22,7 @@ qmd_files <- dir_ls(here(), recurse = TRUE, type = "file", glob = "*.qmd")
 # The QMD files that do (or could) use python, cross joined to every
 # python package. Current renv dependencies don't check for python, so
 # assume that every python script uses every python package
-python_deps <-
-  read_lines(here("requirements.txt")) |>
+python_deps <- read_lines(here("requirements.txt")) |>
   tibble(package_version = _) |>
   mutate(
     package = str_extract(package_version, "^[^=]+"),
@@ -36,8 +35,7 @@ python_deps <-
 
 # Get current RENV dependencies of each QMD file
 # For each package in those dependencies, get the current package hash
-qmd_deps <-
-  dependencies(qmd_files) |>
+qmd_deps <- dependencies(qmd_files) |>
   # dependencies produces duplicates
   distinct() |>
   select(full_path = Source, package = Package) |>
@@ -75,8 +73,7 @@ if (file_exists(here("data/quarto_pkg_dependencies.csv"))) {
 }
 
 # Compare the old and new dependencies
-diff <-
-  qmd_deps |>
+diff <- qmd_deps |>
   full_join(
     # Before full join, remove all files that no longer exist
     semi_join(old_qmd_deps, qmd_deps, "local_path"),

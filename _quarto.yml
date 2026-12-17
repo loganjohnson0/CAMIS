@@ -61,6 +61,6 @@ format:
 execute:
   freeze: auto
 
-quarto-required: "^2"
+quarto-required: "^1.8"
 
 editor: visual

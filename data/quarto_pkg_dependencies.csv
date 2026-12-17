@@ -107,6 +107,8 @@ Comp/r-sas-python_survey-stats-summary.qmd,pyparsing,3.1.2
 Comp/r-sas-python_survey-stats-summary.qmd,python-dateutil,2.9.0.post0
 Comp/r-sas-python_survey-stats-summary.qmd,python-json-logger,2.0.7
 Comp/r-sas-python_survey-stats-summary.qmd,pytz,2024.1
+Comp/r-sas-python_survey-stats-summary.qmd,pywin32,312
+Comp/r-sas-python_survey-stats-summary.qmd,pywinpty,3.1.2
 Comp/r-sas-python_survey-stats-summary.qmd,pyzmq,25.1.2
 Comp/r-sas-python_survey-stats-summary.qmd,qtconsole,5.5.1
 Comp/r-sas-python_survey-stats-summary.qmd,referencing,0.34.0
@@ -119,6 +121,7 @@ Comp/r-sas-python_survey-stats-summary.qmd,samplics,0.4.22
 Comp/r-sas-python_survey-stats-summary.qmd,scikit-learn,1.5.1
 Comp/r-sas-python_survey-stats-summary.qmd,scipy,1.14.0
 Comp/r-sas-python_survey-stats-summary.qmd,sessioninfo,0cffa1e2f8c8a67e000fc75db09892f1
+Comp/r-sas-python_survey-stats-summary.qmd,setuptools,84.2.1
 Comp/r-sas-python_survey-stats-summary.qmd,six,1.16.0
 Comp/r-sas-python_survey-stats-summary.qmd,sniffio,1.3.1
 Comp/r-sas-python_survey-stats-summary.qmd,soupsieve,2.5
@@ -141,6 +144,7 @@ Comp/r-sas-python_survey-stats-summary.qmd,wcwidth,0.2.13
 Comp/r-sas-python_survey-stats-summary.qmd,webcolors,1.13
 Comp/r-sas-python_survey-stats-summary.qmd,webencodings,0.5.1
 Comp/r-sas-python_survey-stats-summary.qmd,websocket-client,1.7.0
+Comp/r-sas-python_survey-stats-summary.qmd,wheel,0.48.0
 Comp/r-sas-python_survey-stats-summary.qmd,widgetsnbextension,4.0.10
 Comp/r-sas-python_survey-stats-summary.qmd,zipp,3.18.1
 Comp/r-sas-summary-stats.qmd,knitr,27682babb50f03b6eb7939ea69ec79ca
@@ -545,31 +549,23 @@ R/survival_csh.qmd,survival,4.6.1
 R/survival_csh.qmd,tidyverse,c328568cd14ea89a83bd4ca7f54ae07e
 R/tipping_point.qmd,dplyr,d71f190466b9496cf8543c76641be5cf
 R/tipping_point.qmd,emmeans,4b1a9deaadc921992795563ef658ca19
-R/tipping_point.qmd,furrr,fe9f6c435f0414d91239025eef7b524c
-R/tipping_point.qmd,future,4de585b60e8ae1881bd1e541363214c4
 R/tipping_point.qmd,ggplot2,98520fe6b2745c466dca8e46aaa86242
 R/tipping_point.qmd,gridExtra,4e172eb9a8e2e01e0494ea230b73f068
 R/tipping_point.qmd,gt,7153ac3985ed54f1a318590b73950329
+R/tipping_point.qmd,here,e5114f2abe04168238181913a8572358
 R/tipping_point.qmd,knitr,27682babb50f03b6eb7939ea69ec79ca
 R/tipping_point.qmd,labelled,63c6e86a4e86615462522808af9e15a5
 R/tipping_point.qmd,mice,e3ecc7124c31517d341f78457d393db7
+R/tipping_point.qmd,mirai,4.6.1
 R/tipping_point.qmd,mmrm,9e03ced755deb0f4983018780a73099e
 R/tipping_point.qmd,parallelly,a21defc75d66882933d80b7ae824a7b1
 R/tipping_point.qmd,purrr,0a35605539b085a4828ec55ad973fe60
 R/tipping_point.qmd,rbmi,7375406ade6cdd7c429716cc4a0f7c4f
+R/tipping_point.qmd,rlang,8d05afdb0b0dd5ef01b306db289fe21f
 R/tipping_point.qmd,rmarkdown,f34039d57d861d2869cbf9be813ed08e
 R/tipping_point.qmd,rstan,5f47b80f0db40503697eef138a31a6ef
 R/tipping_point.qmd,sessioninfo,0cffa1e2f8c8a67e000fc75db09892f1
 R/tipping_point.qmd,tidyr,a4fa2f5876396f04814cb9d8d9ab89e9
-R/tmp_ci_test.qmd,DescTools,22a99741fe397d2102777b56b92891f4
-R/tmp_ci_test.qmd,Exact,72eeb792b6ae3bef92624916c328bcff
-R/tmp_ci_test.qmd,cardx,6eed70361109b605cc66b3ba340e44a5
-R/tmp_ci_test.qmd,contingencytables,8428e33b6a3b50c03f6122cf18755735
-R/tmp_ci_test.qmd,exact2x2,594e83bbd8c71c934de13c6cd6a74658
-R/tmp_ci_test.qmd,gsDesign,6e11a712fdb397f6b33a1cd87c786a33
-R/tmp_ci_test.qmd,ratesci,7f949be27d3785245d2e2bc68a9768bd
-R/tmp_ci_test.qmd,rmarkdown,f34039d57d861d2869cbf9be813ed08e
-R/tmp_ci_test.qmd,tidyverse,c328568cd14ea89a83bd4ca7f54ae07e
 R/tobit regression.qmd,VGAM,d0c561977ba6b718d3261aa60b417c2d
 R/tobit regression.qmd,broom,b91eb25282a25d746f84dbd340ace9db
 R/tobit regression.qmd,censReg,c582a0459f3131331524509f9dace461
@@ -920,6 +916,8 @@ python/MANOVA.qmd,pyparsing,3.1.2
 python/MANOVA.qmd,python-dateutil,2.9.0.post0
 python/MANOVA.qmd,python-json-logger,2.0.7
 python/MANOVA.qmd,pytz,2024.1
+python/MANOVA.qmd,pywin32,312
+python/MANOVA.qmd,pywinpty,3.1.2
 python/MANOVA.qmd,pyzmq,25.1.2
 python/MANOVA.qmd,qtconsole,5.5.1
 python/MANOVA.qmd,referencing,0.34.0
@@ -930,6 +928,7 @@ python/MANOVA.qmd,rpds-py,0.18.0
 python/MANOVA.qmd,samplics,0.4.22
 python/MANOVA.qmd,scikit-learn,1.5.1
 python/MANOVA.qmd,scipy,1.14.0
+python/MANOVA.qmd,setuptools,84.2.1
 python/MANOVA.qmd,six,1.16.0
 python/MANOVA.qmd,sniffio,1.3.1
 python/MANOVA.qmd,soupsieve,2.5
@@ -951,6 +950,7 @@ python/MANOVA.qmd,wcwidth,0.2.13
 python/MANOVA.qmd,webcolors,1.13
 python/MANOVA.qmd,webencodings,0.5.1
 python/MANOVA.qmd,websocket-client,1.7.0
+python/MANOVA.qmd,wheel,0.48.0
 python/MANOVA.qmd,widgetsnbextension,4.0.10
 python/MANOVA.qmd,zipp,3.18.1
 python/Rounding.qmd,Babel,2.14.0
@@ -1044,6 +1044,8 @@ python/Rounding.qmd,pyparsing,3.1.2
 python/Rounding.qmd,python-dateutil,2.9.0.post0
 python/Rounding.qmd,python-json-logger,2.0.7
 python/Rounding.qmd,pytz,2024.1
+python/Rounding.qmd,pywin32,312
+python/Rounding.qmd,pywinpty,3.1.2
 python/Rounding.qmd,pyzmq,25.1.2
 python/Rounding.qmd,qtconsole,5.5.1
 python/Rounding.qmd,referencing,0.34.0
@@ -1054,6 +1056,7 @@ python/Rounding.qmd,rpds-py,0.18.0
 python/Rounding.qmd,samplics,0.4.22
 python/Rounding.qmd,scikit-learn,1.5.1
 python/Rounding.qmd,scipy,1.14.0
+python/Rounding.qmd,setuptools,84.2.1
 python/Rounding.qmd,six,1.16.0
 python/Rounding.qmd,sniffio,1.3.1
 python/Rounding.qmd,soupsieve,2.5
@@ -1075,6 +1078,7 @@ python/Rounding.qmd,wcwidth,0.2.13
 python/Rounding.qmd,webcolors,1.13
 python/Rounding.qmd,webencodings,0.5.1
 python/Rounding.qmd,websocket-client,1.7.0
+python/Rounding.qmd,wheel,0.48.0
 python/Rounding.qmd,widgetsnbextension,4.0.10
 python/Rounding.qmd,zipp,3.18.1
 python/Summary_statistics.qmd,Babel,2.14.0
@@ -1168,6 +1172,8 @@ python/Summary_statistics.qmd,pyparsing,3.1.2
 python/Summary_statistics.qmd,python-dateutil,2.9.0.post0
 python/Summary_statistics.qmd,python-json-logger,2.0.7
 python/Summary_statistics.qmd,pytz,2024.1
+python/Summary_statistics.qmd,pywin32,312
+python/Summary_statistics.qmd,pywinpty,3.1.2
 python/Summary_statistics.qmd,pyzmq,25.1.2
 python/Summary_statistics.qmd,qtconsole,5.5.1
 python/Summary_statistics.qmd,referencing,0.34.0
@@ -1178,6 +1184,7 @@ python/Summary_statistics.qmd,rpds-py,0.18.0
 python/Summary_statistics.qmd,samplics,0.4.22
 python/Summary_statistics.qmd,scikit-learn,1.5.1
 python/Summary_statistics.qmd,scipy,1.14.0
+python/Summary_statistics.qmd,setuptools,84.2.1
 python/Summary_statistics.qmd,six,1.16.0
 python/Summary_statistics.qmd,sniffio,1.3.1
 python/Summary_statistics.qmd,soupsieve,2.5
@@ -1199,6 +1206,7 @@ python/Summary_statistics.qmd,wcwidth,0.2.13
 python/Summary_statistics.qmd,webcolors,1.13
 python/Summary_statistics.qmd,webencodings,0.5.1
 python/Summary_statistics.qmd,websocket-client,1.7.0
+python/Summary_statistics.qmd,wheel,0.48.0
 python/Summary_statistics.qmd,widgetsnbextension,4.0.10
 python/Summary_statistics.qmd,zipp,3.18.1
 python/ancova.qmd,Babel,2.14.0
@@ -1292,6 +1300,8 @@ python/ancova.qmd,pyparsing,3.1.2
 python/ancova.qmd,python-dateutil,2.9.0.post0
 python/ancova.qmd,python-json-logger,2.0.7
 python/ancova.qmd,pytz,2024.1
+python/ancova.qmd,pywin32,312
+python/ancova.qmd,pywinpty,3.1.2
 python/ancova.qmd,pyzmq,25.1.2
 python/ancova.qmd,qtconsole,5.5.1
 python/ancova.qmd,referencing,0.34.0
@@ -1302,6 +1312,7 @@ python/ancova.qmd,rpds-py,0.18.0
 python/ancova.qmd,samplics,0.4.22
 python/ancova.qmd,scikit-learn,1.5.1
 python/ancova.qmd,scipy,1.14.0
+python/ancova.qmd,setuptools,84.2.1
 python/ancova.qmd,six,1.16.0
 python/ancova.qmd,sniffio,1.3.1
 python/ancova.qmd,soupsieve,2.5
@@ -1323,6 +1334,7 @@ python/ancova.qmd,wcwidth,0.2.13
 python/ancova.qmd,webcolors,1.13
 python/ancova.qmd,webencodings,0.5.1
 python/ancova.qmd,websocket-client,1.7.0
+python/ancova.qmd,wheel,0.48.0
 python/ancova.qmd,widgetsnbextension,4.0.10
 python/ancova.qmd,zipp,3.18.1
 python/anova.qmd,Babel,2.14.0
@@ -1416,6 +1428,8 @@ python/anova.qmd,pyparsing,3.1.2
 python/anova.qmd,python-dateutil,2.9.0.post0
 python/anova.qmd,python-json-logger,2.0.7
 python/anova.qmd,pytz,2024.1
+python/anova.qmd,pywin32,312
+python/anova.qmd,pywinpty,3.1.2
 python/anova.qmd,pyzmq,25.1.2
 python/anova.qmd,qtconsole,5.5.1
 python/anova.qmd,referencing,0.34.0
@@ -1426,6 +1440,7 @@ python/anova.qmd,rpds-py,0.18.0
 python/anova.qmd,samplics,0.4.22
 python/anova.qmd,scikit-learn,1.5.1
 python/anova.qmd,scipy,1.14.0
+python/anova.qmd,setuptools,84.2.1
 python/anova.qmd,six,1.16.0
 python/anova.qmd,sniffio,1.3.1
 python/anova.qmd,soupsieve,2.5
@@ -1447,6 +1462,7 @@ python/anova.qmd,wcwidth,0.2.13
 python/anova.qmd,webcolors,1.13
 python/anova.qmd,webencodings,0.5.1
 python/anova.qmd,websocket-client,1.7.0
+python/anova.qmd,wheel,0.48.0
 python/anova.qmd,widgetsnbextension,4.0.10
 python/anova.qmd,zipp,3.18.1
 python/binomial_test.qmd,Babel,2.14.0
@@ -1540,6 +1556,8 @@ python/binomial_test.qmd,pyparsing,3.1.2
 python/binomial_test.qmd,python-dateutil,2.9.0.post0
 python/binomial_test.qmd,python-json-logger,2.0.7
 python/binomial_test.qmd,pytz,2024.1
+python/binomial_test.qmd,pywin32,312
+python/binomial_test.qmd,pywinpty,3.1.2
 python/binomial_test.qmd,pyzmq,25.1.2
 python/binomial_test.qmd,qtconsole,5.5.1
 python/binomial_test.qmd,referencing,0.34.0
@@ -1550,6 +1568,7 @@ python/binomial_test.qmd,rpds-py,0.18.0
 python/binomial_test.qmd,samplics,0.4.22
 python/binomial_test.qmd,scikit-learn,1.5.1
 python/binomial_test.qmd,scipy,1.14.0
+python/binomial_test.qmd,setuptools,84.2.1
 python/binomial_test.qmd,six,1.16.0
 python/binomial_test.qmd,sniffio,1.3.1
 python/binomial_test.qmd,soupsieve,2.5
@@ -1571,6 +1590,7 @@ python/binomial_test.qmd,wcwidth,0.2.13
 python/binomial_test.qmd,webcolors,1.13
 python/binomial_test.qmd,webencodings,0.5.1
 python/binomial_test.qmd,websocket-client,1.7.0
+python/binomial_test.qmd,wheel,0.48.0
 python/binomial_test.qmd,widgetsnbextension,4.0.10
 python/binomial_test.qmd,zipp,3.18.1
 python/chi-square.qmd,Babel,2.14.0
@@ -1664,6 +1684,8 @@ python/chi-square.qmd,pyparsing,3.1.2
 python/chi-square.qmd,python-dateutil,2.9.0.post0
 python/chi-square.qmd,python-json-logger,2.0.7
 python/chi-square.qmd,pytz,2024.1
+python/chi-square.qmd,pywin32,312
+python/chi-square.qmd,pywinpty,3.1.2
 python/chi-square.qmd,pyzmq,25.1.2
 python/chi-square.qmd,qtconsole,5.5.1
 python/chi-square.qmd,referencing,0.34.0
@@ -1674,6 +1696,7 @@ python/chi-square.qmd,rpds-py,0.18.0
 python/chi-square.qmd,samplics,0.4.22
 python/chi-square.qmd,scikit-learn,1.5.1
 python/chi-square.qmd,scipy,1.14.0
+python/chi-square.qmd,setuptools,84.2.1
 python/chi-square.qmd,six,1.16.0
 python/chi-square.qmd,sniffio,1.3.1
 python/chi-square.qmd,soupsieve,2.5
@@ -1695,6 +1718,7 @@ python/chi-square.qmd,wcwidth,0.2.13
 python/chi-square.qmd,webcolors,1.13
 python/chi-square.qmd,webencodings,0.5.1
 python/chi-square.qmd,websocket-client,1.7.0
+python/chi-square.qmd,wheel,0.48.0
 python/chi-square.qmd,widgetsnbextension,4.0.10
 python/chi-square.qmd,zipp,3.18.1
 python/correlation.qmd,Babel,2.14.0
@@ -1788,6 +1812,8 @@ python/correlation.qmd,pyparsing,3.1.2
 python/correlation.qmd,python-dateutil,2.9.0.post0
 python/correlation.qmd,python-json-logger,2.0.7
 python/correlation.qmd,pytz,2024.1
+python/correlation.qmd,pywin32,312
+python/correlation.qmd,pywinpty,3.1.2
 python/correlation.qmd,pyzmq,25.1.2
 python/correlation.qmd,qtconsole,5.5.1
 python/correlation.qmd,referencing,0.34.0
@@ -1798,6 +1824,7 @@ python/correlation.qmd,rpds-py,0.18.0
 python/correlation.qmd,samplics,0.4.22
 python/correlation.qmd,scikit-learn,1.5.1
 python/correlation.qmd,scipy,1.14.0
+python/correlation.qmd,setuptools,84.2.1
 python/correlation.qmd,six,1.16.0
 python/correlation.qmd,sniffio,1.3.1
 python/correlation.qmd,soupsieve,2.5
@@ -1819,6 +1846,7 @@ python/correlation.qmd,wcwidth,0.2.13
 python/correlation.qmd,webcolors,1.13
 python/correlation.qmd,webencodings,0.5.1
 python/correlation.qmd,websocket-client,1.7.0
+python/correlation.qmd,wheel,0.48.0
 python/correlation.qmd,widgetsnbextension,4.0.10
 python/correlation.qmd,zipp,3.18.1
 python/kruskal_wallis.qmd,Babel,2.14.0
@@ -1912,6 +1940,8 @@ python/kruskal_wallis.qmd,pyparsing,3.1.2
 python/kruskal_wallis.qmd,python-dateutil,2.9.0.post0
 python/kruskal_wallis.qmd,python-json-logger,2.0.7
 python/kruskal_wallis.qmd,pytz,2024.1
+python/kruskal_wallis.qmd,pywin32,312
+python/kruskal_wallis.qmd,pywinpty,3.1.2
 python/kruskal_wallis.qmd,pyzmq,25.1.2
 python/kruskal_wallis.qmd,qtconsole,5.5.1
 python/kruskal_wallis.qmd,referencing,0.34.0
@@ -1922,6 +1952,7 @@ python/kruskal_wallis.qmd,rpds-py,0.18.0
 python/kruskal_wallis.qmd,samplics,0.4.22
 python/kruskal_wallis.qmd,scikit-learn,1.5.1
 python/kruskal_wallis.qmd,scipy,1.14.0
+python/kruskal_wallis.qmd,setuptools,84.2.1
 python/kruskal_wallis.qmd,six,1.16.0
 python/kruskal_wallis.qmd,sniffio,1.3.1
 python/kruskal_wallis.qmd,soupsieve,2.5
@@ -1943,6 +1974,7 @@ python/kruskal_wallis.qmd,wcwidth,0.2.13
 python/kruskal_wallis.qmd,webcolors,1.13
 python/kruskal_wallis.qmd,webencodings,0.5.1
 python/kruskal_wallis.qmd,websocket-client,1.7.0
+python/kruskal_wallis.qmd,wheel,0.48.0
 python/kruskal_wallis.qmd,widgetsnbextension,4.0.10
 python/kruskal_wallis.qmd,zipp,3.18.1
 python/linear_regression.qmd,Babel,2.14.0
@@ -2036,6 +2068,8 @@ python/linear_regression.qmd,pyparsing,3.1.2
 python/linear_regression.qmd,python-dateutil,2.9.0.post0
 python/linear_regression.qmd,python-json-logger,2.0.7
 python/linear_regression.qmd,pytz,2024.1
+python/linear_regression.qmd,pywin32,312
+python/linear_regression.qmd,pywinpty,3.1.2
 python/linear_regression.qmd,pyzmq,25.1.2
 python/linear_regression.qmd,qtconsole,5.5.1
 python/linear_regression.qmd,referencing,0.34.0
@@ -2046,6 +2080,7 @@ python/linear_regression.qmd,rpds-py,0.18.0
 python/linear_regression.qmd,samplics,0.4.22
 python/linear_regression.qmd,scikit-learn,1.5.1
 python/linear_regression.qmd,scipy,1.14.0
+python/linear_regression.qmd,setuptools,84.2.1
 python/linear_regression.qmd,six,1.16.0
 python/linear_regression.qmd,sniffio,1.3.1
 python/linear_regression.qmd,soupsieve,2.5
@@ -2067,6 +2102,7 @@ python/linear_regression.qmd,wcwidth,0.2.13
 python/linear_regression.qmd,webcolors,1.13
 python/linear_regression.qmd,webencodings,0.5.1
 python/linear_regression.qmd,websocket-client,1.7.0
+python/linear_regression.qmd,wheel,0.48.0
 python/linear_regression.qmd,widgetsnbextension,4.0.10
 python/linear_regression.qmd,zipp,3.18.1
 python/logistic_regression.qmd,Babel,2.14.0
@@ -2160,6 +2196,8 @@ python/logistic_regression.qmd,pyparsing,3.1.2
 python/logistic_regression.qmd,python-dateutil,2.9.0.post0
 python/logistic_regression.qmd,python-json-logger,2.0.7
 python/logistic_regression.qmd,pytz,2024.1
+python/logistic_regression.qmd,pywin32,312
+python/logistic_regression.qmd,pywinpty,3.1.2
 python/logistic_regression.qmd,pyzmq,25.1.2
 python/logistic_regression.qmd,qtconsole,5.5.1
 python/logistic_regression.qmd,referencing,0.34.0
@@ -2170,6 +2208,7 @@ python/logistic_regression.qmd,rpds-py,0.18.0
 python/logistic_regression.qmd,samplics,0.4.22
 python/logistic_regression.qmd,scikit-learn,1.5.1
 python/logistic_regression.qmd,scipy,1.14.0
+python/logistic_regression.qmd,setuptools,84.2.1
 python/logistic_regression.qmd,six,1.16.0
 python/logistic_regression.qmd,sniffio,1.3.1
 python/logistic_regression.qmd,soupsieve,2.5
@@ -2191,6 +2230,7 @@ python/logistic_regression.qmd,wcwidth,0.2.13
 python/logistic_regression.qmd,webcolors,1.13
 python/logistic_regression.qmd,webencodings,0.5.1
 python/logistic_regression.qmd,websocket-client,1.7.0
+python/logistic_regression.qmd,wheel,0.48.0
 python/logistic_regression.qmd,widgetsnbextension,4.0.10
 python/logistic_regression.qmd,zipp,3.18.1
 python/one_sample_t_test.qmd,Babel,2.14.0
@@ -2284,6 +2324,8 @@ python/one_sample_t_test.qmd,pyparsing,3.1.2
 python/one_sample_t_test.qmd,python-dateutil,2.9.0.post0
 python/one_sample_t_test.qmd,python-json-logger,2.0.7
 python/one_sample_t_test.qmd,pytz,2024.1
+python/one_sample_t_test.qmd,pywin32,312
+python/one_sample_t_test.qmd,pywinpty,3.1.2
 python/one_sample_t_test.qmd,pyzmq,25.1.2
 python/one_sample_t_test.qmd,qtconsole,5.5.1
 python/one_sample_t_test.qmd,referencing,0.34.0
@@ -2294,6 +2336,7 @@ python/one_sample_t_test.qmd,rpds-py,0.18.0
 python/one_sample_t_test.qmd,samplics,0.4.22
 python/one_sample_t_test.qmd,scikit-learn,1.5.1
 python/one_sample_t_test.qmd,scipy,1.14.0
+python/one_sample_t_test.qmd,setuptools,84.2.1
 python/one_sample_t_test.qmd,six,1.16.0
 python/one_sample_t_test.qmd,sniffio,1.3.1
 python/one_sample_t_test.qmd,soupsieve,2.5
@@ -2315,6 +2358,7 @@ python/one_sample_t_test.qmd,wcwidth,0.2.13
 python/one_sample_t_test.qmd,webcolors,1.13
 python/one_sample_t_test.qmd,webencodings,0.5.1
 python/one_sample_t_test.qmd,websocket-client,1.7.0
+python/one_sample_t_test.qmd,wheel,0.48.0
 python/one_sample_t_test.qmd,widgetsnbextension,4.0.10
 python/one_sample_t_test.qmd,zipp,3.18.1
 python/paired_t_test.qmd,Babel,2.14.0
@@ -2408,6 +2452,8 @@ python/paired_t_test.qmd,pyparsing,3.1.2
 python/paired_t_test.qmd,python-dateutil,2.9.0.post0
 python/paired_t_test.qmd,python-json-logger,2.0.7
 python/paired_t_test.qmd,pytz,2024.1
+python/paired_t_test.qmd,pywin32,312
+python/paired_t_test.qmd,pywinpty,3.1.2
 python/paired_t_test.qmd,pyzmq,25.1.2
 python/paired_t_test.qmd,qtconsole,5.5.1
 python/paired_t_test.qmd,referencing,0.34.0
@@ -2418,6 +2464,7 @@ python/paired_t_test.qmd,rpds-py,0.18.0
 python/paired_t_test.qmd,samplics,0.4.22
 python/paired_t_test.qmd,scikit-learn,1.5.1
 python/paired_t_test.qmd,scipy,1.14.0
+python/paired_t_test.qmd,setuptools,84.2.1
 python/paired_t_test.qmd,six,1.16.0
 python/paired_t_test.qmd,sniffio,1.3.1
 python/paired_t_test.qmd,soupsieve,2.5
@@ -2439,6 +2486,7 @@ python/paired_t_test.qmd,wcwidth,0.2.13
 python/paired_t_test.qmd,webcolors,1.13
 python/paired_t_test.qmd,webencodings,0.5.1
 python/paired_t_test.qmd,websocket-client,1.7.0
+python/paired_t_test.qmd,wheel,0.48.0
 python/paired_t_test.qmd,widgetsnbextension,4.0.10
 python/paired_t_test.qmd,zipp,3.18.1
 python/skewness_kurtosis.qmd,Babel,2.14.0
@@ -2532,6 +2580,8 @@ python/skewness_kurtosis.qmd,pyparsing,3.1.2
 python/skewness_kurtosis.qmd,python-dateutil,2.9.0.post0
 python/skewness_kurtosis.qmd,python-json-logger,2.0.7
 python/skewness_kurtosis.qmd,pytz,2024.1
+python/skewness_kurtosis.qmd,pywin32,312
+python/skewness_kurtosis.qmd,pywinpty,3.1.2
 python/skewness_kurtosis.qmd,pyzmq,25.1.2
 python/skewness_kurtosis.qmd,qtconsole,5.5.1
 python/skewness_kurtosis.qmd,referencing,0.34.0
@@ -2542,6 +2592,7 @@ python/skewness_kurtosis.qmd,rpds-py,0.18.0
 python/skewness_kurtosis.qmd,samplics,0.4.22
 python/skewness_kurtosis.qmd,scikit-learn,1.5.1
 python/skewness_kurtosis.qmd,scipy,1.14.0
+python/skewness_kurtosis.qmd,setuptools,84.2.1
 python/skewness_kurtosis.qmd,six,1.16.0
 python/skewness_kurtosis.qmd,sniffio,1.3.1
 python/skewness_kurtosis.qmd,soupsieve,2.5
@@ -2563,6 +2614,7 @@ python/skewness_kurtosis.qmd,wcwidth,0.2.13
 python/skewness_kurtosis.qmd,webcolors,1.13
 python/skewness_kurtosis.qmd,webencodings,0.5.1
 python/skewness_kurtosis.qmd,websocket-client,1.7.0
+python/skewness_kurtosis.qmd,wheel,0.48.0
 python/skewness_kurtosis.qmd,widgetsnbextension,4.0.10
 python/skewness_kurtosis.qmd,zipp,3.18.1
 python/survey-stats-summary.qmd,Babel,2.14.0
@@ -2657,6 +2709,8 @@ python/survey-stats-summary.qmd,pyparsing,3.1.2
 python/survey-stats-summary.qmd,python-dateutil,2.9.0.post0
 python/survey-stats-summary.qmd,python-json-logger,2.0.7
 python/survey-stats-summary.qmd,pytz,2024.1
+python/survey-stats-summary.qmd,pywin32,312
+python/survey-stats-summary.qmd,pywinpty,3.1.2
 python/survey-stats-summary.qmd,pyzmq,25.1.2
 python/survey-stats-summary.qmd,qtconsole,5.5.1
 python/survey-stats-summary.qmd,referencing,0.34.0
@@ -2670,6 +2724,7 @@ python/survey-stats-summary.qmd,samplics,0.4.22
 python/survey-stats-summary.qmd,scikit-learn,1.5.1
 python/survey-stats-summary.qmd,scipy,1.14.0
 python/survey-stats-summary.qmd,sessioninfo,0cffa1e2f8c8a67e000fc75db09892f1
+python/survey-stats-summary.qmd,setuptools,84.2.1
 python/survey-stats-summary.qmd,six,1.16.0
 python/survey-stats-summary.qmd,sniffio,1.3.1
 python/survey-stats-summary.qmd,soupsieve,2.5
@@ -2692,6 +2747,7 @@ python/survey-stats-summary.qmd,wcwidth,0.2.13
 python/survey-stats-summary.qmd,webcolors,1.13
 python/survey-stats-summary.qmd,webencodings,0.5.1
 python/survey-stats-summary.qmd,websocket-client,1.7.0
+python/survey-stats-summary.qmd,wheel,0.48.0
 python/survey-stats-summary.qmd,widgetsnbextension,4.0.10
 python/survey-stats-summary.qmd,zipp,3.18.1
 python/two_samples_t_test.qmd,Babel,2.14.0
@@ -2785,6 +2841,8 @@ python/two_samples_t_test.qmd,pyparsing,3.1.2
 python/two_samples_t_test.qmd,python-dateutil,2.9.0.post0
 python/two_samples_t_test.qmd,python-json-logger,2.0.7
 python/two_samples_t_test.qmd,pytz,2024.1
+python/two_samples_t_test.qmd,pywin32,312
+python/two_samples_t_test.qmd,pywinpty,3.1.2
 python/two_samples_t_test.qmd,pyzmq,25.1.2
 python/two_samples_t_test.qmd,qtconsole,5.5.1
 python/two_samples_t_test.qmd,referencing,0.34.0
@@ -2795,6 +2853,7 @@ python/two_samples_t_test.qmd,rpds-py,0.18.0
 python/two_samples_t_test.qmd,samplics,0.4.22
 python/two_samples_t_test.qmd,scikit-learn,1.5.1
 python/two_samples_t_test.qmd,scipy,1.14.0
+python/two_samples_t_test.qmd,setuptools,84.2.1
 python/two_samples_t_test.qmd,six,1.16.0
 python/two_samples_t_test.qmd,sniffio,1.3.1
 python/two_samples_t_test.qmd,soupsieve,2.5
@@ -2816,6 +2875,7 @@ python/two_samples_t_test.qmd,wcwidth,0.2.13
 python/two_samples_t_test.qmd,webcolors,1.13
 python/two_samples_t_test.qmd,webencodings,0.5.1
 python/two_samples_t_test.qmd,websocket-client,1.7.0
+python/two_samples_t_test.qmd,wheel,0.48.0
 python/two_samples_t_test.qmd,widgetsnbextension,4.0.10
 python/two_samples_t_test.qmd,zipp,3.18.1
 templates/multi_language_template.qmd,lme4,dbedab779d23065e0f4905b79429fa68

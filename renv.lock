@@ -1,6 +1,6 @@
 {
   "R": {
-    "Version": "4.5.3",
+    "Version": "4.6.1",
     "Repositories": [
       {
         "Name": "CRAN",
@@ -9,7 +9,7 @@
     ]
   },
   "Python": {
-    "Version": "3.12.7",
+    "Version": "3.12.6",
     "Type": "virtualenv",
     "Name": "./renv/python/virtualenvs/renv-python-3.12"
   },

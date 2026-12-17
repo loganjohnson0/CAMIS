@@ -6,3 +6,6 @@
 /.quarto/
 .DS_Store
 **/*.quarto_ipynb
+
+# Cached model fits (see q2_render_performance.md)
+_rds_cache/

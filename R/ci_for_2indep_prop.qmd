@@ -88,21 +88,20 @@ The table below indicates which methods can be produced using each package, for 
 
 **The `cardx` package** has very limited options for comparing proportions - the `cardx::ard_stats_prop_test` function only provides for estimation of RD with the Wald approximate normal method (which is not recommended).
 
-````{=html}
+```{=html}
 <!-- #
 Note to previous contributor: description of the `presize` package is removed. The function for RD is called prec_riskdiff, but it doesn't seem very well set up for producing the intervals for a given dataset (user has to specify p1, p2, n1 and allocation ratio). Suggest it doesn't belong in this evaluation.
 
 **The `presize` package** has a function prec_prop() which also calculates CIs for 2 independent samples using the Wilson, Agresti-Coull, Exact or Wald approaches. The package is not described in further detail here since in most cases `DescTools` will be able to compute what is needed. However, it's mentioned due to other functionality it has available such as sample size and precision calculations for AUC, correlations, cronbach's alpha, intraclass correlation, Cohen's kappa, likelihood ratios, means, mean differences, odds ratios, rates, rate ratios, risk differences and risk ratios.
 -->
-
-````
+```
 
 # Proportion Difference
 
 This [paper](https://www.lexjansen.com/wuss/2016/127_Final_Paper_PDF.pdf) describes many methods for the calculation of confidence intervals for 2 independent proportions. The 2-sided and 1-sided performance of many of the same methods have been compared graphically[@laud2014]. For more technical information regarding the methods below see the corresponding [SAS page](https://psiaims.github.io/CAMIS/SAS/ci_for_2indep_prop.html).
 
-````{=html} 
-<!-- Note to previous contributor: The section on`cardx\` is removed, because the package only offers the inferior Wald method. Note the documentation for prop.test references Newcombe's 1998 paper, which evaluated several methods (including Wald and his proposed hybrid score method) - it does not say which of those methods is implemented, but it clearly is the Wald method. Also note that the example code for the cardx function calls does not produce readable output for me.
+```{=html}
+<!-- Note to previous contributor: The section on`cardx` is removed, because the package only offers the inferior Wald method. Note the documentation for prop.test references Newcombe's 1998 paper, which evaluated several methods (including Wald and his proposed hybrid score method) - it does not say which of those methods is implemented, but it clearly is the Wald method. Also note that the example code for the cardx function calls does not produce readable output for me.
 
 ## Normal Approximation Method (Also known as the Wald or asymptotic CI Method) using {cardx}
 
@@ -148,7 +147,7 @@ cardx::ard_stats_prop_test(
 )
 ``
 -->
-````
+```
 
 ### Example code for `DescTools`
 
@@ -287,7 +286,9 @@ Exact::exact.test(
 
 ### Example code for `exact2x2`
 
-`uncondExact2x2()` estimates $p_2 - p_1$ for the arguments `x1, n1, x2, n2`, so the placebo group is given first to obtain the difference active minus placebo. With the default `tsmethod = "central"` the interval inverts two one-sided score tests (Chan-Zhang), while `tsmethod = "square"` inverts a single two-sided score test (Agresti-Min). Each call takes about 20 seconds for this example.
+`uncondExact2x2()` estimates $p_2 - p_1$ for the arguments `x1, n1, x2, n2`, so the placebo group is given first to obtain the difference active minus placebo. With the default `tsmethod = "central"` the interval inverts two one-sided score tests (Chan-Zhang), while `tsmethod = "square"` inverts a single two-sided score test (Agresti-Min).
+
+The search for each confidence limit starts on a grid of `nCIgrid` equally spaced values of the difference from -1 to 1, set through `control = ucControl()`, with 500 as the default. `nCIgrid = 200` is used here to shorten the run time: each call takes about 8 seconds instead of about 17 for this example, and both intervals are identical to those from the default grid. A reduced grid should be checked against the default, because the p-value is not always monotone in the difference, so the grid can affect which limit is found (for this example `nCIgrid = 100` gives a Chan-Zhang lower limit of -0.0391).
 
 ```{r}
 
@@ -299,7 +300,8 @@ exact2x2::uncondExact2x2(
   x2 = x[1],
   n2 = n[1],
   method = "score",
-  conf.int = TRUE
+  conf.int = TRUE,
+  control = exact2x2::ucControl(nCIgrid = 200)
 )$conf.int
 
 # Agresti-Min, as SAS METHOD=SCORE2
@@ -310,7 +312,8 @@ exact2x2::uncondExact2x2(
   n2 = n[1],
   method = "score",
   tsmethod = "square",
-  conf.int = TRUE
+  conf.int = TRUE,
+  control = exact2x2::ucControl(nCIgrid = 200)
 )$conf.int
 
 ```

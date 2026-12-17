@@ -33,8 +33,7 @@ library(rstan)
 library(rbmi)
 
 # Paralleisation libraries
-library(future)
-library(furrr)
+library(mirai)
 library(parallelly)
 ```
 
@@ -171,21 +170,44 @@ vars <- rbmi::set_vars(
 
 method <- rbmi::method_bayes(
   n_samples = 500,
-  control = control_bayes(warmup = 500, thin = 10)
+  control = control_bayes(warmup = 500, thin = 10, seed = 12345)
 )
 
-drawObj <- rbmi::draws(
-  data = dat_expand,
-  data_ice = dat_ice,
-  vars = vars,
-  method = method,
-  quiet = TRUE
+# The MCMC fit is slow, so the imputation object is cached on disk. The cache
+# key hashes everything that determines the fit (data, ICE data, variables,
+# method, rbmi version), so changing any of them triggers a refit.
+cache_key <- rlang::hash(list(
+  dat_expand,
+  dat_ice,
+  vars,
+  method,
+  as.character(packageVersion("rbmi"))
+))
+cache_file <- here::here(
+  "_rds_cache",
+  paste0("tipping_point_MAR_imputeObj_", substr(cache_key, 1, 16), ".rds")
 )
 
-imputeObj <- rbmi::impute(
-  draws = drawObj,
-  references = NULL
-)
+if (file.exists(cache_file)) {
+  imputeObj <- readRDS(cache_file)
+} else {
+  set.seed(12345)
+  drawObj <- rbmi::draws(
+    data = dat_expand,
+    data_ice = dat_ice,
+    vars = vars,
+    method = method,
+    quiet = TRUE
+  )
+
+  imputeObj <- rbmi::impute(
+    draws = drawObj,
+    references = NULL
+  )
+
+  dir.create(dirname(cache_file), showWarnings = FALSE, recursive = TRUE)
+  saveRDS(imputeObj, cache_file)
+}
 ```
 
 ```{r}
@@ -432,11 +454,13 @@ perform_tipp_analysis <- function(delta_control, delta_intervention) {
       delta = delta_ctl + delta_int
     )
 
+  # Only visit 7 is of interest, so the ANCOVA is fitted for that visit only
   anaObj <- rbmi::analyse(
     imputations = imputeObj,
     fun = ancova,
     delta = dat_delta,
-    vars = vars_analyse
+    vars = vars_analyse,
+    visits = "7"
   )
 
   poolObj <- as.data.frame(pool(anaObj)) |>
@@ -453,16 +477,28 @@ perform_tipp_analysis <- function(delta_control, delta_intervention) {
 
 Now, let's apply this function to the antidepressant data as follows:
 
-**Note:** here we are adding some parallelisation using `furrr` to speed things up.
+**Note:** here we are adding some parallelisation using `mirai` to speed things up. The imputation object and analysis settings are sent to each worker once, and each row of the delta grid is then analysed as a separate task.
 
 ```{r}
 #| label: MAR_v1_tipping_point_analysis
 workers <- parallelly::availableCores(omit = 1)
-future::plan(multisession, workers = workers)
+mirai::daemons(workers)
+mirai::everywhere(
+  {
+    .libPaths(lib_paths)
+    library(dplyr)
+    library(rbmi)
+  },
+  lib_paths = .libPaths(),
+  imputeObj = imputeObj,
+  vars_analyse = vars_analyse,
+  perform_tipp_analysis = perform_tipp_analysis
+)
 
-MAR_tipp_df1 <- delta_df1 |> 
-  furrr::future_pmap(perform_tipp_analysis) |>
-  purrr::reduce(bind_rows) 
+MAR_tipp_df1 <- delta_df1 |>
+  mirai::mirai_map(perform_tipp_analysis) |>
+  mirai::collect_mirai() |>
+  purrr::reduce(bind_rows)
 
 MAR_tipp_df1 <- dplyr::bind_cols(delta_df1, MAR_tipp_df1)
 ```
@@ -572,8 +608,11 @@ delta_df2 <- expand.grid(
 #| label: MAR_v2_tipping_point_analysis
 
 MAR_tipp_df2 <- delta_df2 |>
-  furrr::future_pmap(perform_tipp_analysis) |>
-  purrr::reduce(bind_rows) 
+  mirai::mirai_map(perform_tipp_analysis) |>
+  mirai::collect_mirai() |>
+  purrr::reduce(bind_rows)
+
+mirai::daemons(0) # shut down the workers
 
 # Adding back the delta's used for reference 
 MAR_tipp_df2 <- dplyr::bind_cols(delta_df2, MAR_tipp_df2) |>
