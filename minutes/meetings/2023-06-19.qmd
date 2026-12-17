@@ -56,7 +56,7 @@ Role consists of:
 
 **Social media post list of upcoming posts**
 
-1\) Write a short message for Molly winning Poster prize. Just something in third person like "Congrats to Molly for winning a PSI Conference 2023 Poster Prize. If you want to see the poster it's here..<LINK> (Molly to write, Lyn review, then send to Harshil/Christine to review - then Harshil to forward to contacts for advertising).
+1\) Write a short message for Molly winning Poster prize. Just something in third person like "Congrats to Molly for winning a PSI Conference 2023 Poster Prize. If you want to see the poster it's here..\<LINK\>" (Molly to write, Lyn review, then send to Harshil/Christine to review - then Harshil to forward to contacts for advertising).
 
 2\) Once White paper released, PHUSE will advertize but we should write something to share with our wider contacts
 

@@ -39,8 +39,8 @@ knitr::kable(
 
 **White Paper Update: Lyn** Min-Hua is sending the white paper to the PHUSE group lead for review soon just a bit more tidying to do following comments.
 
-**Website progress: Christina\
-**The home page now has the list of stats methods we are looking to collect data on.
+**Website progress: Christina**\
+The home page now has the list of stats methods we are looking to collect data on.
 
 **ACTION :**Christina to put actions for each stats method which we need help to complete into github. We will assign those already selected to the people below. This will enable people that want to help to be able to see which are available for people to select.
 

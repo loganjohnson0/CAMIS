@@ -42,7 +42,7 @@ run;
 
 ## Procedures Examination {#sas}
 
-By default, SAS `PROC MEANS` uses VARDEF option "DF". The other options are "N", "WEIGHT", and "WDF. Note that the WEIGHT and WDF options produce no results, as weighted calculations are not supported in PROC MEANS for Skewness and Kurtosis.
+By default, SAS `PROC MEANS` uses VARDEF option "DF". The other options are "N", "WEIGHT", and "WDF". Note that the WEIGHT and WDF options produce no results, as weighted calculations are not supported in PROC MEANS for Skewness and Kurtosis.
 
 The following shows the SAS documentation for the two measures.
 

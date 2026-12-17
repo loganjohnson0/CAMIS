@@ -28,31 +28,30 @@ Reference-based multiple imputation methods have become popular for handling mis
 
 In general, multiple imputation of a repeatedly measured continuous outcome can be done via 2 computational routes ([Roger 2022](https://baselbiometrics.github.io/home/docs/talks/20221208/5_JamesRoger%2020121118.pdf)):
 
-  1. Stepwise: split problem into separate imputations of data at each visit
-  
-      + requires monotone missingness, such as missingness due to withdrawal
-    
-      + conditions on the imputed values at previous visit
-    
-      + Bayesian linear regression problem is much simpler with monotone missing, as one can sample directly using conjugate priors
+1.  Stepwise: split problem into separate imputations of data at each visit
 
-  2. One-step approach (joint modelling): Fit a Bayesian full multivariate normal repeated measures model using MCMC and then draw a sample.
+    -   requires monotone missingness, such as missingness due to withdrawal
+
+    -   conditions on the imputed values at previous visit
+
+    -   Bayesian linear regression problem is much simpler with monotone missing, as one can sample directly using conjugate priors
+
+2.  One-step approach (joint modelling): Fit a Bayesian full multivariate normal repeated measures model using MCMC and then draw a sample.
 
 Here, we illustrate reference-based multiple imputation of a continuous outcome measured repeatedly via the so-called one-step approach.
 
 ### rbmi package
 The `rbmi` package [Gower-Page et al. (2022)](https://joss.theoj.org/papers/10.21105/joss.04251) will be used for the one-step approach of the reference-based multiple imputation using R. The package implements standard and reference based multiple imputation methods for continuous longitudinal endpoints . In particular, this package supports deterministic conditional mean imputation and jackknifing as described in [Wolbers et al. (2022)](https://onlinelibrary.wiley.com/doi/full/10.1002/pst.2234), convential MI based on Bayesian posterior draws as described in [Carpenter et al. (2013)](https://www.tandfonline.com/doi/full/10.1080/10543406.2013.834911), and bootstrapped maximum likelihood imputation as described in [von Hippel and Bartlett (2021)](https://doi.org/10.1214/20-STS793).
 
-The following standard and reference-based multiple imputation approaches will be illustrated here: 
-    
-    * MAR (Missing At Random)
-    
-    * CIR (Copy Increment from Reference)
-    
-    * J2R (Jump to Reference)
-    
-    * CR (Copy Reference)
+The following standard and reference-based multiple imputation approaches will be illustrated here:
 
+-   MAR (Missing At Random)
+
+-   CIR (Copy Increment from Reference)
+
+-   J2R (Jump to Reference)
+
+-   CR (Copy Reference)
 
 ## Data used
 A publicly available example [dataset](https://r-packages.io/datasets/antidepressant_data) from an antidepressant clinical trial of an active drug versus placebo is used. Overall, data of 172 patients is available with 88 patients receiving placebo and 84 receiving active drug. This data is also used in the `rbmi` package [quickstart vignette](https://cran.r-project.org/web/packages/rbmi/vignettes/quickstart.html).

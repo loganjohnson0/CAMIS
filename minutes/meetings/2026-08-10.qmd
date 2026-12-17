@@ -56,8 +56,7 @@ Idea for ICE breaker - collect info on who has heard of CAMIS, frequency of visi
 **AOB**
 
 -   Case studies: Suggestion to create user stories of people who are using CAMIS & how it's helped. Could be future blogs. \
-    **If anyone would like to volunteer to write a short blog about how you've used CAMIS on a real study or project please get in touch with Molly.MacDiarmid\@parexel.com\
-    **
+    **If anyone would like to volunteer to write a short blog about how you've used CAMIS on a real study or project please get in touch with Molly.MacDiarmid\@parexel.com**
 
 -   LinkedIn article on fishers exact test in R vs python. Python default was restrictive, R default was most common method.
 

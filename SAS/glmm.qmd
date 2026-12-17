@@ -192,7 +192,7 @@ run;
 
 ```
 
-    **Predicted Probabilities**
+**Predicted Probabilities**
 
 ```{r}
 #| echo: false
@@ -201,7 +201,7 @@ run;
 knitr::include_graphics("../images/glmm/SAS_Image_5.png")
 ```
 
-    **Odds Ratio**
+**Odds Ratio**
 
 ```{r}
 #| echo: false

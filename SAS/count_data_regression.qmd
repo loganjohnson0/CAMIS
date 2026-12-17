@@ -119,4 +119,4 @@ Hence, patients on Drug have significantly less polyps than those on placebo.
 
 # References
 
-Created using : SAS release:9.04.01M7P08062020"
+Created using : SAS release:9.04.01M7P08062020

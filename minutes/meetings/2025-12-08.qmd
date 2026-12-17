@@ -28,8 +28,8 @@ knitr::kable(
 
 # Agenda & Minutes
 
-**CAMIS 2025 Awards\
-**As we approach the end of the year, Christina, Yannick and Lyn would like to Thank you All for your ongoing contributions and support.
+**CAMIS 2025 Awards**\
+As we approach the end of the year, Christina, Yannick and Lyn would like to Thank you All for your ongoing contributions and support.
 
 Today we announced a few special awards  for people who have really impacted the project during 2025, helping CAMIS to continue to grow and improve,
 

@@ -74,7 +74,7 @@ The conferences tab is up to date, we didn't get any volunteers to represent us 
 
 ### OSTCDA numeric matching page
 
-Michael Rimler is putting together a repo containing information about "Open Source Technology in Clinical Data Analysis (OSTCDA) for PHUSE. We now have a 'numerical matching' page [here](https://phuse-org.github.io/OSTCDA/match.html).\
+Michael Rimler is putting together a repo containing information about "Open Source Technology in Clinical Data Analysis (OSTCDA)" for PHUSE. We now have a 'numerical matching' page [here](https://phuse-org.github.io/OSTCDA/match.html).\
 Please review and feel free to suggest changes to the content. Contact Lyn @drlyntaylor for any further information.
 
 **AOB**
