@@ -1,5 +1,5 @@
 ---
-title: "R vs SAS Skewness/Kurtosis"
+title: R vs SAS Skewness/Kurtosis
 ---
 
 ```{r}
@@ -11,7 +11,7 @@ library(procs)
 
 # Skewness Comparison
 
-The following table shows the types of Skewness, the capabilities of each language, and whether or not the results from each language match.  
+The following table shows the types of Skewness, the capabilities of each language, and whether or not the results from each language match. \
 
 | Analysis                          | Supported in R                             | Supported in SAS                           | Results Match    | Notes  |
 |-------------|-------------|-------------|-------------|---------------------|
@@ -24,14 +24,14 @@ Note that the SAS default is Type 2.
 
 # Kurtosis Comparison
 
-The following table shows the types of Kurtosis, the capabilities of each language, and whether or not the results from each language match. 
+The following table shows the types of Kurtosis, the capabilities of each language, and whether or not the results from each language match.
 
 | Analysis                          | Supported in R                             | Supported in SAS                           | Results Match    | Notes                                                                             |
 |-------------|-------------|-------------|-------------|---------------------|
 | Kurtosis, Type 1 | [Yes](../R/summary_skew_kurt.html#e1071)      | [Yes](../SAS/summary_skew_kurt.html#n)    | [Yes](#kurt)   | In **e1071**, use `type = 1`. `<br>`{=html} In SAS use `vardef = N`. |
 | Kurtosis, Type 2 | [Yes](../R/summary_skew_kurt.html#e1071) | [Yes](../SAS/summary_skew_kurt.html#df) | [Yes](#kurt) | In **e1071**, use `type = 2`. `<br>`{=html} In SAS use `vardef = DF`. `<br>`{=html} **procs** and **sasLM** use defaults. |
-| Kurtosis, Type 3 | [Yes](../R/summary_skew_kurt.html#e1071)      | [No](../SAS/summary_skew_kurt.html#summary)    | [NA](#kurt)   | In **e1071**, use `type = 3`. `<br>`{=html} Not supported in SAS. |   
-| Kurtosis, Pearson's | [Yes](../R/summary_skew_kurt.html#moments)      | [No](../SAS/summary_skew_kurt.html#summary)    | [NA](#kurt)   | Use **moments** in R. `<br>`{=html} Not supported in SAS. | 
+| Kurtosis, Type 3 | [Yes](../R/summary_skew_kurt.html#e1071)      | [No](../SAS/summary_skew_kurt.html#summary)    | [NA](#kurt)   | In **e1071**, use `type = 3`. `<br>`{=html} Not supported in SAS. |
+| Kurtosis, Pearson's | [Yes](../R/summary_skew_kurt.html#moments)      | [No](../SAS/summary_skew_kurt.html#summary)    | [NA](#kurt)   | Use **moments** in R. `<br>`{=html} Not supported in SAS. |
 
 Note that the SAS default is Type 2.
 

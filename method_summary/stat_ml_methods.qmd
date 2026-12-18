@@ -1,5 +1,5 @@
 ---
-title: "A Brief Guide to Statistics and Machine Learning Methods"
+title: A Brief Guide to Statistics and Machine Learning Methods
 ---
 
 # The crux of the matter
@@ -14,9 +14,9 @@ A more notable problem in studying machine learning is its opposition to "tradit
 
 We propose to use the intention-based models classification presented in  [Tidy Modeling with R](https://www.tmwr.org/) book by Max Kuhn and Julia Silge:
 
-1.  **Descriptive models** - effectively any model when no predictions or statistical inference is made with it even if the model is capable to do both. Common examples are adding LOESS smoothing on ggplot2 scatterplots and plotting data in PCA coordinates or in coordinates of some embedding space like t-SNE. The key point is to make no assumptions and conclusions about how this model works for new, unseen samples.
+1. **Descriptive models** - effectively any model when no predictions or statistical inference is made with it even if the model is capable to do both. Common examples are adding LOESS smoothing on ggplot2 scatterplots and plotting data in PCA coordinates or in coordinates of some embedding space like t-SNE. The key point is to make no assumptions and conclusions about how this model works for new, unseen samples.
 
-2.  **Inferential models** - models that can produce p-values, confidence intervals and/or Bayesian estimates when we use it to answer pre-formulated questions via some kind of hypothesis testing. It is worth noting that machine learning approaches like cross-validation are fully applicable for inferential model selection, because they help to reduce the risk of overfitting. Even if a researcher isn't interested in prediction quality for new samples, estimating model characteristics using out-of-fold samples using k-fold cross-validation is valuable and somewhat undervalued opportunity. See [Inferential Analysis](https://www.tmwr.org/inferential#inferential) and Chapter 11 in [Regression and Other Stories](https://avehtari.github.io/ROS-Examples/) for details.
+2. **Inferential models** - models that can produce p-values, confidence intervals and/or Bayesian estimates when we use it to answer pre-formulated questions via some kind of hypothesis testing. It is worth noting that machine learning approaches like cross-validation are fully applicable for inferential model selection, because they help to reduce the risk of overfitting. Even if a researcher isn't interested in prediction quality for new samples, estimating model characteristics using out-of-fold samples using k-fold cross-validation is valuable and somewhat undervalued opportunity. See [Inferential Analysis](https://www.tmwr.org/inferential#inferential) and Chapter 11 in [Regression and Other Stories](https://avehtari.github.io/ROS-Examples/) for details.
 
 3. **Predictive models** - any model created with optimal prediction quality in mind and with intention to make prediction for new samples ensuring certain error rate. If model can serve as inferential, it also can be used as predictive (e.g. generalized linear model), but not vice versa. There are bunch of models like clustering, decision trees and gradient boosting intended for prediction task only.
 
@@ -26,13 +26,13 @@ As was already mentioned, all models suffer from overfitting when repetitively m
 
 # Software infrastructure to make it work
 
-While Python programmers don't need anything but [scikit-learn](https://scikit-learn.org/stable/) to begin machine learning models development (at least for structured tabular data), R admirers have too much choice: deprecated [caret](https://github.com/topepo/caret) and [mlr](https://github.com/mlr-org/mlr) packages as well as more recent, actively developing [mlr3](https://mlr3.mlr-org.com/) and [tidymodels](https://www.tidymodels.org/). We recommend focusing on studying the latest despite so many **caret**/**mlr** use cases can be found on the Internet. 
+While Python programmers don't need anything but [scikit-learn](https://scikit-learn.org/stable/) to begin machine learning models development (at least for structured tabular data), R admirers have too much choice: deprecated [caret](https://github.com/topepo/caret) and [mlr](https://github.com/mlr-org/mlr) packages as well as more recent, actively developing [mlr3](https://mlr3.mlr-org.com/) and [tidymodels](https://www.tidymodels.org/). We recommend focusing on studying the latest despite so many **caret**/**mlr** use cases can be found on the Internet.
 
 Both **mlr3** and **tidymodels** packages provide general framework for machine leaning models development, including interfaces for vast majority of ML algorithms implementations, (cross-)validation schemes, preprocessing steps and performance metrics. The choice between them is highly opinionated. Suggested simple rule of thumb:
 
-* if you prefer more functional, less object-oriented programming and/or relies on [tidyverse](https://www.tidyverse.org/) in your work, **tidymodels** is the choice;
+- if you prefer more functional, less object-oriented programming and/or relies on [tidyverse](https://www.tidyverse.org/) in your work, **tidymodels** is the choice;
 
-* if you are familiar with Python **scikit-learn** and object-oriented programming paradigm with mutable objects, **mlr3** will be the best match.
+- if you are familiar with Python **scikit-learn** and object-oriented programming paradigm with mutable objects, **mlr3** will be the best match.
 
 It's necessary to point out one important difference between **scikit-learn** and R frameworks with similar functionality. **scikit-learn** itself implements bunch of ML algorithms, and many external implementations like **xgboost** are created with sklearn-compatible interface included. On the contrary, R packages mentioned above are solely wrappers over algorithms provided by the other packages. But even these packages are developed without regard of interfacing with **mlr3**/**tidymodels**/etc., all required unification is already done. So we can use any supported model without memorizing multiple names for the equivalent model parameter (like number of iterations in **xgboost**, **catboost** and **lightgbm**) or doing input data types conversion.
 

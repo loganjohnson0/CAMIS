@@ -19,11 +19,11 @@ The SAS LIFETEST procedure does not have a built-in functionality to perform the
 
 Based on the tabled results, the level of agreement between R and SAS results depended on the R function used. For example, the three major R functions implementing Peto-Peto versions produced different results:
 
--   *survminer::surv_pvalue* and the custom function results were comparable to PROC LIFETEST results.
+- *survminer::surv_pvalue* and the custom function results were comparable to PROC LIFETEST results.
 
--   The results from the *survival::survdiff* function were close but not identical to those from PROC LIFETEST. Their weighting functions are not the same.
+- The results from the *survival::survdiff* function were close but not identical to those from PROC LIFETEST. Their weighting functions are not the same.
 
--   The *coin::logrank* test function had the most different results. This is because the coin package provides inference within the permutation test framework.
+- The *coin::logrank* test function had the most different results. This is because the coin package provides inference within the permutation test framework.
 
 Under the MaxCombo test, both the R and SAS implementations use asymptotic multivariate normal approximations, but they differ in how they numerically evaluate the MaxCombo p-values (quasi-Monte Carlo integration vs. Monte Carlo integration), which influences the computation of multivariate normal probabilities. In the stratified case, R implements three stratification approaches (*__U, Z,__* and *__N__*-statistic scales), whereas SAS produces a single stratified MaxCombo result. See full details on the [comparison between R and SAS here](https://psiaims.github.io/CAMIS/Comp/r-sas%20weighted%20logrank.html).
 

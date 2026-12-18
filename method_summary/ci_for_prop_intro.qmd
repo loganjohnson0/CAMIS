@@ -1,14 +1,14 @@
 ---
   title: "Confidence intervals for Proportions: General Information"
   bibliography: references.bib
-  csl: nature.csl 
+  csl: nature.csl
 ---
 
 # Introduction
 
 The methods to use for calculating confidence intervals (CIs) for binomial proportions depend on the situation:
 
--   1 sample proportion, p (1 proportion calculated from 1 group of subjects)
+- 1 sample proportion, p (1 proportion calculated from 1 group of subjects)
 
 -   2 sample proportions ($p_1$ and $p_2$) and you want a CI for a contrast parameter, such as the difference in the 2 proportions (risk difference, $RD = p_1 - p_2$), the ratio (relative risk, $RR = p_1 / p_2$), or the odds ratio ($OR = p_1 (1-p_2) / (p_2 (1-p_1))$).
 

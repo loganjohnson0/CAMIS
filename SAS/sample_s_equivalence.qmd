@@ -1,5 +1,5 @@
 ---
-title: "Sample Size for Equivalence Trials in SAS"
+title: Sample Size for Equivalence Trials in SAS
 date: last-modified
 date-format: D MMMM, YYYY
 ---
@@ -8,19 +8,19 @@ date-format: D MMMM, YYYY
 
 PROC POWER^1^ can be used for sample size calculations for equivalence testing^2^. Note that equivalence testing is different to bioequivalence testing. For bioequivalence see [TOST page](Sample%20Size%20Calculation%20for%20Average%20Bioequivalence). SAS can calculate equivalence testing sample size for:
 
--   One sample test: Is a mean equivalent to a target value, within a set tolerance
+- One sample test: Is a mean equivalent to a target value, within a set tolerance
 
--   Two independent sample test: Comparison of means for equivalence, when the true mean difference is zero, but within a set tolerance.
+- Two independent sample test: Comparison of means for equivalence, when the true mean difference is zero, but within a set tolerance.
 
--   One sample test: Is a proportion equivalent to a target value, within a set tolerance
+- One sample test: Is a proportion equivalent to a target value, within a set tolerance
 
--   Paired-sample test: Comparison of means for equivalence, within a set tolerance
+- Paired-sample test: Comparison of means for equivalence, within a set tolerance
 
 **PROC POWER CANNOT CALCULATE SAMPLE SIZE FOR:**
 
--   Two independent sample test: Comparison of means for equivalence, when the true mean difference is non-zero, and within a set tolerance. (It will give you a result, but this doesn't align to other software/books calculations)
+- Two independent sample test: Comparison of means for equivalence, when the true mean difference is non-zero, and within a set tolerance. (It will give you a result, but this doesn't align to other software/books calculations)
 
--   Two independent sample test: Comparison of proportions for equivalence, when the true mean difference is zero or non-zero, and within a set tolerance
+- Two independent sample test: Comparison of proportions for equivalence, when the true mean difference is zero or non-zero, and within a set tolerance
 
 # **One Sample Equivalence Test of a Mean**
 
@@ -30,14 +30,14 @@ A reformulation of a treatment pill, needs to have a weight equivalent to a targ
 
 ```sas
 PROC POWER  ;
-    onesamplemeans test=equiv   
-    lower  = 110          
-    upper  = 150         
-    mean   = 130     
-    stddev = 50      
-    ntotal = .       
-    power  = 0.8      
-    alpha  = 0.05;    
+    onesamplemeans test=equiv
+    lower  = 110
+    upper  = 150
+    mean   = 130
+    stddev = 50
+    ntotal = .
+    power  = 0.8
+    alpha  = 0.05;
 RUN;
 ```
 
@@ -68,14 +68,14 @@ A total sample size of 90 is recommended, which equates to a sample size of 45 p
 
 ```sas
 PROC POWER  ;
-    twosamplemeans test=equiv_diff   
-    lower  = -5          
-    upper  = 5   
-    meandiff=0 
-    stddev = 8      
-    ntotal = .       
-    power  = 0.8      
-    alpha  = 0.05;    
+    twosamplemeans test=equiv_diff
+    lower  = -5
+    upper  = 5
+    meandiff=0
+    stddev = 8
+    ntotal = .
+    power  = 0.8
+    alpha  = 0.05;
 RUN;
 ```
 
@@ -115,14 +115,14 @@ Below shows a sample size of 140 patients in Total (70 per treatment group).
 
 ```sas
 PROC POWER  ;
-    twosamplemeans test=equiv_diff  
-    lower  = -0.04         
-    upper  = 0.06  
-    meandiff = 0.01 
-    stddev = 0.1     
-    ntotal = .       
-    power  = 0.8      
-    alpha  = 0.05;    
+    twosamplemeans test=equiv_diff
+    lower  = -0.04
+    upper  = 0.06
+    meandiff = 0.01
+    stddev = 0.1
+    ntotal = .
+    power  = 0.8
+    alpha  = 0.05;
 RUN;
 ```
 
@@ -153,15 +153,15 @@ The below shows a sample size of 8 patients is required.
 
 ```sas
 PROC POWER;
-    pairedmeans test=equiv_diff   
-    lower  = -35          
-    upper  = 15   
-    meandiff=-10 
-    stddev = 20      
-    npairs = .  
+    pairedmeans test=equiv_diff
+    lower  = -35
+    upper  = 15
+    meandiff=-10
+    stddev = 20
+    npairs = .
     corr=0.5
-    power  = 0.8      
-    alpha  = 0.05; 
+    power  = 0.8
+    alpha  = 0.05;
 RUN;
 ```
 
@@ -175,8 +175,8 @@ knitr::include_graphics("../images/sample_s_equivalence/SAS2crossovermeans.png")
 
 ### References
 
-1.  [PROC POWER SAS online help](https://support.sas.com/documentation/cdl/en/statug/63347/HTML/default/viewer.htm#statug_power_sect010.html)
-2.  [Sample Size Calculation Using SAS® for equivalence](https://support.sas.com/kb/50/700.html#:~:text=Power%20analysis%20and%20sample%20size%20determination%20for%20equivalence,be%20conducted%20using%20PROC%20FREQ%20or%20PROC%20TTEST.)
+1. [PROC POWER SAS online help](https://support.sas.com/documentation/cdl/en/statug/63347/HTML/default/viewer.htm#statug_power_sect010.html)
+2. [Sample Size Calculation Using SAS® for equivalence](https://support.sas.com/kb/50/700.html#:~:text=Power%20analysis%20and%20sample%20size%20determination%20for%20equivalence,be%20conducted%20using%20PROC%20FREQ%20or%20PROC%20TTEST.)
 
 ### Version
 

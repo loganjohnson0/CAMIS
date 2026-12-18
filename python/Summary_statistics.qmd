@@ -1,5 +1,5 @@
 ---
-title: "Summary statistics"
+title: Summary statistics
 output: html_document
 ---
 

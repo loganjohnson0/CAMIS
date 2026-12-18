@@ -1,5 +1,5 @@
 ---
-title: "About"
+title: About
 ---
 
 ## Who are we?
@@ -11,7 +11,8 @@ We are a cross-industry PHUSE DVOST Working Group, run in collaboration with mem
 The Leadership team consists of [Christina Fillmore](https://github.com/statasaurus), [Lyn Taylor](https://github.com/DrLynTaylor) and [Yannick Vandendijck](https://github.com/yannickvandendijck).
 
 ## Disclaimer
-The PHUSE CAMIS project accepts no responsibility for any issues with the content provided on this repository.  You use the content at your own risk.
+
+The PHUSE CAMIS project accepts no responsibility for any issues with the content provided on this repository. You use the content at your own risk.
 
 ## Objectives
 
@@ -31,8 +32,8 @@ This cross-industry group aims to empower statistical staff to make informed cho
 
 ## References
 
--   [Michael S. Rimler, Joseph Rickert, Min-Hua Jen, Mike Stackhouse. 2022. Understanding differences in statistical methodology implementations across programming languages.](https://higherlogicdownload.s3.amazonaws.com/AMSTAT/fa4dd52c-8429-41d0-abdf-0011047bfa19/UploadedImages/BIOP%20Report/BioPharm_fall2022FINAL.pdf)
+- [Michael S. Rimler, Joseph Rickert, Min-Hua Jen, Mike Stackhouse. 2022. Understanding differences in statistical methodology implementations across programming languages.](https://higherlogicdownload.s3.amazonaws.com/AMSTAT/fa4dd52c-8429-41d0-abdf-0011047bfa19/UploadedImages/BIOP%20Report/BioPharm_fall2022FINAL.pdf)
 
--   [Statistical Software Clarifying Statement (fda.gov)](https://www.fda.gov/media/161196/download)
+- [Statistical Software Clarifying Statement (fda.gov)](https://www.fda.gov/media/161196/download)
 
--   [CAMIS White Paper](https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Data+Visualisation+%26+Open+Source+Technology/WP-077.pdf)
+- [CAMIS White Paper](https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Data+Visualisation+%26+Open+Source+Technology/WP-077.pdf)

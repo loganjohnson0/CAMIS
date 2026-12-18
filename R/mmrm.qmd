@@ -1,10 +1,10 @@
 ---
-title: "MMRM in R"
+title: MMRM in R
 ---
 
 ## Fitting the MMRM in R
 
-Mixed models for repeated measures (MMRM) are a popular choice for analyzing longitudinal continuous outcomes in randomized clinical trials and beyond; see [Cnaan, Laird and Slasor (1997)](https://doi.org/10.1002/(SICI)1097-0258(19971030)16:20<2349::AID-SIM667>3.0.CO;2-E) for a tutorial and [Mallinckrodt, Lane and Schnell (2008)](https://doi.org/10.1177/009286150804200402) for a review. 
+Mixed models for repeated measures (MMRM) are a popular choice for analyzing longitudinal continuous outcomes in randomized clinical trials and beyond; see [Cnaan, Laird and Slasor (1997)](https://doi.org/10.1002/(SICI)1097-0258(19971030)16:20<2349::AID-SIM667>3.0.CO;2-E) for a tutorial and [Mallinckrodt, Lane and Schnell (2008)](https://doi.org/10.1177/009286150804200402) for a review.
 
 This vignette shows examples from the `mmrm` package.
 

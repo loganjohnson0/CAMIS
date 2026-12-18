@@ -50,13 +50,13 @@ In the following sections the implementations will be compared in tabular fashio
 
 The following set of tables compare the two implementations and which options need to be adjusted in R to obtain matching results if necessary. The following aspects are compared:
 
-1.  Parameterization of the negative binomial distribution
-2.  Likelihood optimization algorithm
-3.  Estimation of the variance-covariance matrix
-4.  Convergence criteria
-5.  Confidence interval (CI) estimation method
-6.  Hypothesis tests for regression coefficients
-7.  Estimation of marginal means
+1. Parameterization of the negative binomial distribution
+2. Likelihood optimization algorithm
+3. Estimation of the variance-covariance matrix
+4. Convergence criteria
+5. Confidence interval (CI) estimation method
+6. Hypothesis tests for regression coefficients
+7. Estimation of marginal means
 
 ## How to read the tables:
 

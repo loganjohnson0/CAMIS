@@ -1,5 +1,5 @@
 ---
-title: "Estimating Cumulative Incidence Functions Using SAS"
+title: Estimating Cumulative Incidence Functions Using SAS
 ---
 
 ## Objective
@@ -17,15 +17,15 @@ knitr::include_graphics("../images/survival_competing_risks/cr.jpg")
 
 The bone marrow transplant (BTM) dataset as presented by Guo & So (2018) is used. The dataset has the following variables:
 
--   `Group` has three levels, indicating three disease groups: ALL, AML-Low Risk, AML-High Risk.
+- `Group` has three levels, indicating three disease groups: ALL, AML-Low Risk, AML-High Risk.
 
--   `T` is the disease-free survival time in days. A derived variable `TYears = T/365.25` is used in the analysis.
+- `T` is the disease-free survival time in days. A derived variable `TYears = T/365.25` is used in the analysis.
 
--   `Status` has value 0 if `T` is censored; 1 if `T` is time to relapse; 2 if `T` is time to death.
+- `Status` has value 0 if `T` is censored; 1 if `T` is time to relapse; 2 if `T` is time to death.
 
--   `WaitTime` is the waiting time to transplant in days. This variable is not used here.
+- `WaitTime` is the waiting time to transplant in days. This variable is not used here.
 
--   A new variable `ID` is created.
+- A new variable `ID` is created.
 
 SAS code to prepare the data:
 
@@ -55,16 +55,16 @@ PROC LIFETEST is used to estimate the CIFs in SAS. For illustration, we model th
 
 ```sas
 ods graphics on;
-proc lifetest data=bmt 
-              plots=cif(test) 
+proc lifetest data=bmt
+              plots=cif(test)
               error=aalen
               conftype=loglog
-              outcif=cif1 
-              timelist=0.5 1 1.5 2 3; 
-    time Tyears * Status(0) / eventcode=1; 
-    strata Group / order=internal; 
+              outcif=cif1
+              timelist=0.5 1 1.5 2 3;
+    time Tyears * Status(0) / eventcode=1;
+    strata Group / order=internal;
     format Group DiseaseGroup.;
-run; 
+run;
 ods graphics off;
 ```
 
@@ -90,9 +90,9 @@ knitr::include_graphics("../images/survival_competing_risks/cifPlot.png")
 
 Two points to note:
 
-1.  By default the variance of the estimated CIF are estimated with Aalen's asymptotic method. This can be changed to the delta method by setting `error=delta` in the PROC LIFETEST statement.
+1. By default the variance of the estimated CIF are estimated with Aalen's asymptotic method. This can be changed to the delta method by setting `error=delta` in the PROC LIFETEST statement.
 
-2.  By default the log-log transformation is used to produce the pointwise confidence intervals (CIs) for the estimated CIFs. To select other methods, for instance log, set `conftype=log`.
+2. By default the log-log transformation is used to produce the pointwise confidence intervals (CIs) for the estimated CIFs. To select other methods, for instance log, set `conftype=log`.
 
 ## Reference
 

@@ -14,13 +14,13 @@ The following table shows the types of reference-based multiple imputation (rbmi
 
 The following assumptions are made in both languages:
 
--   Equal unstructured covariance matrix across treatment groups
+- Equal unstructured covariance matrix across treatment groups
 
--   Same covariates formula for the imputation and analysis model
+- Same covariates formula for the imputation and analysis model
 
--   Similar number of MCMC tuning parameters (burn-in, thinning) was used in the MCMC
+- Similar number of MCMC tuning parameters (burn-in, thinning) was used in the MCMC
 
--   The one intermittent missingness case was imputed under MAR assumption
+- The one intermittent missingness case was imputed under MAR assumption
 
 | Analysis | Supported in R | Supported in SAS | Results Match | Notes |
 |---------------|---------------|---------------|---------------|---------------|

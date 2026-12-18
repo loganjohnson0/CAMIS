@@ -154,12 +154,12 @@ The decision framework starts from the SAS `PROC GLIMMIX` specification and iden
 
 Read the SAS model in this order:
 
-1.  Identify the response distribution and link function from the `MODEL` statement.
-2.  Identify the clustering variable from `SUBJECT=`.
-3.  Check whether the model uses random intercepts, random slopes, or structured G-side covariance.
-4.  Check whether the `RESIDUAL` option is used, since this indicates R-side covariance.
-5.  Check whether the analysis requires `LSMEANS`, `ILINK`, odds ratios, or contrasts.
-6.  Select the R package based on the model feature being translated.
+1. Identify the response distribution and link function from the `MODEL` statement.
+2. Identify the clustering variable from `SUBJECT=`.
+3. Check whether the model uses random intercepts, random slopes, or structured G-side covariance.
+4. Check whether the `RESIDUAL` option is used, since this indicates R-side covariance.
+5. Check whether the analysis requires `LSMEANS`, `ILINK`, odds ratios, or contrasts.
+6. Select the R package based on the model feature being translated.
 
 ### Decision Tree for Selecting the R Implementation
 

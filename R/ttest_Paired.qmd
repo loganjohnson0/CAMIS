@@ -1,5 +1,5 @@
 ---
-title: "Paired t-test"
+title: Paired t-test
 ---
 
 ```{r}
@@ -28,17 +28,17 @@ The following data was used in this example.
 # Create sample data
 pressure <- tibble::tribble(
   ~SBPbefore, ~SBPafter,
-  120, 128,   
-  124, 131,   
-  130, 131,   
+  120, 128,
+  124, 131,
+  130, 131,
   118, 127,
-  140, 132,   
-  128, 125,   
-  140, 141,   
+  140, 132,
+  128, 125,
+  140, 141,
   135, 137,
-  126, 118,   
-  130, 132,   
-  126, 129,   
+  126, 118,
+  130, 132,
+  126, 129,
   127, 135
 )
 ```
@@ -116,9 +116,9 @@ tt$p.value
 ```{r}
 #| echo: false
 #| label: session info
-sessioninfo::session_info(   
-  pkgs = c("tibble","procs","stats"),   
-  dependencies = FALSE 
-  ) 
+sessioninfo::session_info(
+  pkgs = c("tibble","procs","stats"),
+  dependencies = FALSE
+  )
 ```
 :::

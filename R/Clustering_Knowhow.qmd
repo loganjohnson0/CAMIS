@@ -1,7 +1,7 @@
 ---
-title: "Clustering Data"
-author: "Niladri Dasgupta"
-date: "2024-08-12"
+title: Clustering Data
+author: Niladri Dasgupta
+date: 2024-08-12
 ---
 
 ```{r}
@@ -22,10 +22,10 @@ For Example, In the graph given below, we can clearly see that the data points c
 
 Some of the popular clustering algorithms are:
 
-1.  Centroid-based Clustering (Partitioning methods)
-2.  Density-based Clustering (Model-based methods)
-3.  Connectivity-based Clustering (Hierarchical clustering)
-4.  Distribution-based Clustering
+1. Centroid-based Clustering (Partitioning methods)
+2. Density-based Clustering (Model-based methods)
+3. Connectivity-based Clustering (Hierarchical clustering)
+4. Distribution-based Clustering
 
 ### 1.Centroid-based Clustering (Partitioning methods)
 
@@ -39,25 +39,25 @@ One of the popular centroid based clustering technique is K means Clustering.
 
 K means is an iterative clustering algorithm that works in these 5 steps:
 
-1.  Specify the desired number of clusters K: Let us choose k=2 for these 5 data points in 2-D space.
+1. Specify the desired number of clusters K: Let us choose k=2 for these 5 data points in 2-D space.
 
-    ![](../images/Clustering/kmeans_1.png)
+   ![](../images/Clustering/kmeans_1.png)
 
-2.  Randomly assign each data point to a cluster: Let’s assign three points in cluster 1, shown using orange color, and two points in cluster 2, shown using grey color.
+2. Randomly assign each data point to a cluster: Let’s assign three points in cluster 1, shown using orange color, and two points in cluster 2, shown using grey color.
 
-    ![](../images/Clustering/kmeans_2.png)
+   ![](../images/Clustering/kmeans_2.png)
 
-3.  Compute cluster centroids: Centroids correspond to the arithmetic mean of data points assigned to the cluster. The centroid of data points in the orange cluster is shown using the orange cross, and those in the grey cluster using a grey cross.
+3. Compute cluster centroids: Centroids correspond to the arithmetic mean of data points assigned to the cluster. The centroid of data points in the orange cluster is shown using the orange cross, and those in the grey cluster using a grey cross.
 
-    ![](../images/Clustering/kmeans_3.png)
+   ![](../images/Clustering/kmeans_3.png)
 
-4.  Assigns each observation to their closest centroid, based on the Euclidean distance between the object and the centroid
+4. Assigns each observation to their closest centroid, based on the Euclidean distance between the object and the centroid
 
-    ![](../images/Clustering/kmeans_4.png)
+   ![](../images/Clustering/kmeans_4.png)
 
-5.  Re-computing the centroids for both clusters.
+5. Re-computing the centroids for both clusters.
 
-    ![](../images/Clustering/kmeans_5.png)
+   ![](../images/Clustering/kmeans_5.png)
 
 We will repeat the 4th and 5th steps until no further switching of data points between two clusters for two successive repeats.
 
@@ -123,7 +123,7 @@ df1 <- df1[, 4:5]
 
 To perform k-means clustering in R we can use the built-in kmeans() function, which uses the following syntax:
 
-```         
+```
  kmeans(data, centers, iter.max, nstart)
  where:
  - data: Name of the dataset.

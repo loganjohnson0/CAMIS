@@ -1,6 +1,6 @@
 ---
-title: "Ancova"
-date: "2024-02-20"
+title: Ancova
+date: 2024-02-20
 ---
 
 ```{r}

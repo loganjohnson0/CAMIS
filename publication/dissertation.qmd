@@ -1,14 +1,14 @@
 ---
-title: "Dissertation projects"
+title: Dissertation projects
 ---
 
 CAMIS have a number of dissertation projects which are likely to be suitable for MSc or BSc dissertation projects that are part of a Statistical degree.
 
 This content will be useful for you, if you are:
 
--   a **student** looking for a dissertation project?
--   an **academic** looking for projects for your students?
--   a **researcher** (academic or industry) who wants to partner with a university and student to help progress your research?
+- a **student** looking for a dissertation project?
+- an **academic** looking for projects for your students?
+- a **researcher** (academic or industry) who wants to partner with a university and student to help progress your research?
 
 ### Available proposals
 
@@ -16,8 +16,8 @@ If you are interested in working on one of these projects, please reach out for 
 
 Available dissertation projects proposals (further information pending)
 
--   Max-Combo
--   Multivariate methods
+- Max-Combo
+- Multivariate methods
 
 ### Ongoing and Previously Completed projects
 

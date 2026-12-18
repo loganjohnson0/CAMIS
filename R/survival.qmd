@@ -1,26 +1,26 @@
 ---
-title: "Survival Analysis Using R"
+title: Survival Analysis Using R
 ---
 
 The most commonly used survival analysis methods in clinical trials include:
 
--   Kaplan-Meier (KM) estimators: non-parametric statistics utilized for estimating the survival function
+- Kaplan-Meier (KM) estimators: non-parametric statistics utilized for estimating the survival function
 
--   Log-rank test: a non-parametric test for comparing the survival functions across two or more groups
+- Log-rank test: a non-parametric test for comparing the survival functions across two or more groups
 
--   Cox proportional hazards (PH) model: a semi-parametric model often used to assess the relationship between the survival time and explanatory variables
+- Cox proportional hazards (PH) model: a semi-parametric model often used to assess the relationship between the survival time and explanatory variables
 
 Additionally, other methods for analyzing time-to-event data are available, such as:
 
--   Parametric survival model
+- Parametric survival model
 
--   Accelerated failure time model
+- Accelerated failure time model
 
--   Competing risk model
+- Competing risk model
 
--   Restricted mean survival time
+- Restricted mean survival time
 
--   Time-dependent Cox model
+- Time-dependent Cox model
 
 While these models may be explored in a separate document, this particular document focuses solely on the three most prevalent methods: KM estimators, log-rank test and Cox PH model.
 
@@ -41,13 +41,13 @@ Data source: https://stats.idre.ucla.edu/sas/seminars/sas-survival/
 
 The data include 500 subjects from the Worcester Heart Attack Study. This study examined several factors, such as age, gender and BMI, that may influence survival time after heart attack. Follow up time for all participants begins at the time of hospital admission after heart attack and ends with death or loss to follow up (censoring). The variables used here are:
 
--   lenfol: length of followup, terminated either by death or censoring - time variable
+- lenfol: length of followup, terminated either by death or censoring - time variable
 
--   fstat: loss to followup = 0, death = 1 - censoring variable
+- fstat: loss to followup = 0, death = 1 - censoring variable
 
--   afb: atrial fibrillation, no = 0, 1 = yes - explanatory variable
+- afb: atrial fibrillation, no = 0, 1 = yes - explanatory variable
 
--   gender: males = 0, females = 1 - stratification factor
+- gender: males = 0, females = 1 - stratification factor
 
 ```{r}
 #| message: false
@@ -154,11 +154,11 @@ The code below, fits the model, adds a log-rank test p-value, limits the X axis,
 ```{r}
 
 dat2<- dat %>%
-  mutate(Treatment=fct_recode(AFB, 'Without AFB'='0','With AFB'='1')) %>% 
+  mutate(Treatment=fct_recode(AFB, 'Without AFB'='0','With AFB'='1')) %>%
   mutate(GENDER_F = factor(GENDER, labels=c('Female','Male')))
 
-survfit2(Surv(LENFOLY, FSTAT) ~ Treatment + strata(GENDER_F), data = dat2) %>% 
-      ggsurvfit() + 
+survfit2(Surv(LENFOLY, FSTAT) ~ Treatment + strata(GENDER_F), data = dat2) %>%
+      ggsurvfit() +
       add_pvalue(rho=0) +
       coord_cartesian(xlim = c(0, 6)) +
        scale_y_continuous(breaks = seq(0, 1, by = 0.1), minor_breaks=NULL) +
@@ -176,6 +176,6 @@ survfit2(Surv(LENFOLY, FSTAT) ~ Treatment + strata(GENDER_F), data = dat2) %>%
 #| echo: false
 # List all the packages needed
 
-si <- sessioninfo::session_info(c('tidyverse','haven', 'survival','survminer','ggsurvfit','broom','knitr' )) 
+si <- sessioninfo::session_info(c('tidyverse','haven', 'survival','survminer','ggsurvfit','broom','knitr' ))
 si
 ```

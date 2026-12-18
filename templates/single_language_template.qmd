@@ -1,6 +1,6 @@
 ---
 title: "(Language): (Method Name)"
-execute: 
+execute:
   eval: false
 ---
 
@@ -31,20 +31,20 @@ For simulated/dummy datasets, please provide reproducible code to generate these
 
 ```{r}
 #| label: R dataset
-exData <- tibble::tribble( 
-  ~Var1, ~Var2, 
-  "val1", 1, 
+exData <- tibble::tribble(
+  ~Var1, ~Var2,
+  "val1", 1,
   "val2", 2)
 ```
 
 ## SAS
 
 ```sas
-data ExData; 
-    input Var1 $ Var2 ...; 
-    datalines; 
-[Data Lines]; 
-run; 
+data ExData;
+    input Var1 $ Var2 ...;
+    datalines;
+[Data Lines];
+run;
 ```
 
 ## Python

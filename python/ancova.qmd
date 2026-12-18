@@ -1,5 +1,5 @@
 ---
-title: "Ancova"
+title: Ancova
 output: html_document
 ---
 

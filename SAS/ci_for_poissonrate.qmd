@@ -1,7 +1,7 @@
 ---
-title: "Confidence Intervals Poisson Exposure Adjusted Incidence Rates (EAIR)"
+title: Confidence Intervals Poisson Exposure Adjusted Incidence Rates (EAIR)
 bibliography: references.bib
-csl: nature.csl 
+csl: nature.csl
 ---
 
 # Introduction
@@ -20,14 +20,14 @@ This page is a placeholder whilst further content is being developed.
 
 SAS does not have any available procedure to derive the CI's using Miettinen Nurminen method for risk differences (following poisson distribution). However, there is a SAS macro developed by Pete Laud. For more information see [here](https://github.com/PeteLaud/ratesci-sas/blob/main/scoreci.sas)
 
-```         
-NOTE that: skew = FALSE indicates no skewness correction which gives us the miettinen-nurminen method 
+```
+NOTE that: skew = FALSE indicates no skewness correction which gives us the miettinen-nurminen method
 
 eair <- scoreci( x1 = nn1, #events treatment 1
                  n1 = ex1, #exposure treatment 1
                  x2 = nn2, #events treatment2 (reference)
                  n2 = ex2, #exposure treatment 2 (reference)
-                 distrib = "poi", #poisson 
+                 distrib = "poi", #poisson
                  contrast = "RD", #risk difference
                  level = 0.95, #alpha for CI (95%CI)
                  skew = FALSE, #MN method )|>
@@ -36,14 +36,14 @@ eair <- scoreci( x1 = nn1, #events treatment 1
 
 NOTE: depending on your computer environment the macro may use different floating point rounding and as such, rows 449 and 450 of the macro may need updating from using 1E-15 (15 decimals) to be 1E-9 (9 decimals).
 
-```         
+```
 %else %if "&distrib." = "poi" %then %do;
 
   D1t = round(tan(pi * max((-1 + 1E-15), min(D1, (1 - 1E-15))) / 2), &converge./100);
   D2t = round(tan(pi * max((-1 + 1E-15), min(D2, (1 - 1E-15))) / 2), &converge./100);
-  
+
 %end;
- 
+
 ```
 
 # References

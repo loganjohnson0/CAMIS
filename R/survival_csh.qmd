@@ -1,5 +1,5 @@
 ---
-title: "Estimating and Testing Cause Specific Hazard Ratio Using R"
+title: Estimating and Testing Cause Specific Hazard Ratio Using R
 ---
 
 ## Objective

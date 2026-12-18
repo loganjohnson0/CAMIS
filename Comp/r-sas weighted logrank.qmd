@@ -1,5 +1,5 @@
 ---
-title: "Comparing Testing approaches under Non-Proportional Hazards."
+title: Comparing Testing approaches under Non-Proportional Hazards.
 ---
 
 ```{r}
@@ -15,21 +15,21 @@ library(nph)
 
 ### 1. Weighted Log-rank test(WLRT).
 
--   Peto-Peto .
--   Modified Peto-Peto.
--   Tarone-ware.
--   Gehan-Breslow/ Wilcoxon.
--   Fleming-Harrington.
+- Peto-Peto .
+- Modified Peto-Peto.
+- Tarone-ware.
+- Gehan-Breslow/ Wilcoxon.
+- Fleming-Harrington.
 
 ### 2. Modestly Weighted Log-rank test.
 
--   Unstratified
--   Stratified
+- Unstratified
+- Stratified
 
 ### 3. Max Combo test.
 
--   Unstratified
--   Stratified
+- Unstratified
+- Stratified
 
 ### Note on the Use of Custom R Functions:
 
@@ -82,23 +82,23 @@ The Wilcoxon test reported in SAS documentation corresponds to the Gehan-Breslow
 
 # References.
 
-1.  `wlrt()` documentation: <https://search.r-project.org/CRAN/refmans/nphRCT/html/wlrt.html>
+1. `wlrt()` documentation: <https://search.r-project.org/CRAN/refmans/nphRCT/html/wlrt.html>
 
-2.  `survdiff()` documentation: <https://www.rdocumentation.org/packages/survival/versions/3.8-3/topics/survdiff>
+2. `survdiff()` documentation: <https://www.rdocumentation.org/packages/survival/versions/3.8-3/topics/survdiff>
 
-3.  `survminer()` documentation: <https://cran.r-project.org/web/packages/survminer/survminer.pdf>
+3. `survminer()` documentation: <https://cran.r-project.org/web/packages/survminer/survminer.pdf>
 
-4.  `logrank.maxtest()` documentation: <https://search.r-project.org/CRAN/refmans/nph/html/logrank.maxtest.html>
+4. `logrank.maxtest()` documentation: <https://search.r-project.org/CRAN/refmans/nph/html/logrank.maxtest.html>
 
-5.  `Robust modestly weighted log-rank tests`documentation:<https://arxiv.org/html/2412.14942v1>
+5. `Robust modestly weighted log-rank tests`documentation:<https://arxiv.org/html/2412.14942v1>
 
-6.  `nphRCT package` documentation: <https://cran.r-project.org/web/packages/nphRCT/nphRCT.pdf>
+6. `nphRCT package` documentation: <https://cran.r-project.org/web/packages/nphRCT/nphRCT.pdf>
 
-7.  `LIFETEST procedure` documentation: <https://documentation.sas.com/doc/en/statug/15.2/statug_lifetest_syntax01.htm>
+7. `LIFETEST procedure` documentation: <https://documentation.sas.com/doc/en/statug/15.2/statug_lifetest_syntax01.htm>
 
-8.  `Combination weighted log-rank tests` documentation: <https://support.sas.com/resources/papers/proceedings20/5062-2020.pdf>
+8. `Combination weighted log-rank tests` documentation: <https://support.sas.com/resources/papers/proceedings20/5062-2020.pdf>
 
-9.  `LIFETEST procedure` documentation: <https://support.sas.com/documentation//cdl/en/statug/68162/HTML/default/viewer.htm#statug_lifetest_details16.htm>
+9. `LIFETEST procedure` documentation: <https://support.sas.com/documentation//cdl/en/statug/68162/HTML/default/viewer.htm#statug_lifetest_details16.htm>
 
 10. `Stratified modestly weighted log-rank test` documentation: <https://cran.r-project.org/web/packages/nphRCT/vignettes/weighted_log_rank_tests.html>
 

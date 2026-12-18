@@ -1,5 +1,5 @@
 ---
-title: "Sample size for equivalence studies"
+title: Sample size for equivalence studies
 ---
 
 ```{r}

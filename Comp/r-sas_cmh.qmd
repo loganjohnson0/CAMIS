@@ -1,5 +1,5 @@
 ---
-title: "R vs SAS CMH"
+title: R vs SAS CMH
 echo: false
 ---
 
@@ -27,21 +27,21 @@ knitr::include_graphics('../images/cmh/img.png')
 
 For the remainder of this document, we adopt the following naming convention when referring to variables of a contingency table:
 
--   X = exposure (often the treatment variable)
+- X = exposure (often the treatment variable)
 
--   Y = response (the variable of interest)
+- Y = response (the variable of interest)
 
--   K = control/strata (often a potential confounder you want to control for)
+- K = control/strata (often a potential confounder you want to control for)
 
 ## Scale
 
 The `scale` of the exposure (X) and response (Y) variables dictate which test statistic is computed for the contingency table. Each test statistic is evaluated on different degrees of freedom (df):
 
--   `General association` statistic (X and Y both nominal) results in `(X-1) * (Y-1) dfs`
+- `General association` statistic (X and Y both nominal) results in `(X-1) * (Y-1) dfs`
 
--   `Row mean` scores statistic (X is nominal and Y is ordinal) results in `X-1 dfs`
+- `Row mean` scores statistic (X is nominal and Y is ordinal) results in `X-1 dfs`
 
--   `Nonzero correlation` statistic (X and Y both ordinal) results in `1 df`
+- `Nonzero correlation` statistic (X and Y both ordinal) results in `1 df`
 
 # Testing Strategy
 
@@ -80,23 +80,23 @@ sas_results <- tribble(
   1L ,"Correlation",         0.2166, 1, 0.6417,
   1L ,"Row Means",           0.2166, 1, 0.6417,
   1L ,"General Association", 0.2166, 1, 0.6417,
-  
+
   2L ,"Correlation",         0.0009, 1, 0.9765,
   2L ,"Row Means",           2.4820, 1, 0.2891,
   2L ,"General Association", 2.4820, 1, 0.2891,
-  
+
   3L ,"Correlation",         0.0028, 1, 0.9579,
-  3L ,"Row Means",           2.3861, 2, 0.3033, 
+  3L ,"Row Means",           2.3861, 2, 0.3033,
   3L ,"General Association", 2.3861, 2, 0.3033,
-  
+
   6L ,"Correlation",         1.7487, 1, 0.1860,
   6L ,"Row Means",           1.7487, 1, 0.1860,
   6L ,"General Association", 8.0534, 4, 0.0896,
-  
+
   9L ,"Correlation",         0.0854, 1, 0.7701,
   9L ,"Row Means",           2.4763, 2, 0.2899,
   9L ,"General Association", 7.0339, 8, 0.5330,
-  
+
   10L ,"Correlation",        1.6621, 1, 0.1973,
   10L ,"Row Means",          2.2980, 4, 0.6811,
   10L ,"General Association",5.7305, 8, 0.6774

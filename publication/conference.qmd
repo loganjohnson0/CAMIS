@@ -1,5 +1,5 @@
 ---
-title: "Conferences"
+title: Conferences
 ---
 
 ### Conference Schedule
@@ -17,7 +17,7 @@ To cite the CAMIS project work in online content or presentations please use: "C
 | Conference name | Date (2025) | Location | Name Attending | Details | Website |
 |------------|:-----------|:-----------|:-----------|:-----------|:-----------|
 | PHUSE US connect                     | 15-18th march   | Dallas, Texas, USA        | Lyn Taylor                                        | DVOST Pavillion workshop + CAMIS and Agentic AI presentation |
- 
+
 **2026 Conference Attendance**
 
 | Conference name | Date (2025) | Location | Name Attending | Details | Website |

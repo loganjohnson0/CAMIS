@@ -1,5 +1,5 @@
 ---
-title: "Regression for Count Data"
+title: Regression for Count Data
 ---
 
 ```{r}
@@ -12,14 +12,14 @@ library(HSAUR2)
 
 The most commonly used models for count data in clinical trials include:
 
--   Poisson regression: assumes the response variable $Y$ has a Poisson distribution, which is linked using the logarithm with explanatory variables $\bf{x}$.
+- Poisson regression: assumes the response variable $Y$ has a Poisson distribution, which is linked using the logarithm with explanatory variables $\bf{x}$.
 
 $$
-\text{log}(E(Y|x))= \beta_0 + \beta' x, \; i = 1,\ldots,n 
+\text{log}(E(Y|x))= \beta_0 + \beta' x, \; i = 1,\ldots,n
 $$
 
--   Quasi-Poisson regression: Poisson model that allows overdispersion, i.e. dispersion parameter is not fixed at one.
--   Negative-Binomial regression: popular generalization which loosens the assumption that the variance is equal to the mean made by the Poisson model.
+- Quasi-Poisson regression: Poisson model that allows overdispersion, i.e. dispersion parameter is not fixed at one.
+- Negative-Binomial regression: popular generalization which loosens the assumption that the variance is equal to the mean made by the Poisson model.
 
 Other models include hurdle or zero-inflated models, if data have more zero observations than expected.
 
@@ -109,8 +109,8 @@ Negative binomial modelling is often adjusted for the follow up time, by includi
 # Suppose we have a variable with the Follow up period for each subject
 # We've just created a pretend one below!
 set.seed(12345)
-polyps2 <- polyps %>% 
-         dplyr::mutate(followup = runif(nrow(.),min=1,max=100)) 
+polyps2 <- polyps %>%
+         dplyr::mutate(followup = runif(nrow(.),min=1,max=100))
 
 # Negative Binomial with offset of the follow up time per subject
 m3 <- MASS::glm.nb(number ~ treat + age + offset(log(followup)), data = polyps2)

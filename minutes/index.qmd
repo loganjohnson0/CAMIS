@@ -2,8 +2,8 @@
 title: Meeting Minutes
 subtitle: Minutes from the Monthly Meetings of CAMIS
 listing:
-  sort: "date desc"
-  contents: "meetings/*.qmd"
+  sort: date desc
+  contents: meetings/*.qmd
   type: default
   grid-item-border: false
   sort-ui: false
@@ -11,6 +11,6 @@ listing:
   categories: unnumbered
   feed: true
 page-layout: full
-execute: 
+execute:
   freeze: false
 ---

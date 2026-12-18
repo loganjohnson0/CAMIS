@@ -1,5 +1,5 @@
 ---
-title: "Friedman Chi-Square test using SAS"
+title: Friedman Chi-Square test using SAS
 ---
 
 # Introduction
@@ -36,9 +36,9 @@ run;
 
 The `FREQ` procedure computes CMH statistic, Friedman's test is identical to the ANOVA (row means scores) CMH statistic when the analysis uses rank scores (SCORES=RANK). The TABLES statement creates a three-way table i.e., timepoint and response stratified by subject. The output produces following statistics along with its degrees of freedom and p-value(Prob):
 
--   Nonzero Correlation
+- Nonzero Correlation
 
--   Row Mean Scores Differ
+- Row Mean Scores Differ
 
 The row corresponding to 'Row Mean Scores Differ' gives the required statistic and p-value for Friedman's test.
 
@@ -50,7 +50,7 @@ When the data contains missing response, the procedure discards the correspondin
 
 ```sas
 proc freq data=one_way_repeat;
-    tables subject*timepoint*response / 
+    tables subject*timepoint*response /
             cmh2 scores=rank noprint;
 run;
 ```

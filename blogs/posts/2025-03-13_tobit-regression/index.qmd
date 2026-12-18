@@ -1,5 +1,5 @@
 ---
-title: Tobit Regression Comparison 
+title: Tobit Regression Comparison
 subtitle: A Comparison of Tobit Regression between R and SAS
 date: 2025-03-13
 categories:

@@ -10,15 +10,15 @@ Reference-based multiple imputation methods have become popular for handling mis
 
 In general, multiple imputation of a repeatedly measured continuous outcome can be done via 2 computational routes ([Roger 2022](https://baselbiometrics.github.io/home/docs/talks/20221208/5_JamesRoger%2020121118.pdf)):
 
-1.  Stepwise: split problem into separate imputations of data at each visit
+1. Stepwise: split problem into separate imputations of data at each visit
 
-    -   requires monotone missingness, such as missingness due to withdrawal
+    - requires monotone missingness, such as missingness due to withdrawal
 
-    -   conditions on the imputed values at previous visit
+    - conditions on the imputed values at previous visit
 
-    -   Bayesian linear regression problem is much simpler with monotone missing, as one can sample directly using conjugate priors
+    - Bayesian linear regression problem is much simpler with monotone missing, as one can sample directly using conjugate priors
 
-2.  One-step approach (joint modelling): Fit a Bayesian full multivariate normal repeated measures model using MCMC and then draw a sample.
+2. One-step approach (joint modelling): Fit a Bayesian full multivariate normal repeated measures model using MCMC and then draw a sample.
 
 Here, we illustrate reference-based multiple imputation of a continuous outcome measured repeatedly via the so-called one-step approach.
 
@@ -28,13 +28,13 @@ The `five macros` ([Roger 2022](https://baselbiometrics.github.io/home/docs/talk
 
 The following standard and reference-based multiple imputation approaches will be illustrated here:
 
--   MAR (Missing At Random)
+- MAR (Missing At Random)
 
--   CIR (Copy Increment from Reference)
+- CIR (Copy Increment from Reference)
 
--   J2R (Jump to Reference)
+- J2R (Jump to Reference)
 
--   CR (Copy Reference)
+- CR (Copy Reference)
 
 ## Data used
 
@@ -155,22 +155,22 @@ As described above, the so-called `five macros` will be used for the SAS impleme
 
 Applying the `five macros` for reference-based multiple imputation entails the sequential run of the following:
 
--   Part1A declares the parameter estimation model and checks consistency with the dataset. It builds a master dataset which holds details of the current job (run of the macros in sequence). It also builds indexes for the classification variables, which may be either numeric or character.
+- Part1A declares the parameter estimation model and checks consistency with the dataset. It builds a master dataset which holds details of the current job (run of the macros in sequence). It also builds indexes for the classification variables, which may be either numeric or character.
 
--   Part1B fits the parameter estimation model using the MCMC procedure and draws a pseudo-independent sample from the joint posterior distribution for the linear predictor parameters and the covariance parameters.
+- Part1B fits the parameter estimation model using the MCMC procedure and draws a pseudo-independent sample from the joint posterior distribution for the linear predictor parameters and the covariance parameters.
 
--   Part2A calculates the predicted mean under MAR, and under MNAR for each subject based on their withdrawal pattern once for each draw of the linear predictor parameter estimates. The choice of MNAR is controlled by the method used, which may vary from subject to subject.
+- Part2A calculates the predicted mean under MAR, and under MNAR for each subject based on their withdrawal pattern once for each draw of the linear predictor parameter estimates. The choice of MNAR is controlled by the method used, which may vary from subject to subject.
 
--   Part2B imputes the intermediate missing values using MAR and the trailing missing values using MNAR, by deriving the conditional distribution for the missing values conditional on the observed values and covariates, using the appropriate sampled covariance parameter estimates.
+- Part2B imputes the intermediate missing values using MAR and the trailing missing values using MNAR, by deriving the conditional distribution for the missing values conditional on the observed values and covariates, using the appropriate sampled covariance parameter estimates.
 
--   Part3 carries out a univariate ANOVA analysis at selected time points usually based on the same covariates as the parameter estimation model. It then combines the least-squares means and their differences using the MIANALYZE procedure to provide final results. It is in this macro which handles the Delta methods.
+- Part3 carries out a univariate ANOVA analysis at selected time points usually based on the same covariates as the parameter estimation model. It then combines the least-squares means and their differences using the MIANALYZE procedure to provide final results. It is in this macro which handles the Delta methods.
 
 Most of the computation time is spent in the Part1B macro where the MCMC procedure is used to generate a sample from the posterior distribution of the full set of model parameters. These are stored away and can be used repeatedly by calling the later macros over and over again using different imputation methods.
 
 To perform reference-based multiple imputation using MAR approach to following code is used
 
 ```sas
-%part1A(jobname = HAMD, 
+%part1A(jobname = HAMD,
         Data=dat,
         Subject=PATIENT,
         RESPONSE = CHANGE,
@@ -308,7 +308,7 @@ Since, all imputed datasets are readily available (after part2B), another possib
 data HAMD_CR_DATAFULL;
 	set HAMD_CR_DATAFULL;
 	_Imputation_ = draw;
-run;	
+run;
 
 proc mixed data=HAMD_CR_DATAFULL ;
 	by _Imputation_;
@@ -317,7 +317,7 @@ proc mixed data=HAMD_CR_DATAFULL ;
   repeated VISIT /  type=UN subject=PATIENT r;
   lsmeans THERAPY*VISIT / diff=control("PLACEBO" "7") cl;
   ods output Diffs=diff01;
-run;	
+run;
 
 proc mianalyze parms=diff01(where=(VISIT="7"));
 	class THERAPY VISIT;

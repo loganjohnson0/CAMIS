@@ -1,5 +1,5 @@
 ---
-title: "Association Analysis for Count Data Using R"
+title: Association Analysis for Count Data Using R
 ---
 
 ```{r}
@@ -11,20 +11,20 @@ library(tidyverse)
 The most commonly used association analysis methods for count data/contingency tables compare observed frequencies with those expected under the assumption of independence:
 
 $$
-X^2 = \sum_{i=1}^k \frac{(x_i-e_i)^2}{e_i}, 
+X^2 = \sum_{i=1}^k \frac{(x_i-e_i)^2}{e_i},
 $$ where $k$ is the number of contingency table cells.
 
--   Chi-Squared test: test statistic is approximately equal to the theoretical chi-squared distribution. Chi-squared approximation is suitable when the expected values in all cells of the contingency table are above 5.
+- Chi-Squared test: test statistic is approximately equal to the theoretical chi-squared distribution. Chi-squared approximation is suitable when the expected values in all cells of the contingency table are above 5.
 
--   Fisher exact test: test of independence if cell frequencies are small. Although in practice it is employed for small sample sizes, the test is valid for all sample sizes.
+- Fisher exact test: test of independence if cell frequencies are small. Although in practice it is employed for small sample sizes, the test is valid for all sample sizes.
 
 Other measures for the correlation of two continuous variables are:
 
--   Pearson correlation coefficient
+- Pearson correlation coefficient
 
--   Spearman correlation coefficient
+- Spearman correlation coefficient
 
--   Kendall's rank correlation
+- Kendall's rank correlation
 
 # Example: Lung Cancer Data
 
@@ -33,7 +33,7 @@ Other measures for the correlation of two continuous variables are:
 Survival in patients with advanced lung cancer from the North Central Cancer Treatment Group. Performance scores rate how well the patient can perform usual daily activities.
 
 ```{r}
-library(survival) 
+library(survival)
 glimpse(lung)
 ```
 
@@ -42,11 +42,11 @@ glimpse(lung)
 We analyze the association between ECOG performance score (fully active vs any symptomatic patient) as rated by physician and weight loss (see `?lung` for details).
 
 ```{r}
-lung2 <- survival::lung |> 
+lung2 <- survival::lung |>
   mutate(
-    ecog_grp = factor(ph.ecog > 0, labels = c("fully active", "symptomatic")), 
+    ecog_grp = factor(ph.ecog > 0, labels = c("fully active", "symptomatic")),
     wt_grp = factor(wt.loss > 0, labels = c("weight loss", "weight gain"))
-  ) 
+  )
 
 tab <- table(x = lung2$ecog_grp, y = lung2$wt_grp)
 tab

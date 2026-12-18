@@ -1,14 +1,14 @@
 ---
-title: "Generalized Linear Mixed Models (GLMM)"
+title: Generalized Linear Mixed Models (GLMM)
 ---
 
 # Summary
 
 This page consists of the following parts:
 
-1.  This part explores different GLMM estimation methods (Gaussian–Hermite Quadrature (GHQ), Laplace approximation, or Penalized Quasi‑Likelihood (PQL)) for a binary data example.
+1. This part explores different GLMM estimation methods (Gaussian–Hermite Quadrature (GHQ), Laplace approximation, or Penalized Quasi‑Likelihood (PQL)) for a binary data example.
 
-2.  This part provides a guide for translating common SAS `PROC GLIMMIX` model specifications into R, with 10 examples.
+2. This part provides a guide for translating common SAS `PROC GLIMMIX` model specifications into R, with 10 examples.
 
 # 1. Comparing Different GLMM Estimation Methods for Binary Data Example
 
@@ -294,12 +294,12 @@ The decision framework starts from the SAS `PROC GLIMMIX` specification and iden
 
 Read the SAS model in this order:
 
-1.  Identify the response distribution and link function from the `MODEL` statement.
-2.  Identify the clustering variable from `SUBJECT=`.
-3.  Check whether the model uses random intercepts, random slopes, or structured G-side covariance.
-4.  Check whether the `RESIDUAL` option is used, since this indicates R-side covariance.
-5.  Check whether the analysis requires `LSMEANS`, `ILINK`, odds ratios, or contrasts.
-6.  Select the R package based on the model feature being translated.
+1. Identify the response distribution and link function from the `MODEL` statement.
+2. Identify the clustering variable from `SUBJECT=`.
+3. Check whether the model uses random intercepts, random slopes, or structured G-side covariance.
+4. Check whether the `RESIDUAL` option is used, since this indicates R-side covariance.
+5. Check whether the analysis requires `LSMEANS`, `ILINK`, odds ratios, or contrasts.
+6. Select the R package based on the model feature being translated.
 
 #### Decision Tree for Selecting the R Implementation
 

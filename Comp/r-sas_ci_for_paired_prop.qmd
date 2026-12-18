@@ -1,5 +1,5 @@
 ---
-title: "R vs SAS Confidence Intervals for Paired Proportions"
+title: R vs SAS Confidence Intervals for Paired Proportions
 ---
 
 # Introduction

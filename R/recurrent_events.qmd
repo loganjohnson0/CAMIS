@@ -1,5 +1,5 @@
 ---
-title: "R Recurrent Events"
+title: R Recurrent Events
 ---
 
 ```{r}
@@ -63,15 +63,15 @@ $$
 \lambda_i(t) = \lambda_0(t) \exp \left( \beta X_{ij}(t) \right) \
 $$
 
--   Counting process approach: treats each subject as a multiple events counting process
+- Counting process approach: treats each subject as a multiple events counting process
 
--   Common baseline hazard $\lambda_0(t)$
+- Common baseline hazard $\lambda_0(t)$
 
--   Common regression coefficients $\beta$
+- Common regression coefficients $\beta$
 
--   Unrestricted risk set: a subject contributes to the risk set for an event as long as the subject is under observation, i.e. it can be at risk for a subsequent event even though the previous event did not yet occur
+- Unrestricted risk set: a subject contributes to the risk set for an event as long as the subject is under observation, i.e. it can be at risk for a subsequent event even though the previous event did not yet occur
 
--   Order of events is not important
+- Order of events is not important
 
 An essential assumption of the Andersen-Gill model is that of **independent events** within subjects. This, however, is often not realistic in clinical trial data. For example, let's say that we are modelling myocardial infarction (MI). If a patient has already experienced one MI, their risk of subsequent events may increase due to underlying cardiovascular damage or presence of other risk factors. Thus, the more events a patient has, the more likely they are to experience future events, indicating dependence rather than independence. To accurately model this within-subject correlation, extensions like time-varying covariates, a robust sandwich covariance estimator or frailty terms may be needed. In this tutorial, we will discuss the sandwich correction.
 
@@ -107,21 +107,21 @@ In both versions of the Andersen-Gill model, each new time interval starts where
 
 #### Prentice-Williams-Peterson model ([Prentice, Williams & Peterson 1981](https://academic.oup.com/biomet/article-abstract/68/2/373/260402?redirectedFrom=fulltext))
 
--   Conditional approach: incorporates conditional strata to account for ordering/dependence of events
+- Conditional approach: incorporates conditional strata to account for ordering/dependence of events
 
--   Stratified baseline hazard $\lambda_{0j}(t)$
+- Stratified baseline hazard $\lambda_{0j}(t)$
 
--   Stratified regression coefficients $\beta_j$: can be pooled ($\beta$) or kept as event-specific ($\beta_j$) in the output
+- Stratified regression coefficients $\beta_j$: can be pooled ($\beta$) or kept as event-specific ($\beta_j$) in the output
 
--   Restricted risk set: contributions to the risk set for a subsequent event are restricted to only consider subjects that already experienced the previous event
+- Restricted risk set: contributions to the risk set for a subsequent event are restricted to only consider subjects that already experienced the previous event
 
--   Order of events is important
+- Order of events is important
 
 The Prentice-Williams-Peterson model can incorporate both overall and event-specific effects $\beta_j$ for each covariate. An often made assumption is to set $\beta_1 = \beta_2 = ... = \beta_k = \beta$ to estimate a common parameter $\beta$.
 
 Depending on the outcome of interest, Prentice, Williams and Peterson suggested two distinct models:
 
-1.  **Total time model**
+1. **Total time model**
 
 $$
 \lambda_{ij}(t) = \lambda_{0j}(t) \exp \left( \beta_j X_{ij}(t) \right) \
@@ -153,7 +153,7 @@ knitr::include_graphics("../images/recurrent_events/PWPtt_lineplot.png")
 
 Again, in the total time model, each new time intervals starts where the previous one ends.
 
-2.  **Gap time model**
+2. **Gap time model**
 
 $$
 \lambda_{ij}(t) = \lambda_{0j}(t - t_{j-1}) \exp \left( \beta_j X_{ij}(t) \right) \
@@ -193,15 +193,15 @@ $$
 \lambda_{ij}(t) = \lambda_{0j}(t) \exp \left( \beta_j X_{ij}(t) \right) \
 $$
 
--   Marginal approach: treats each (recurrent) event as having a separate, marginal process
+- Marginal approach: treats each (recurrent) event as having a separate, marginal process
 
--   Stratified baseline hazard $\lambda_{0j}(t)$
+- Stratified baseline hazard $\lambda_{0j}(t)$
 
--   Stratified regression coefficients $\beta_j$: can be pooled ($\beta$) or kept as event-specific ($\beta_j$) in the output
+- Stratified regression coefficients $\beta_j$: can be pooled ($\beta$) or kept as event-specific ($\beta_j$) in the output
 
--   Semi-restricted risk set: all subjects contribute follow-up times to all *potential* events, i.e. each subject is at risk for all *potential* events, regardless of how many events that subject actually experiences
+- Semi-restricted risk set: all subjects contribute follow-up times to all *potential* events, i.e. each subject is at risk for all *potential* events, regardless of how many events that subject actually experiences
 
--   Order of events is not important
+- Order of events is not important
 
 Although the Wei-Lin-Weissfeld model has it roots in competing risks analysis, it conveniently lends itself to model recurrent events as well. Like the Andersen-Gill model, the Wei-Lin-Weissfeld model also assumes **independence** of events, which is often not feasible in practice. In addition, it is assumed there is no specific order among the events or that the events are different types of events, and not necessarily *recurrent* events.
 
@@ -264,31 +264,31 @@ knitr::include_graphics("../images/recurrent_events/combined_lineplot.png")
 
 For this tutorial we will use the [`bladder` data](https://rdrr.io/cran/survival/man/bladder.html) from the [`survival` package](https://cran.r-project.org/web/packages/survival/survival.pdf), which captures recurrences of bladder cancer from a clinical trial for an oncolytic called thiotepa. The `bladder` data is regularly used by many statisticians to demonstrate methodology for recurrent event modelling. Somewhat confusingly, there are three versions of this data available:
 
--   `bladder1`: original data from the study on all subjects (294 records)
+- `bladder1`: original data from the study on all subjects (294 records)
 
--   `bladder2`: data in Andersen-Gill format on subset of subjects with nonzero follow-up time (178 records)
+- `bladder2`: data in Andersen-Gill format on subset of subjects with nonzero follow-up time (178 records)
 
--   `bladder`: data in Wei-Lin-Weissfeld format on subset of subjects with nonzero follow-up time (340 records)
+- `bladder`: data in Wei-Lin-Weissfeld format on subset of subjects with nonzero follow-up time (340 records)
 
 For this tutorial, we will use `bladder2` to illustrate Andersen-Gill and Prentice-Williams-Peterson models, and `bladder` to illustrate the Wei-Lin-Weissfeld model.
 
 The variables included in both datasets are:
 
--   **id**: patient id
+- **id**: patient id
 
--   **rx**: treatment group (1 = placebo, 2 = thiotepa)
+- **rx**: treatment group (1 = placebo, 2 = thiotepa)
 
--   **number**: initial number of tumors (8 = 8 or more)
+- **number**: initial number of tumors (8 = 8 or more)
 
--   **size**: size in cm of largest initial tumor
+- **size**: size in cm of largest initial tumor
 
--   **start**: start of time interval; this variable is **not** present in `bladder`
+- **start**: start of time interval; this variable is **not** present in `bladder`
 
--   **stop**: (recurrent) event or censoring time
+- **stop**: (recurrent) event or censoring time
 
--   **event**: event indicator (1 = event, 0 = censored)
+- **event**: event indicator (1 = event, 0 = censored)
 
--   **enum**: order of recurrence
+- **enum**: order of recurrence
 
 Importantly, both datasets collect the data in a **counting process** structure. This means that there is one record for each subject and time interval, where a time interval is defined as the time to its respective event (**event** = 1), or the time to follow-up if the event did not occur (**event** = 0).
 
@@ -330,13 +330,13 @@ In this section of the tutorial, we will explain how the arguments of the `coxph
 
 #### Andersen-Gill model
 
-1.  **Improved Andersen-Gill model (LWYY model or proportional means/rates model)**
+1. **Improved Andersen-Gill model (LWYY model or proportional means/rates model)**
 
 For the improved version of the Andersen-Gill model you must specify:
 
--   `formula = Surv(start, stop, event) ~ 'predictors'`
+- `formula = Surv(start, stop, event) ~ 'predictors'`
 
--   `cluster = id`
+- `cluster = id`
 
 And the data structure must be:
 
@@ -362,7 +362,7 @@ summary(AG)
 
 By defining the `cluster` argument, `coxph()` will automatically set `robust = TRUE`, and compute a robust sandwich covariance. The summary function will then display both the non-robust (`se(coef)`) and robust (`robust se`) standard error estimates. Under the hood, the robust standard errors will consider all **id** clusters separately and ultimately sum up the score residuals for each distinct cluster.
 
-2.  **Original Andersen-Gill model**
+2. **Original Andersen-Gill model**
 
 To our knowledge, the original Andersen-Gill model of 1989 can only be fitted in R by adding an artificial clustering variable with unique entries to the `bladder2` data, which we call `id2`. This artificial clustering variable will ignore any clustering that is actually present in the data.
 
@@ -387,13 +387,13 @@ Although the original Andersen-Gill model does not consider separate **id** clus
 
 #### Prentice-Williams-Peterson model
 
-1.  **Total time model**
+1. **Total time model**
 
 For the Prentice-Williams-Peterson total time model you must specify:
 
--   `formula = Surv(start, stop, event) ~ 'predictors' + strata(enum)`
+- `formula = Surv(start, stop, event) ~ 'predictors' + strata(enum)`
 
--   `cluster = id`
+- `cluster = id`
 
 And the data structure must be:
 
@@ -419,13 +419,13 @@ summary(PWPtt)
 
 The conditional strata of the Prentice-Williams-Peterson model are set by `strata(enum)` in the formula, where `enum` captures the ordering of recurrent events.
 
-2.  **Gap time model**
+2. **Gap time model**
 
 For the Prentice-Williams-Peterson gap time model you must specify:
 
--   `formula = Surv(gtime, event) ~ 'predictors' + strata(enum)`
+- `formula = Surv(gtime, event) ~ 'predictors' + strata(enum)`
 
--   `cluster = id`
+- `cluster = id`
 
 And the data structure must be:
 
@@ -444,7 +444,7 @@ This data structure can be achieved in `bladder2` by adding a `gtime` variable.
 #| label: add_gtime
 bladder2 <- bladder2 %>%
   dplyr::mutate(gtime = stop - start)
-  
+
 gt(head(bladder2, 6))
 ```
 
@@ -463,9 +463,9 @@ summary(PWPgt)
 
 For the Wei-Lin-Weissfeld model you must specify:
 
--   `formula = Surv(stop, event) ~ 'predictors' + strata(enum)`
+- `formula = Surv(stop, event) ~ 'predictors' + strata(enum)`
 
--   `cluster = id`
+- `cluster = id`
 
 And the data structure must be:
 
@@ -550,13 +550,13 @@ This means that, for the `bladder` data, we can draw slightly different conclusi
 
 These conclusions are:
 
--   **Andersen-Gill**: the risk of having *any new tumor recurrence* in the treatment group is 0.631 (0.381 - 1.047) times that of the placebo group
+- **Andersen-Gill**: the risk of having *any new tumor recurrence* in the treatment group is 0.631 (0.381 - 1.047) times that of the placebo group
 
--   **Prentice-Williams-Peterson: total time**: the risk of having *any new tumor recurrence* in the treatment group is 0.716 (0.487 - 1.053) times that of the placebo group
+- **Prentice-Williams-Peterson: total time**: the risk of having *any new tumor recurrence* in the treatment group is 0.716 (0.487 - 1.053) times that of the placebo group
 
--   **Prentice-Williams-Peterson: gap time**: the risk of having *a new tumor recurrence after a previous event* in the treatment group is 0.764 (0.508 - 1.148) times that of the placebo group
+- **Prentice-Williams-Peterson: gap time**: the risk of having *a new tumor recurrence after a previous event* in the treatment group is 0.764 (0.508 - 1.148) times that of the placebo group
 
--   **Wei-Lin-Weissfeld**: the risk of having *any type of event* in the treatment group is 0.560 (0.309 - 1.015) times that of the placebo group
+- **Wei-Lin-Weissfeld**: the risk of having *any type of event* in the treatment group is 0.560 (0.309 - 1.015) times that of the placebo group
 
 [**Note:**]{.underline} The improved Andersen-Gill model (LWYY model or proportional means/rates model) is preferred over the original Andersen-Gill model.
 

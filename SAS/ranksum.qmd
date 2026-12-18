@@ -1,5 +1,5 @@
 ---
-title: "Wilcoxon Rank Sum /Mann-Whitney U test"
+title: Wilcoxon Rank Sum /Mann-Whitney U test
 ---
 
 # Wilcoxon Rank Sum / Mann-Whitney U test
@@ -10,7 +10,7 @@ The Wilcoxon rank-sum test, also known as the Mann-Whitney U test, is a nonparam
 
 To perform a Wilcoxon rank-sum test in SAS, you can use the PROC NPAR1WAY procedure. Here's a step-by-step guide:
 
-1.  **Create the Dataset**: If there are two groups (smoker and non-smoker) with their respective measurements birth weight, you can input the data as follows:
+1. **Create the Dataset**: If there are two groups (smoker and non-smoker) with their respective measurements birth weight, you can input the data as follows:
 
 ```sas
 /* Create dataset */

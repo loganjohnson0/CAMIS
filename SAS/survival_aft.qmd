@@ -1,5 +1,5 @@
 ---
-title: "Accelerated Failure Time (AFT) - SAS"
+title: Accelerated Failure Time (AFT) - SAS
 ---
 
 # INTRODUCTION
@@ -10,7 +10,7 @@ Consider two groups: Group C (control group) and Group T (new treatment), under 
 
 -   ϕ \<1: the event happens earlier in group T a than in group C , an acceleration of time to event (survival time decreases in new treatment group).
 
--   ϕ =1: No effect on survival time.
+- ϕ =1: No effect on survival time.
 
 -   ϕ \>1: the event happens later in group T a than in group C , a deceleration of time to event (survival time increases in new treatment group).
 
@@ -24,17 +24,17 @@ In SAS, several distributions that can be fitted in PROC LIFEREG, the following 
 
 For consistency with the R example, the ovarian dataset from the R survival package \[1\] is used for the Weibull model example. This dataset contains survival data from a randomized trial comparing two treatments for ovarian cancer. It includes 26 observations and 6 variables describing patient characteristics, treatment assignment, and survival outcomes:
 
--   **futime:** survival or censoring time
+- **futime:** survival or censoring time
 
--   **fustat:** censoring status (1=deceased, 0 = alive)
+- **fustat:** censoring status (1=deceased, 0 = alive)
 
--   **age:** in years
+- **age:** in years
 
--   **resid.ds:** residual disease present (1=no, 2=yes)
+- **resid.ds:** residual disease present (1=no, 2=yes)
 
--   **rx:** treatment group (1 = standard treatment, 2 = experimental treatment)
+- **rx:** treatment group (1 = standard treatment, 2 = experimental treatment)
 
--   **ecog.ps:** ECOG performance status
+- **ecog.ps:** ECOG performance status
 
 In this example, the variables time to event is analyzed including the variables age, residual disease present and treatment group.
 
@@ -49,16 +49,16 @@ proc lifereg data=ovarian outest=estimates;
 
   * Define class variables;
   class rx resid_ds;
-  
+
   *Define model and distribution;
   model futime*fustat(0)=age resid_ds rx/dist=weibull;
-  
+
   * Get acceleration factor using estimate;
   estimate 'age'                    age 1   /exp cl;
   estimate 'resid_ds (1 vs 2)' resid_ds 1 -1/exp cl;
   estimate  'rx (1 vs 2)'           rx  1 -1/exp cl;  /* Comparing 1 vs 2*/
   estimate  'rx (2 vs 1)'           rx -1  1/exp cl;  /* Comparing 2 vs 1*/
-  
+
   output out=pred_wei_SAS predicted=pred; /*Predicted time*/
   ods output ParameterEstimates = coeff;
 
@@ -73,27 +73,27 @@ proc lifereg data=ovarian outest=estimates;
 knitr::include_graphics("../images/survival_aft/sas_picture_1.png")
 ```
 
-``` sas 
+``` sas
  data acf;
    set coeff;
-   
+
    label af='Acceleration Factor (AF)'
    		 lowercl='AF Lower Limit'
    		 uppercl='AF Lower Limit';
-   		 
+
    af=exp(estimate);
    lowercl=exp(lowercl);
    uppercl=exp(uppercl);
 
     if (level1 ne '' and estimate=0) or parameter in ('Scale' 'Weibull Shape'   'Intercept') then delete;
  run;
- 
- proc print data=acf noobs label; 
+
+ proc print data=acf noobs label;
    title 'Acceleration factor';
    var parameter level1 af lowercl uppercl;
    format af lowercl uppercl 9.4;
  run;
- 
+
 ```
 
 ```{r}
@@ -106,15 +106,15 @@ knitr::include_graphics("../images/survival_aft/sas_picture_2.png")
 
 ### Interpretation
 
--   **For age,** an acceleration factor ϕ = 0.9360 indicates that events occur more quickly (accelerated failure) so for each 1-unit increase in age, the time to event is reduced by approximately **6.4%**.
+- **For age,** an acceleration factor ϕ = 0.9360 indicates that events occur more quickly (accelerated failure) so for each 1-unit increase in age, the time to event is reduced by approximately **6.4%**.
 
--   **For residual disease status (1: No vs 2: Yes),** an acceleration factor of ϕ =1.6491 indicates that subjects without residual disease have longer survival times compared with those with residual disease. In other words, the time to event is approximately 64.9% longer for patients with no residual disease.
+- **For residual disease status (1: No vs 2: Yes),** an acceleration factor of ϕ =1.6491 indicates that subjects without residual disease have longer survival times compared with those with residual disease. In other words, the time to event is approximately 64.9% longer for patients with no residual disease.
 
--   **For treatment**, The acceleration factor for treatment is assessed in two directions (1 vs 2 and 2 vs 1):
+- **For treatment**, The acceleration factor for treatment is assessed in two directions (1 vs 2 and 2 vs 1):
 
-    -   **1: standard vs 2 experimental treatment:** An acceleration factor of ϕ=0.5974 indicates that the standard treatment is associated with shorter survival times, with the time to event being approximately 40.3% shorter compared to the experimental treatment.
+    - **1: standard vs 2 experimental treatment:** An acceleration factor of ϕ=0.5974 indicates that the standard treatment is associated with shorter survival times, with the time to event being approximately 40.3% shorter compared to the experimental treatment.
 
-    -   **2: experimental vs 1 standard treatment:** Conversely, when expressed in the reverse direction, an acceleration factor of ϕ=1.6739 indicates that the experimental treatment is associated with longer survival times, with the time to event being approximately **67.4% longer** compared to the standard treatment.
+    - **2: experimental vs 1 standard treatment:** Conversely, when expressed in the reverse direction, an acceleration factor of ϕ=1.6739 indicates that the experimental treatment is associated with longer survival times, with the time to event being approximately **67.4% longer** compared to the standard treatment.
 
 # AFT using Log-Normal Distribution
 
@@ -122,25 +122,25 @@ knitr::include_graphics("../images/survival_aft/sas_picture_2.png")
 
 For consistency with the R example, the same *lung* dataset from the R **survival** package is used in this example. This dataset contains the following variables:
 
--   **inst:** Institution code
+- **inst:** Institution code
 
--   **time:** Survival time in days
+- **time:** Survival time in days
 
--   **status:** censoring status (1=censored, 2=dead)
+- **status:** censoring status (1=censored, 2=dead)
 
--   **age:** Age in years
+- **age:** Age in years
 
--   **sex:** (1 = male, 2 = female)
+- **sex:** (1 = male, 2 = female)
 
--   **ph.ecog:** ECOG performance score as rated by the physician.
+- **ph.ecog:** ECOG performance score as rated by the physician.
 
--   **ph.karno:** Karnofsky performance score (bad=0-good=100) rated by physician
+- **ph.karno:** Karnofsky performance score (bad=0-good=100) rated by physician
 
--   **pat.karno**: Karnofsky performance score as rated by patient
+- **pat.karno**: Karnofsky performance score as rated by patient
 
--   **meal.cal:** Calories consumed at meals
+- **meal.cal:** Calories consumed at meals
 
--   **wt.loss:** Weight loss in last six months (pounds)
+- **wt.loss:** Weight loss in last six months (pounds)
 
 In this example, **age**, **sex**, and **ECOG** are included as covariates. Age and ECOG are modeled as **continuous variables**, while sex is treated as **categorical**. Since ECOG is not stored numerically, it is converted to a numeric variable in a data step for non-missing observations.
 
@@ -159,14 +159,14 @@ In this example, a log-normal distribution is assumed (`DIST=LNORMAL`).
 ``` SAS
 proc lifereg data=lung1;
   class sex;
-  
+
   model time*status(1)=age sex ph_ecogN/dist=lnormal;
-  
+
   * Get acceleration factor using estimate;
   estimate 'age'        age 1/exp cl;
   estimate 'sex 2 vs 1' sex 1 -1 / exp cl;
   estimate 'ph_ecogN'  ph_ecogN 1/exp cl;
-  
+
   output out=pred_wei_SAS predicted=pred; /*Predicted time*/
   ods output ParameterEstimates = coeff;
 run;
@@ -190,7 +190,7 @@ knitr::include_graphics("../images/survival_aft/sas_picture_3.png")
    uppercl=exp(estimate);
    format _all_ 8.4;
  run;
- 
+
  proc print data=acf noobs;
   title 'Acceleration factor';
  run;
@@ -216,18 +216,18 @@ In this example, the same dataset and set of covariates are retained as in the l
 ``` sas
 proc lifereg data=lung1;
   class sex;
-  
+
   model time*status(1)=age sex ph_ecogN/dist=llogistic;
-  
+
   * Get acceleration factor using estimate;
   estimate 'age'        age 1/exp cl;
   estimate 'sex 2 vs 1' sex 1 -1 / exp cl;
   estimate 'ph_ecogN'  ph_ecogN 1/exp cl;
-  
+
   * Store results in datasets;
   ods output ParameterEstimates = coeff estimates=estimate;
 run;
- 
+
 ```
 
 ```{r}
@@ -247,7 +247,7 @@ knitr::include_graphics("../images/survival_aft/sas_picture_5.png")
    uppercl=exp(estimate);
    format _all_ 8.4;
  run;
- 
+
  proc print data=acf noobs;
   title 'Acceleration factor';
  run;

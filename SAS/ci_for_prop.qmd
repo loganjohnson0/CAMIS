@@ -1,5 +1,5 @@
 ---
-title: "Confidence intervals for a Proportion in SAS"
+title: Confidence intervals for a Proportion in SAS
 ---
 
 ## Introduction
@@ -12,11 +12,11 @@ The adcibc data stored [here](../data/adcibc.csv) was used in this example, crea
 
 ```sas
 data adcibc2 (keep=trt resp) ;
-    set adcibc;     
+    set adcibc;
     if aval gt 4 then resp="Yes";
-    else resp="No";     
+    else resp="No";
     if trtp="Placebo" then trt="PBO";
-    else trt="Act"; 
+    else trt="Act";
 run;
 ```
 
@@ -61,11 +61,11 @@ $p\approx \hat p \pm z_{\alpha/2} \sqrt{\hat p(1-\hat p)/n}$, where $\hat p=x/n$
 
 One should note that the approximation can become increasingly unreliable as the proportion of responders gets closer to 0 or 1 (e.g. 0 or 100% responding). In this scenario, common issues consist of:
 
--   it does not respect the 0 and 1 proportion boundary (so you can get a lower CI of -0.1 or an upper CI of 1.1!)
+- it does not respect the 0 and 1 proportion boundary (so you can get a lower CI of -0.1 or an upper CI of 1.1!)
 
--   the derived 95% CI may cover the true proportion substantially less than 95% of the time
+- the derived 95% CI may cover the true proportion substantially less than 95% of the time
 
--   the left and right tail probabilities of the 95% CI are asymmetrical, such that there is generally more (and often substantially more) than 2.5% chance of the interval not covering the true proportion at one end (as observed in Newcombe^5^). Note that symmetrical or "equal-tailed" coverage (or what Newcombe calls "central interval location") has direct relevance to the type 1 error for non-inferiority hypothesis tests, but is also a generally desirable property.
+- the left and right tail probabilities of the 95% CI are asymmetrical, such that there is generally more (and often substantially more) than 2.5% chance of the interval not covering the true proportion at one end (as observed in Newcombe^5^). Note that symmetrical or "equal-tailed" coverage (or what Newcombe calls "central interval location") has direct relevance to the type 1 error for non-inferiority hypothesis tests, but is also a generally desirable property.
 
 Although these undesirable features become more severe for proportions close to 0 or 1, they also occur more generally for the Wald interval, and any of the alternative methods should be preferred instead.
 
@@ -167,10 +167,10 @@ The output consists of the proportion of resp=Yes, the Asymptotic SE, 95% CIs us
 
 ```sas
 proc sort data=adcibc2;
-    by trt; 
-run; 
+    by trt;
+run;
 
-proc freq data=adcibc2; 
+proc freq data=adcibc2;
     table resp/ nopct nocol BINOMIAL(LEVEL="Yes");
     by trt;
 run;
@@ -185,20 +185,20 @@ knitr::include_graphics("../images/ci_for_prop/binomial_prop_pbo.png")
 
 By adding the option `BINOMIAL(LEVEL="Yes" CL=<name of CI method>)`, the other CIs are output as shown below. You can list any number of the available methods within the BINOMIAL option CL=XXXX separated by a space. However, SAS will only calculate the WILSON and WALD or the WILSON(CORRECT) and WALD(CORRECT). SAS won't output them both from the same procedure.
 
--   `BINOMIAL(LEVEL="Yes" CL=CLOPPERPEARSON WALD WILSON AGRESTICOULL JEFFREYS MIDP LIKELIHOODRATIO LOGIT BLAKER)` will return Agresti-Coull, Blaker, Clopper-Pearson(Exact), Wald(without continuity correction) Wilson(without continuity correction), Jeffreys, Mid-P, Likelihood Ratio, and Logit
+- `BINOMIAL(LEVEL="Yes" CL=CLOPPERPEARSON WALD WILSON AGRESTICOULL JEFFREYS MIDP LIKELIHOODRATIO LOGIT BLAKER)` will return Agresti-Coull, Blaker, Clopper-Pearson(Exact), Wald(without continuity correction) Wilson(without continuity correction), Jeffreys, Mid-P, Likelihood Ratio, and Logit
 
--   `BINOMIAL(LEVEL="Yes" CL=ALL);` will return Agresti-Coull, Clopper-Pearson (Exact), Jeffreys, Wald(without continuity correction), Wilson (without continuity correction). *\[If the developers of SAS are reading this, it would seem more natural/logical for Mid-P to be included here instead of Clopper-Pearson! However, note that the ALL option is not mentioned in the current PROC FREQ documentation.\]*
+- `BINOMIAL(LEVEL="Yes" CL=ALL);` will return Agresti-Coull, Clopper-Pearson (Exact), Jeffreys, Wald(without continuity correction), Wilson (without continuity correction). *\[If the developers of SAS are reading this, it would seem more natural/logical for Mid-P to be included here instead of Clopper-Pearson! However, note that the ALL option is not mentioned in the current PROC FREQ documentation.\]*
 
--   `BINOMIAL(LEVEL="Yes" CL=ALL CORRECT);`will return Agresti-Coull, Clopper-Pearson (Exact), Jeffreys, Wald (with continuity correction), Wilson(with continuity correction). In previous versions of SAS this was coded as `BINOMIALc(...)`, but that is no longer documented. *\[... following the above comment, it is also not logical for Jeffreys and Agresti-Coull to be included here alongside methods designed to achieve conservative coverage\]*
+- `BINOMIAL(LEVEL="Yes" CL=ALL CORRECT);`will return Agresti-Coull, Clopper-Pearson (Exact), Jeffreys, Wald (with continuity correction), Wilson(with continuity correction). In previous versions of SAS this was coded as `BINOMIALc(...)`, but that is no longer documented. *\[... following the above comment, it is also not logical for Jeffreys and Agresti-Coull to be included here alongside methods designed to achieve conservative coverage\]*
 
--   `BINOMIAL(LEVEL="Yes" CL=WILSON(CORRECT)  WALD(CORRECT));`will return Wilson (with continuity correction) and Wald (with continuity correction)
+- `BINOMIAL(LEVEL="Yes" CL=WILSON(CORRECT)  WALD(CORRECT));`will return Wilson (with continuity correction) and Wald (with continuity correction)
 
 ```sas
 proc freq data=adcibc2;
-    table resp/ nopct nocol 
-    BINOMIAL(LEVEL = "Yes" 
-            CL = WALD WILSON 
-            AGRESTICOULL JEFFREYS MIDP 
+    table resp/ nopct nocol
+    BINOMIAL(LEVEL = "Yes"
+            CL = WALD WILSON
+            AGRESTICOULL JEFFREYS MIDP
             LIKELIHOODRATIO LOGIT);
     by trt;
 run;
@@ -213,12 +213,12 @@ knitr::include_graphics("../images/ci_for_prop/binomial_prop_all_act.png")
 
 ```sas
 proc freq data=adcibc2;
-    table resp/ nopct nocol 
-        BINOMIAL(LEVEL="Yes" 
+    table resp/ nopct nocol
+        BINOMIAL(LEVEL="Yes"
         CORRECT
-        CL= WALD WILSON 
+        CL= WALD WILSON
             CLOPPERPEARSON BLAKER);
-    by trt; 
+    by trt;
 run;
 ```
 
@@ -234,23 +234,23 @@ SAS output often rounds to 3 or 4 decimal places in the output window, however t
 
 ## References
 
-1.  [SAS PROC FREQ here](https://support.sas.com/documentation/cdl/en/procstat/63104/HTML/default/viewer.htm#procstat_freq_sect010.htm) and [here](https://support.sas.com/documentation/cdl/en/statug/63347/HTML/default/viewer.htm#statug_freq_sect028.htm)
+1. [SAS PROC FREQ here](https://support.sas.com/documentation/cdl/en/procstat/63104/HTML/default/viewer.htm#procstat_freq_sect010.htm) and [here](https://support.sas.com/documentation/cdl/en/statug/63347/HTML/default/viewer.htm#statug_freq_sect028.htm)
 
-2.  [Five Confidence Intervals for Proportions That You Should Know about](https://towardsdatascience.com/five-confidence-intervals-for-proportions-that-you-should-know-about-7ff5484c024f)
+2. [Five Confidence Intervals for Proportions That You Should Know about](https://towardsdatascience.com/five-confidence-intervals-for-proportions-that-you-should-know-about-7ff5484c024f)
 
-3.  [Confidence intervals for Binomial Proportion Using SAS](https://www.lexjansen.com/sesug/2015/103_Final_PDF.pdf)
+3. [Confidence intervals for Binomial Proportion Using SAS](https://www.lexjansen.com/sesug/2015/103_Final_PDF.pdf)
 
-4.  Brown LD, Cai TT, DasGupta A (2001). "Interval estimation for a binomial proportion", Statistical Science 16(2):101-133
+4. Brown LD, Cai TT, DasGupta A (2001). "Interval estimation for a binomial proportion", Statistical Science 16(2):101-133
 
-5.  Newcombe RG (1998). "Two-sided confidence intervals for the single proportion: comparison of seven methods", Statistics in Medicine 17(8):857-872
+5. Newcombe RG (1998). "Two-sided confidence intervals for the single proportion: comparison of seven methods", Statistics in Medicine 17(8):857-872
 
-6.  Clopper,C.J.,and Pearson,E.S.(1934),"The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial", Biometrika 26, 404--413.
+6. Clopper,C.J.,and Pearson,E.S.(1934),"The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial", Biometrika 26, 404--413.
 
-7.  D. Altman, D. Machin, T. Bryant, M. Gardner (eds). Statistics with Confidence: Confidence Intervals and Statistical Guidelines, 2nd edition. John Wiley and Sons 2000.
+7. D. Altman, D. Machin, T. Bryant, M. Gardner (eds). Statistics with Confidence: Confidence Intervals and Statistical Guidelines, 2nd edition. John Wiley and Sons 2000.
 
-8.  Laud PJ (2017) Equal-tailed confidence intervals for comparison of rates. Pharmaceutical Statistics 16: 334-348
+8. Laud PJ (2017) Equal-tailed confidence intervals for comparison of rates. Pharmaceutical Statistics 16: 334-348
 
-9.  Laud PJ (2018) Corrigendum: Equal-tailed confidence intervals for comparison of rates. Pharmaceutical Statistics 17: 290-293
+9. Laud PJ (2018) Corrigendum: Equal-tailed confidence intervals for comparison of rates. Pharmaceutical Statistics 17: 290-293
 
 10. Blaker, H. (2000). Confidence curves and improved exact confidence intervals for discrete distributions, Canadian Journal of Statistics 28 (4), 783--798
 

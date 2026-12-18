@@ -1,5 +1,5 @@
 ---
-title: "Binomial Test on Coin Flips and Clinical Data"
+title: Binomial Test on Coin Flips and Clinical Data
 ---
 
 ## Simulating Coin Flips
@@ -29,7 +29,7 @@ Use SQL to count how many heads and tails were observed in the simulation.
 
 ```sas
 proc sql;
-    select 
+    select
         sum(result = "H") as heads_count,
         sum(result = "T") as tails_count,
         count(*) as total_flips
@@ -74,8 +74,8 @@ run;
 ## 3. Mid-p adjusted Test
 
 ```sas
-proc freq data=coin_flips;     
-    tables result / binomial(p=0.5 level='H' cl=midp );  
+proc freq data=coin_flips;
+    tables result / binomial(p=0.5 level='H' cl=midp );
     exact binomial / midp;
 run;
 ```
@@ -130,17 +130,17 @@ run;
 ```sas
 proc freq data=lung_cancer;
     tables death_flag / binomial(p=0.19 level='1');
-    title "Asymptotic Binomial Test for Death Proportion"; 
+    title "Asymptotic Binomial Test for Death Proportion";
 run;
 ```
 
 ## 3. Mid-p adjusted Exact Binomial Test
 
 ```sas
-proc freq data=lung_cancer;     
-    tables death_flag / binomial(p=0.19 level='1');  
+proc freq data=lung_cancer;
+    tables death_flag / binomial(p=0.19 level='1');
     exact binomial / midp;
-    title "Exact mid-P Binomial Test for Death Proportion"; 
+    title "Exact mid-P Binomial Test for Death Proportion";
 run;
 ```
 
@@ -172,33 +172,33 @@ run;
 
 **Exact Binomial Test result= H**\
 
--   Proportion: 0.5200\
--   95% Lower Conf Limit: 0.4885\
--   95% Upper Conf Limit: 0.5514\
--   Two sided p_value : 0.2174\
+- Proportion: 0.5200\
+- 95% Lower Conf Limit: 0.4885\
+- 95% Upper Conf Limit: 0.5514\
+- Two sided p_value : 0.2174\
 
 **Wald(Asymptotic) Binomial Test for result = H**\
 
--   Proportion: 0.5200\
--   ASE: 0.0158\
--   95% Lower Conf Limit: 0.4890\
--   95% Upper Conf Limit: 0.5510
--   Two sided p_value : 0.2059
+- Proportion: 0.5200\
+- ASE: 0.0158\
+- 95% Lower Conf Limit: 0.4890\
+- 95% Upper Conf Limit: 0.5510
+- Two sided p_value : 0.2059
 
 **Mid-p adjusted Binomial Test for result = H**\
 
--   Proportion: 0.5200\
--   95% Lower Conf Limit: 0.4890\
--   95% Upper Conf Limit: 0.5509\
--   Right sided p_value : 0.1031\
+- Proportion: 0.5200\
+- 95% Lower Conf Limit: 0.4890\
+- 95% Upper Conf Limit: 0.5509\
+- Right sided p_value : 0.1031\
 
 **Wilson Score Test for result = H**\
 
--   Proportion: 0.5200\
--   ASE: 0.0158\
--   95% Lower Conf Limit: 0.4890\
--   95% Upper Conf Limit: 0.5508\
--   Two sided p_value : 0.2059
+- Proportion: 0.5200\
+- ASE: 0.0158\
+- 95% Lower Conf Limit: 0.4890\
+- 95% Upper Conf Limit: 0.5508\
+- Two sided p_value : 0.2059
 
 ### Binomial Test for Death Proportion
 
@@ -211,32 +211,32 @@ run;
 
 **Exact Binomial Test result= H**\
 
--   Proportion: 0.2763\
--   95% Lower Conf Limit: 0.2193\
--   95% Upper Conf Limit: 0.3392\
--   Two sided p_value : 0.0019\
+- Proportion: 0.2763\
+- 95% Lower Conf Limit: 0.2193\
+- 95% Upper Conf Limit: 0.3392\
+- Two sided p_value : 0.0019\
 
 **Wald(Asymptotic) Binomial Test for result = H**\
 
--   Proportion: 0.2763\
--   ASE: 0.0296\
--   95% Lower Conf Limit: 0.2183\
--   95% Upper Conf Limit: 0.3344\
--   Two sided p_value : 0.0009\
+- Proportion: 0.2763\
+- ASE: 0.0296\
+- 95% Lower Conf Limit: 0.2183\
+- 95% Upper Conf Limit: 0.3344\
+- Two sided p_value : 0.0009\
 
 **Mid-p adjusted Binomial Test for result = H**\
 
--   Proportion: 0.2763\
--   95% Lower Conf Limit: 0.2212\
--   95% Upper Conf Limit: 0.3371\
--   Right sided p_value : 0.0008\
+- Proportion: 0.2763\
+- 95% Lower Conf Limit: 0.2212\
+- 95% Upper Conf Limit: 0.3371\
+- Right sided p_value : 0.0008\
 
 **Wilson Score Test for result = H**\
 
--   Proportion: 0.2763\
--   ASE: 0.0296\
--   95% Lower Conf Limit: 0.2223\
--   95% Upper Conf Limit: 0.3377\
--   Two sided p_value : 0.0009
+- Proportion: 0.2763\
+- ASE: 0.0296\
+- 95% Lower Conf Limit: 0.2223\
+- 95% Upper Conf Limit: 0.3377\
+- Two sided p_value : 0.0009
 
 More detailed information around CIs for proportions can be found [here](https://psiaims.github.io/CAMIS/SAS/ci_for_prop.html)

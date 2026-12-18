@@ -1,7 +1,7 @@
 ---
-title: "Confidence Intervals for Independent Proportions in SAS"
+title: Confidence Intervals for Independent Proportions in SAS
 bibliography: references.bib
-csl: nature.csl 
+csl: nature.csl
 ---
 
 # Introduction
@@ -26,18 +26,18 @@ proc import datafile = 'data/adcibc.csv'
 run;
 
 data adcibc2 (keep=trt resp) ;
-    set adcibc;     
+    set adcibc;
     if aval gt 4 then resp="Yes";
-    else resp="No";     
+    else resp="No";
     if trtp="Placebo" then trt="PBO";
-    else trt="Act"; 
+    else trt="Act";
 run;
- 
+
 * Sort to ensure that the outcome of interest ("Yes" in this example) is first;
 * when using default COLUMN=1 option in the TABLES statement;
-proc sort data=adcibc2; 
-by trt descending resp; 
-run;  
+proc sort data=adcibc2;
+by trt descending resp;
+run;
 ```
 
 The below shows that for the Active Treatment, there are 36 responders out of 154 subjects, p1 = 0.2338 (23.38% responders), while for the placebo treatment p2 = 12/77 = 0.1558, giving a risk difference of 0.0779, relative risk 1.50, and odds ratio 1.6525.
@@ -156,73 +156,73 @@ SAS output often rounds to 3 or 4 decimal places in the output window, however t
 *** Risk Difference examples;
 ****************************;
 
-*** Wald, Newcombe, Agresti/Caffo, and Miettinen-Nurminen methods; 
-proc freq data=adcibc2 order=data;     
-   table trt*resp /riskdiff(CL=(wald newcombe ac mn); 
-run;  
+*** Wald, Newcombe, Agresti/Caffo, and Miettinen-Nurminen methods;
+proc freq data=adcibc2 order=data;
+   table trt*resp /riskdiff(CL=(wald newcombe ac mn);
+run;
 
 *** Mee score method;
-proc freq data=adcibc2 order=data;     
-   table trt*resp /riskdiff(CL=(mn(mee) norisks); 
-run;  
+proc freq data=adcibc2 order=data;
+   table trt*resp /riskdiff(CL=(mn(mee) norisks);
+run;
 ```
 
 ```{r}
 #| echo: false
-#| fig-align: center 
-#| out-width: 75% 
+#| fig-align: center
+#| out-width: 75%
 knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRDCI_noCC.png")
 ```
 
 ```{r}
 #| echo: false
-#| fig-align: center 
-#| out-width: 50% 
+#| fig-align: center
+#| out-width: 50%
 knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRDCI_Mee.png")
 ```
 
 ``` sas
-*** exact (Chan-Zhang) and continuity-adjusted methods for conservative coverage; 
+*** exact (Chan-Zhang) and continuity-adjusted methods for conservative coverage;
 proc freq data=adcibc2 order=data;
-   exact riskdiff (method=noscore);     
-   table trt*resp/riskdiff(CL=(exact ha wald(correct) newcombe(correct)) norisks);  
+   exact riskdiff (method=noscore);
+   table trt*resp/riskdiff(CL=(exact ha wald(correct) newcombe(correct)) norisks);
 run;
 ```
 
 ```{r}
 #| echo: false
-#| fig-align: center 
-#| out-width: 50% 
+#| fig-align: center
+#| out-width: 50%
 knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRDCI_CC.png")
 ```
 
 ``` sas
-*** exact (Santner-Snell) method; 
+*** exact (Santner-Snell) method;
 proc freq data=adcibc2 order=data;
-   exact riskdiff (method=noscore);     
-   table trt*resp/riskdiff(CL=exact norisks);  
+   exact riskdiff (method=noscore);
+   table trt*resp/riskdiff(CL=exact norisks);
 run;
 ```
 
 ```{r}
 #| echo: false
-#| fig-align: center 
-#| out-width: 50% 
+#| fig-align: center
+#| out-width: 50%
 knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRDCI_ExactSS.png")
 ```
 
 ``` sas
-*** 2-sided exact (Agresti-Min) method; 
+*** 2-sided exact (Agresti-Min) method;
 proc freq data=adcibc2 order=data;
-   exact riskdiff (method=score2);     
-   table trt*resp/riskdiff(CL=exact norisks);  
+   exact riskdiff (method=score2);
+   table trt*resp/riskdiff(CL=exact norisks);
 run;
 ```
 
 ```{r}
 #| echo: false
-#| fig-align: center 
-#| out-width: 50% 
+#| fig-align: center
+#| out-width: 50%
 knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRDCI_ExactAM.png")
 ```
 
@@ -255,24 +255,24 @@ run;
 
 *** %SCORECI macro from https://github.com/petelaud/ratesci-sas;
 *** Miettinen-Nurminen CI;
-%scoreci(ds = ds1, 
-         stratify = FALSE, 
-         skew = FALSE, 
-         bcf = TRUE, 
+%scoreci(ds = ds1,
+         stratify = FALSE,
+         skew = FALSE,
+         bcf = TRUE,
          converge = 1E-4);
 
 *** Mee Asymptotic Score CI;
-%scoreci(ds = ds1, 
-        stratify = FALSE, 
-        skew = FALSE, 
-        bcf = FALSE, 
+%scoreci(ds = ds1,
+        stratify = FALSE,
+        skew = FALSE,
+        bcf = FALSE,
         converge = 1E-4);
 
 *** SCAS CI;
-%scoreci(ds = ds1, 
-         stratify = FALSE, 
-         skew = TRUE, 
-         bcf = TRUE, 
+%scoreci(ds = ds1,
+         stratify = FALSE,
+         skew = TRUE,
+         bcf = TRUE,
          converge = 1E-4);
 ```
 
@@ -280,8 +280,8 @@ Selected relevant parts of the `%SCORECI` output are shown below.
 
 ```{r}
 #| echo: false
-#| fig-align: center 
-#| out-width: 50% 
+#| fig-align: center
+#| out-width: 50%
 knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRDCI_scoreci.png")
 ```
 
@@ -289,30 +289,30 @@ knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRDCI_scoreci.png"
 *** SAS's Farrington-Manning NI test (p=0.0248) contradicts MN interval (LCL < -0.036);
 *** (Arbitrary NI margin of -0.036 used for illustration);
 proc freq data=adcibc2 order=data;
-   table trt*resp / riskdiff(CL=mn noninf margin=0.036 method=score);  
+   table trt*resp / riskdiff(CL=mn noninf margin=0.036 method=score);
 run;
 ```
 
 ```{r}
 #| echo: false
-#| fig-align: center 
-#| out-width: 75% 
+#| fig-align: center
+#| out-width: 75%
 knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRDNonInf.png")
 ```
 
 ``` sas
-*** Miettinen-Nurminen CI with consistent NI test: PVAL_R > 0.025; 
-%scoreci(ds = ds1, 
-         stratify = FALSE, 
-         skew = FALSE, 
-         delta = -0.0360, 
+*** Miettinen-Nurminen CI with consistent NI test: PVAL_R > 0.025;
+%scoreci(ds = ds1,
+         stratify = FALSE,
+         skew = FALSE,
+         delta = -0.0360,
          converge = 1E-4);
 ```
 
 ```{r}
 #| echo: false
-#| fig-align: center 
-#| out-width: 75% 
+#| fig-align: center
+#| out-width: 75%
 knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRDCI_scorecinoninf.png")
 ```
 
@@ -321,93 +321,93 @@ knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRDCI_scorecinonin
 *** Relative risk examples;
 ****************************;
 
-*** Wald, LR, and Miettinen and Nurminen methods; 
-proc freq data=adcibc2 order=data;     
-   table trt*resp /relrisk(CL=(wald waldmodified lr score)); 
-run;  
-*** Koopman Asymptotic Score method without the 'N-1' correction;
-proc freq data=adcibc2 order=data;     
-   table trt*resp /relrisk(CL=(score(correct=no))); 
-run;  
-```
-
-```{r}
-#| echo: false
-#| fig-align: center 
-#| out-width: 50% 
-knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRRCI.png")
-knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRRCI_Koopman.png")
-```
-
-``` sas
-*** Exact method (Chan-Zhang); 
+*** Wald, LR, and Miettinen and Nurminen methods;
 proc freq data=adcibc2 order=data;
-   exact relrisk;     
-   table trt*resp/relrisk(CL=(exact));  
+   table trt*resp /relrisk(CL=(wald waldmodified lr score));
+run;
+*** Koopman Asymptotic Score method without the 'N-1' correction;
+proc freq data=adcibc2 order=data;
+   table trt*resp /relrisk(CL=(score(correct=no)));
 run;
 ```
 
 ```{r}
 #| echo: false
-#| fig-align: center 
-#| out-width: 50% 
+#| fig-align: center
+#| out-width: 50%
+knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRRCI.png")
+knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRRCI_Koopman.png")
+```
+
+``` sas
+*** Exact method (Chan-Zhang);
+proc freq data=adcibc2 order=data;
+   exact relrisk;
+   table trt*resp/relrisk(CL=(exact));
+run;
+```
+
+```{r}
+#| echo: false
+#| fig-align: center
+#| out-width: 50%
 knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRRCI_ExactCZ.png")
 ```
 
 ``` sas
 *** Exact (Santner-Snell);
 proc freq data=adcibc2 order=data;
-   exact relrisk (method=noscore);     
-   table trt*resp / relrisk(CL=exact);  
+   exact relrisk (method=noscore);
+   table trt*resp / relrisk(CL=exact);
 run;
 ```
 
 ```{r}
 #| echo: false
-#| fig-align: center 
-#| out-width: 50% 
+#| fig-align: center
+#| out-width: 50%
 knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRRCI_ExactSS.png")
 ```
 
 ``` sas
-*** 2-sided exact (Agresti-Min) method; 
+*** 2-sided exact (Agresti-Min) method;
 proc freq data=adcibc2 order=data;
-   exact relrisk (method=score2);     
-   table trt*resp / relrisk(CL=exact);  
+   exact relrisk (method=score2);
+   table trt*resp / relrisk(CL=exact);
 run;
 ```
 
 ```{r}
 #| echo: false
-#| fig-align: center 
-#| out-width: 50% 
+#| fig-align: center
+#| out-width: 50%
 knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRRCI_ExactAM.png")
 ```
 
 ``` sas
 *** %SCORECI macro from https://github.com/petelaud/ratesci-sas;
-*** Miettinen-Nurminen Asymptotic Score CI 
-%scoreci(ds = ds1, 
-         stratify = FALSE, 
-         skew = FALSE, 
-         bcf = TRUE, 
-         contrast = RR, 
+*** Miettinen-Nurminen Asymptotic Score CI
+%scoreci(ds = ds1,
+         stratify = FALSE,
+         skew = FALSE,
+         bcf = TRUE,
+         contrast = RR,
          converge = 1E-4);
 
 *** Koopman Asymptotic Score CI;
-%scoreci(ds = ds1, 
-         stratify = FALSE, 
-         skew = FALSE, 
-         bcf = FALSE, 
-         contrast = RR, 
+%scoreci(ds = ds1,
+         stratify = FALSE,
+         skew = FALSE,
+         bcf = FALSE,
+         contrast = RR,
          converge = 1E-4);
 
 *** SCAS CI;
-%scoreci(ds = ds1, 
-         stratify = FALSE, 
-         skew = TRUE, 
-         bcf = TRUE, 
-         contrast = RR, 
+%scoreci(ds = ds1,
+         stratify = FALSE,
+         skew = TRUE,
+         bcf = TRUE,
+         contrast = RR,
          converge = 1E-4);
 ```
 
@@ -415,8 +415,8 @@ Selected relevant parts of the `%SCORECI` output are shown below.
 
 ```{r}
 #| echo: false
-#| fig-align: center 
-#| out-width: 60% 
+#| fig-align: center
+#| out-width: 60%
 knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRRCI_scoreci.png")
 ```
 
@@ -425,57 +425,57 @@ knitr::include_graphics("../images/ci_for_prop/binomial_2sampleRRCI_scoreci.png"
 *** Odds Ratio examples;
 ****************************;
 
-* Wald, LR, mid-P and Miettinen and Nurminen methods; 
-proc freq data=adcibc2 order=data;     
-   table trt*resp /or(CL=(wald waldmodified lr score midp)); 
-run;  
-* Asymptotic Score method without 'N-1' correction;
-proc freq data=adcibc2 order=data;     
-   table trt*resp /or(CL=(score(correct=no))); 
-run;  
-```
-
-```{r}
-#| echo: false
-#| fig-align: center 
-#| out-width: 50% 
-knitr::include_graphics("../images/ci_for_prop/binomial_2sampleORCI.png")
-knitr::include_graphics("../images/ci_for_prop/binomial_2sampleORCI_ScoreN.png")
-```
-
-``` sas
-*** 'exact' method; 
+* Wald, LR, mid-P and Miettinen and Nurminen methods;
 proc freq data=adcibc2 order=data;
-   exact or;     
-   table trt*resp/or(CL=(exact));  
+   table trt*resp /or(CL=(wald waldmodified lr score midp));
+run;
+* Asymptotic Score method without 'N-1' correction;
+proc freq data=adcibc2 order=data;
+   table trt*resp /or(CL=(score(correct=no)));
 run;
 ```
 
 ```{r}
 #| echo: false
-#| fig-align: center 
-#| out-width: 50% 
+#| fig-align: center
+#| out-width: 50%
+knitr::include_graphics("../images/ci_for_prop/binomial_2sampleORCI.png")
+knitr::include_graphics("../images/ci_for_prop/binomial_2sampleORCI_ScoreN.png")
+```
+
+``` sas
+*** 'exact' method;
+proc freq data=adcibc2 order=data;
+   exact or;
+   table trt*resp/or(CL=(exact));
+run;
+```
+
+```{r}
+#| echo: false
+#| fig-align: center
+#| out-width: 50%
 knitr::include_graphics("../images/ci_for_prop/binomial_2sampleORCI_Exact.png")
 ```
 
 ``` sas
 *** %SCORECI macro from https://github.com/petelaud/ratesci-sas;
 *** Miettinen-Nurminen CI;
-%scoreci(ds = ds1, 
-         stratify = FALSE, 
-         orbias = FALSE, 
-         skew = FALSE, 
-         bcf = TRUE, 
-         contrast = OR, 
+%scoreci(ds = ds1,
+         stratify = FALSE,
+         orbias = FALSE,
+         skew = FALSE,
+         bcf = TRUE,
+         contrast = OR,
          converge = 1E-4);
 
 *** SCAS CI;
-%scoreci(ds = ds1, 
-         stratify = FALSE, 
+%scoreci(ds = ds1,
+         stratify = FALSE,
          orbias = TRUE,
-         skew = TRUE, 
-         bcf = TRUE, 
-         contrast = OR, 
+         skew = TRUE,
+         bcf = TRUE,
+         contrast = OR,
          converge = 1E-4);
 ```
 
@@ -483,8 +483,8 @@ Selected relevant parts of the `%SCORECI` output are shown below.
 
 ```{r}
 #| echo: false
-#| fig-align: center 
-#| out-width: 75% 
+#| fig-align: center
+#| out-width: 75%
 knitr::include_graphics("../images/ci_for_prop/binomial_2sampleORCI_scoreci.png")
 ```
 

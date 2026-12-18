@@ -1,5 +1,5 @@
 ---
-title: "Marginal Homogeneity Tests"
+title: Marginal Homogeneity Tests
 ---
 
 This page is solely based on **coin** package documentation including data samples which are generated inline.
@@ -10,13 +10,13 @@ The null hypothesis of marginal homogeneity is tested. If formula interface is u
 
 `coin::mh_test()` computes different tests depending on `x` and `y`:
 
--   McNemar test (McNemar, 1947) when both `y` and `x` are binary factors;
+- McNemar test (McNemar, 1947) when both `y` and `x` are binary factors;
 
--   Cochran Q test (Cochran, 1950) when `y` is a binary factor and `x` is a factor with an arbitrary number of levels;
+- Cochran Q test (Cochran, 1950) when `y` is a binary factor and `x` is a factor with an arbitrary number of levels;
 
--   Stuart-Maxwell test (Stuart, 1955; Maxwell, 1970) when `y` is a factor with an arbitrary number of levels and `x` is a binary factor;
+- Stuart-Maxwell test (Stuart, 1955; Maxwell, 1970) when `y` is a factor with an arbitrary number of levels and `x` is a binary factor;
 
--   Madansky test of interchangeability (Madansky, 1963), which implies marginal homogeneity, when both `y` and `x` are factors with an arbitrary number of levels.
+- Madansky test of interchangeability (Madansky, 1963), which implies marginal homogeneity, when both `y` and `x` are factors with an arbitrary number of levels.
 
 The conditional null distribution of the test statistic is used to obtain p-values and an asymptotic approximation of the exact distribution is used by default (`distribution = "asymptotic"`). Alternatively, the distribution can be approximated via Monte Carlo resampling or computed exactly for univariate two-sample problems (McNemar test) by setting distribution to `"approximate"` or `"exact"`, respectively.
 

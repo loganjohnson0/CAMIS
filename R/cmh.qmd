@@ -1,5 +1,5 @@
 ---
-title: "CMH Test"
+title: CMH Test
 ---
 
 # Cochran-Mantel-Haenszel Test

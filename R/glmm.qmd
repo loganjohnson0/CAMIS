@@ -1,5 +1,5 @@
 ---
-title: "Generalized Linear Mixed Models (GLMM)"
+title: Generalized Linear Mixed Models (GLMM)
 ---
 
 # INTRODUCTION
@@ -63,8 +63,8 @@ The variables OUTCOME, TRTP, RESPORD, USUBJID and AVISITN were converted to fact
 ```{r}
 library(readxl)
 resp <- read_excel("../data/resp_gee.xlsx")
-resp$trtp<-factor(resp$trtp, levels=c('P', 'A')) 
-resp$avisitn<-factor(resp$avisitn) 
+resp$trtp<-factor(resp$trtp, levels=c('P', 'A'))
+resp$avisitn<-factor(resp$avisitn)
 resp$outcome<-factor(resp$outcome)
 resp$usubjid<-factor(resp$usubjid)
 resp$respord<-factor(resp$respord)
@@ -95,7 +95,7 @@ In GLMMs, intra‑subject (within‑cluster) correlation is captured through the
 The syntax to fit a GLMM using GHQ with `lme4::glme` is displayed below, the random effects are specified as `1|usubjid` , where the number 1 denotes a random intercept (different baseline for each individual). By specifying `nAQG=<n>` the GHQ method is applied with the specified number of points (in this example n=5).
 
 ```{r}
-model <- lme4::glmer(outcome ~ trtp + avisitn + trtp*avisitn + (1 | usubjid), 
+model <- lme4::glmer(outcome ~ trtp + avisitn + trtp*avisitn + (1 | usubjid),
                data = resp,
                family = binomial(link ="logit"),
                nAGQ=5)
@@ -143,7 +143,7 @@ model <- lme4::glmer(formula =outcome ~ trtp + avisitn + trtp*avisitn + (1 | usu
                data = resp,
                 family = binomial(link ="logit"),
                 nAGQ=1,
-                control=lme4::glmerControl(optimizer="bobyqa",                    
+                control=lme4::glmerControl(optimizer="bobyqa",
                         optCtrl=list(maxfun=100000)))
 summary(model)
 
@@ -154,7 +154,7 @@ model <- glmer(formula =outcome ~ trtp + avisitn + trtp*avisitn + (1 | usubjid),
                data = resp,
                 family = binomial(link ="logit"),
                 nAGQ=1,
-                control=glmerControl(optimizer="bobyqa",                    
+                control=glmerControl(optimizer="bobyqa",
                         optCtrl=list(maxfun=100000)))
 ```
 
@@ -214,7 +214,7 @@ new_model
 
 ```{r}
 #Run the model
-model <- lme4::glmer(outcome ~ trtp + avisitn + trtp*avisitn + (1 | usubjid), 
+model <- lme4::glmer(outcome ~ trtp + avisitn + trtp*avisitn + (1 | usubjid),
                data = resp,
                family = binomial(link ="logit"),
                nAGQ=5)
@@ -228,7 +228,7 @@ library(merDeriv)
 vcov<-sandwich(model)
 
 #Get S.E. (the diagonal from the covariance matrix), remove last value as it corresponds to random effects
-se_sw0<- sqrt(diag(vcov)) 
+se_sw0<- sqrt(diag(vcov))
 se_sw <-head(se_sw0, -1)
 ```
 
@@ -294,7 +294,7 @@ To obtain robust (sandwich) standard errors, the `emmeans` function allows speci
 
 ```{r}
 #Run the model
-model <- lme4::glmer(outcome ~ trtp + avisitn + trtp*avisitn + (1 | usubjid), 
+model <- lme4::glmer(outcome ~ trtp + avisitn + trtp*avisitn + (1 | usubjid),
                data = resp,
                family = binomial(link ="logit"),
                nAGQ=5)
@@ -342,7 +342,7 @@ Although less common than binary outcomes, endpoints with more than two categori
 The function `ordinal::clmm` can be used to fit a GLMM model when the outcome is an ordinal variable.
 
 ```{r}
-model<- ordinal::clmm(respord ~ trtp + avisitn + trtp*avisitn + (1 | usubjid), 
+model<- ordinal::clmm(respord ~ trtp + avisitn + trtp*avisitn + (1 | usubjid),
              data = resp)
 summary(model)
 ```

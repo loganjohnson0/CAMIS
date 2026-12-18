@@ -1,5 +1,5 @@
 ---
-title: "R vs SAS vs Python Survey Summary Statistics"
+title: R vs SAS vs Python Survey Summary Statistics
 bibliography: survey-stats-summary.bib
 ---
 
@@ -238,7 +238,7 @@ run;
           (39,59]             2021      83870623       4853936     30.3290        0.4519     29.3709      31.2870
           (59,Inf]            2005      54077541       4284296     19.5553        0.8093     17.8398      21.2709
 
-          Total               8591     276536446      13935730    100.0000                                       
+          Total               8591     276536446      13935730    100.0000
           -------------------------------------------------------------------------------------------------------
 
                                                  The SURVEYMEANS Procedure

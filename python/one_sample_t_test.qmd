@@ -1,5 +1,5 @@
 ---
-title: "One Sample t-test in Python"
+title: One Sample t-test in Python
 output: html_document
 ---
 

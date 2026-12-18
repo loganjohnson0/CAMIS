@@ -1,10 +1,10 @@
 ---
-title: "2026 Plans"
+title: 2026 Plans
 date: 2026-01-12
 categories:
   - "2026"
 output:
-  html_document: 
+  html_document:
     toc: true
     toc_float: false
     toc_level: 5
@@ -41,15 +41,15 @@ knitr::kable(
 
     -   **If your company would like us to run a hackathon sharing open source techniques wider with your colleagues which we could use to fix some of these issues then please contact us !**
 
--   **Comparison pages** - Python vs R vs SAS
+- **Comparison pages** - Python vs R vs SAS
 
-    -   Current documentation is mostly focused on SAS & R.
+    - Current documentation is mostly focused on SAS & R.
 
-    -   **Volunteers needed to update Comparison pages bringing in the python information**
+    - **Volunteers needed to update Comparison pages bringing in the python information**
 
-    -   In some case may need separate docs (eg. Python vs R), but in most cases hopefully can put in same document as; R vs SAS vs Python - decision depends on size of content.
+    - In some case may need separate docs (eg. Python vs R), but in most cases hopefully can put in same document as; R vs SAS vs Python - decision depends on size of content.
 
-    -   Could consider Julia too to the project.
+    - Could consider Julia too to the project.
 
 -   **Planned new content for 2026**
 
@@ -94,13 +94,13 @@ knitr::kable(
 ```
 -   PHUSE TEAMS area - has been updated. Welcome to store / communicate using it. 
 
--   **Communications update:**
+- **Communications update:**
 
-    NOTE: new blog is now posted here: [CAMIS Blog](https://psiaims.github.io/CAMIS/blogs/)
+  NOTE: new blog is now posted here: [CAMIS Blog](https://psiaims.github.io/CAMIS/blogs/)
 
-    Lyn & Molly to meet with Alex re: PHUSE blogs because now there is a form, & 2 x review cycle.\
-    Discuss sending Blogs vs sending emails to the team
+  Lyn & Molly to meet with Alex re: PHUSE blogs because now there is a form, & 2 x review cycle.\
+  Discuss sending Blogs vs sending emails to the team
 
-    PSI process for blog delivery is working well, they link to our blogs via their newsletters.
+  PSI process for blog delivery is working well, they link to our blogs via their newsletters.
 
--   **Next meeting: 9th February 4:30 GMT, 5:30 CET and 11:30 EST**
+- **Next meeting: 9th February 4:30 GMT, 5:30 CET and 11:30 EST**

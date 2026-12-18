@@ -1,5 +1,5 @@
 ---
-title: "R vs SAS - Sample size for superiority studies"
+title: R vs SAS - Sample size for superiority studies
 ---
 
 ### Summary of R vs SAS Comparison for Sample size for superiority studies {.unnumbered}

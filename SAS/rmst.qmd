@@ -1,5 +1,5 @@
 ---
-title: "Restricted Mean Survival Time (RMST) in SAS"
+title: Restricted Mean Survival Time (RMST) in SAS
 date: last-modified
 date-format: D MMMM, YYYY
 ---
@@ -48,15 +48,15 @@ We are using the lung_cancer.csv dataset found [here](CAMIS/data%20at%20main%20Â
 
 We only need the variables listed below
 
--   time - Time(days) to event
+- time - Time(days) to event
 
--   cnsr - 1=censored, 0=event
+- cnsr - 1=censored, 0=event
 
--   age - Age of subject
+- age - Age of subject
 
--   sex - 1=male, 2 = female
+- sex - 1=male, 2 = female
 
--   trt01pn - 1=Active, 2=Placebo
+- trt01pn - 1=Active, 2=Placebo
 
 For example:
 
@@ -214,15 +214,15 @@ knitr::include_graphics("../images/rmst/rmstreg_output4.png")
 
 ### References
 
-1.  [On Biostatistics and Clinical trials Monday April 19 2021](https://onbiostatistics.blogspot.com/2021/04/restricted-mean-survival-time-rmst-for.html)
-2.  [Royston & Parmar (2013)](https://bmcmedresmethodol.biomedcentral.com/articles/10.1186/1471-2288-13-152)
-3.  [SAS User's Guide for RMSTREG Procedure](https://support.sas.com/documentation/onlinedoc/stat/151/rmstreg.pdf)
-4.  [Analyzing RMST using SAS/STAT, Changbin Guo and Yu LIang, SAS Institute, Paper SAS3013-2019](https://support.sas.com/resources/papers/proceedings19/3013-20)
-5.  [Huang & Kuan (2017)](https://onlinelibrary.wiley.com/doi/abs/10.1002/pst.1846)
-6.  [Tian L, Zhao L, Wei LJ. Biostatistics 2014, 15, 222-233](https://pubmed.ncbi.nlm.nih.gov/24292992/)
-7.  [FDA 2020 guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/acute-myeloid-leukemia-developing-drugs-and-biological-products-treatment) and [download](https://www.fda.gov/media/140821/download)
-8.  [Andersen, Hansen and Klein 2004](https://pubmed.ncbi.nlm.nih.gov/15690989/)
-9.  [Calkins KL, Canan CE, Moore RD, Lesko CR, Lau B. An application of restricted mean survival time in a competing risks setting: comparing time to ART initiation by injection drug use. BMC Med Res Methodol. 2018;18:27. doi: 10.1186/s12874-018-0484-z](https://pmc.ncbi.nlm.nih.gov/articles/PMC5845164/)
+1. [On Biostatistics and Clinical trials Monday April 19 2021](https://onbiostatistics.blogspot.com/2021/04/restricted-mean-survival-time-rmst-for.html)
+2. [Royston & Parmar (2013)](https://bmcmedresmethodol.biomedcentral.com/articles/10.1186/1471-2288-13-152)
+3. [SAS User's Guide for RMSTREG Procedure](https://support.sas.com/documentation/onlinedoc/stat/151/rmstreg.pdf)
+4. [Analyzing RMST using SAS/STAT, Changbin Guo and Yu LIang, SAS Institute, Paper SAS3013-2019](https://support.sas.com/resources/papers/proceedings19/3013-20)
+5. [Huang & Kuan (2017)](https://onlinelibrary.wiley.com/doi/abs/10.1002/pst.1846)
+6. [Tian L, Zhao L, Wei LJ. Biostatistics 2014, 15, 222-233](https://pubmed.ncbi.nlm.nih.gov/24292992/)
+7. [FDA 2020 guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/acute-myeloid-leukemia-developing-drugs-and-biological-products-treatment) and [download](https://www.fda.gov/media/140821/download)
+8. [Andersen, Hansen and Klein 2004](https://pubmed.ncbi.nlm.nih.gov/15690989/)
+9. [Calkins KL, Canan CE, Moore RD, Lesko CR, Lau B. An application of restricted mean survival time in a competing risks setting: comparing time to ART initiation by injection drug use. BMC Med Res Methodol. 2018;18:27. doi: 10.1186/s12874-018-0484-z](https://pmc.ncbi.nlm.nih.gov/articles/PMC5845164/)
 
 ### Version
 

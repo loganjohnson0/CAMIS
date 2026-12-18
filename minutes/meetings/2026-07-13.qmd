@@ -1,27 +1,27 @@
 ---
-title: "New Blog, CI content & Log-normal t-test updates " 
+title: "New Blog, CI content & Log-normal t-test updates "
 date: 2026-07-13
-categories:   
+categories:
   - "2026"
-output:   
-  html_document:      
-    toc: true     
-    toc_float: false     
-    toc_level: 5     
-    df_print: paged 
+output:
+  html_document:
+    toc: true
+    toc_float: false
+    toc_level: 5
+    df_print: paged
 ---
 
 # Attendees
 
 ```{r}
-#| label: attendees 
-#| echo: false 
-#| message: false 
-#| warning: false  
-attend_list <- readr::read_csv("../2026_team_members.csv") 
-knitr::kable(   
-  list(attend_list[c(1, 7)]), 
-  "html" 
+#| label: attendees
+#| echo: false
+#| message: false
+#| warning: false
+attend_list <- readr::read_csv("../2026_team_members.csv")
+knitr::kable(
+  list(attend_list[c(1, 7)]),
+  "html"
 )
 ```
 
@@ -29,11 +29,11 @@ knitr::kable(
 
 **Content updates:** 
 
--   Lyn Taylor - created temporary placeholders for EAIR CIs and Stratified MN CIs
+- Lyn Taylor - created temporary placeholders for EAIR CIs and Stratified MN CIs
 
--   Pete Laud - completed the CI's for paired data sections
+- Pete Laud - completed the CI's for paired data sections
 
--   Dimple Patel - completed one and two-sample t-test sections adding in examples for log-normal data
+- Dimple Patel - completed one and two-sample t-test sections adding in examples for log-normal data
 
 **Blogs:**
 

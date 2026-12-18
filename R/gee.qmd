@@ -1,5 +1,5 @@
 ---
-title: "Generalized Estimating Equations (GEE) methods in R"
+title: Generalized Estimating Equations (GEE) methods in R
 ---
 
 # INTRODUCTION
@@ -91,7 +91,7 @@ model <- geepack::geeglm(outcome_num ~ trtp + avisitn +trtp*avisitn,
 prob <- emmeans::emmeans(model, ~ trtp*avisitn, data=resp, vcov.method=vcov(model), type='response')
 prob
 
-#Get differences between treatments by visit (option "revpairwise" is used to compare A vs P) 
+#Get differences between treatments by visit (option "revpairwise" is used to compare A vs P)
 diffs_mean<-emmeans::emmeans(model, ~ trtp*avisitn, data=resp, vcov.method=vcov(model))
 diffs <- emmeans::contrast(diffs_mean,"revpairwise" , simple="trtp")
 diffs <- as.data.frame(diffs)
@@ -144,8 +144,8 @@ model <- multgee::nomLORgee(formula = respnom ~ trtp + avisitn  + trtp*avisitn,
                    id = usubjid,
                    repeated = avisitn,
                    LORstr = "time.exch")
-                   
-        
+
+
 summary(model)
 ```
 

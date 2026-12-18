@@ -1,22 +1,22 @@
 ---
-title: "Sample size for superiority studies"
+title: Sample size for superiority studies
 ---
 
 ### **Introduction about sample size calculations**
 
 For determination of the sample size, in most cases, all of the below parameters will be required to perform the calculations:
 
--   Power
+- Power
 
--   clinically relevant/significant difference
+- clinically relevant/significant difference
 
--   alpha (α)
+- alpha (α)
 
--   beta (β)
+- beta (β)
 
--   Effect size (Cohen's d) (required only in some R packages), can be defined as:
+- Effect size (Cohen's d) (required only in some R packages), can be defined as:
 
-    Difference between the means divided by the pooled standard deviation. In general, 0.2 can be considered a small effect, 0.5 a medium effect and 0.8 a large effect.
+  Difference between the means divided by the pooled standard deviation. In general, 0.2 can be considered a small effect, 0.5 a medium effect and 0.8 a large effect.
 
 ```{r}
 #| echo: false

@@ -1,6 +1,6 @@
 ---
-title: "Publications"
-execute: 
+title: Publications
+execute:
   cache: false
 ---
 

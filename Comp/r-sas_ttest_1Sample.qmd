@@ -1,5 +1,5 @@
 ---
-title: "R vs SAS One Sample T-Test"
+title: R vs SAS One Sample T-Test
 ---
 
 # Summary
@@ -37,8 +37,8 @@ The goal of this comparison is to evaluate whether one sample t-tests produce eq
 ## R packages
 
 ```{r}
-#| output: false 
-#| message: false 
+#| output: false
+#| message: false
 library(tibble) # for example data
 library(stats) # t.test()
 library(procs) # proc_ttest()

@@ -1,5 +1,5 @@
 ---
-title: "R vs SAS Non-parametric Analysis - Friedman test"
+title: R vs SAS Non-parametric Analysis - Friedman test
 ---
 
 ```{r}
@@ -49,7 +49,7 @@ In SAS, **CMH2** option of PROC FREQ is used to perform Friedman's test.
 
 ```sas
 proc freq data=data_bp;
-  tables patient*dos*bp / 
+  tables patient*dos*bp /
           cmh2 scores=rank noprint;
 run;
 ```

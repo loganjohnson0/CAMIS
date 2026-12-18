@@ -1,17 +1,17 @@
 ---
-title: "Survey Summary Statistics using Python"
+title: Survey Summary Statistics using Python
 bibliography: ../Comp/survey-stats-summary.bib
 ---
 
 When conducting large-scale trials on samples of the population, it can be necessary to use a more complex sampling design than a simple random sample.
 
--   **Weighting** – If smaller populations are sampled more heavily to increase precision, then it is necessary to weight these observations in the analysis.
+- **Weighting** – If smaller populations are sampled more heavily to increase precision, then it is necessary to weight these observations in the analysis.
 
--   **Finite population correction** – Larger samples of populations result in lower variability in comparison to smaller samples.
+- **Finite population correction** – Larger samples of populations result in lower variability in comparison to smaller samples.
 
--   **Stratification** – Dividing a population into sub-groups and sampling from each group. This protects from obtaining a very poor sample (e.g. under or over-represented groups), can give samples of a known precision, and gives more precise estimates for population means and totals.
+- **Stratification** – Dividing a population into sub-groups and sampling from each group. This protects from obtaining a very poor sample (e.g. under or over-represented groups), can give samples of a known precision, and gives more precise estimates for population means and totals.
 
--   **Clustering** – Dividing a population into sub-groups, and only sampling certain groups. This gives a lower precision, however can be much more convenient and cheaper - for example if surveying school children you may only sample a subset of schools to avoid travelling to a school to interview a single child.
+- **Clustering** – Dividing a population into sub-groups, and only sampling certain groups. This gives a lower precision, however can be much more convenient and cheaper - for example if surveying school children you may only sample a subset of schools to avoid travelling to a school to interview a single child.
 
 All of these designs need to be taken into account when calculating statistics, and when producing models. Only summary statistics are discussed in this document, and variances are calculated using Taylor series linearisation methods. For a more detailed introduction to calculating survey statistics using statistical software, see [@Lohr_2022].
 

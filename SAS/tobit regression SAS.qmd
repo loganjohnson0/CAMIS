@@ -1,5 +1,5 @@
 ---
-title: "Tobit Regression"
+title: Tobit Regression
 ---
 
 # Tobit regression
@@ -15,9 +15,9 @@ y =
 \begin{cases}
  y^{*}, & y^{*} > \tau  \\
  \tau, & y^{*} \leq \tau
- \end{cases}       
+ \end{cases}
 $$ We consider tobit regression with a censored normal distribution. The model equation is $$
-y_{i}^{*} = X_{i}\beta + \epsilon_{i} 
+y_{i}^{*} = X_{i}\beta + \epsilon_{i}
 $$ with $\epsilon_{i} \sim N(0,\sigma^2)$. But we only observe $y = max(\tau, y^{*})$. The tobit model uses maximum likelihood estimation (for details see for example Breen, 1996). It is important to note that $\beta$ estimates the effect of $x$ on the latent variable $y^{*}$, and not on the observed value $y$.
 
 ## Data used
@@ -28,7 +28,7 @@ We assume two equally sized groups (n=10 in each group). The data is censored on
 data dat_used;
     input ID$ ARM$ Y CENS;
     cards;
-  001 A 8.0 1 
+  001 A 8.0 1
   002 A 8.0 1
   003 A 8.0 1
   004 A 8.0 1
@@ -38,7 +38,7 @@ data dat_used;
   008 A 10.3 0
   009 A 11.0 0
   010 A 11.2 0
-  011 B 8.0 1 
+  011 B 8.0 1
   012 B 9.2 0
   013 B 9.9 0
   014 B 10.0 0

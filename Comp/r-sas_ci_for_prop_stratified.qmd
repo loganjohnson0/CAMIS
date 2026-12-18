@@ -1,5 +1,7 @@
 ---
-title: "R vs SAS Confidence Intervals - comparing proportions for stratified designs"
+title: >-
+  R vs SAS Confidence Intervals - comparing proportions for stratified
+  designs
 ---
 
 # Introduction

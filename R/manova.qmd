@@ -1,5 +1,5 @@
 ---
-title: "Multivariate Analysis of Variance in R"
+title: Multivariate Analysis of Variance in R
 ---
 
 For a detailed description of MANOVA including assumptions see [Renesh Bedre](https://www.reneshbedre.com/blog/manova.html?utm_content=cmp-true)

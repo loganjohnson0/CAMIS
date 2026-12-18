@@ -1,5 +1,5 @@
 ---
-title: "R vs SAS ANCOVA"
+title: R vs SAS ANCOVA
 ---
 
 ```{r}
@@ -47,8 +47,8 @@ The goal of this comparison is to evaluate whether ANCOVA produces equivalent re
 ## R packages
 
 ```{r}
-#| output: false 
-#| message: false 
+#| output: false
+#| message: false
 library(stats)   # lm()
 library(sasLM)   # GLM()
 library(tibble) # tibble()
@@ -62,20 +62,20 @@ The same dataset is used for the R and SAS analyses.
 R:
 
 ```{r}
-df_sas <- tibble( 
-  drug = factor(c( "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", 
-                   "D", "D", "D", "D", "D", "D", "D", "D", "D", "D", 
-                   "F", "F", "F", "F", "F", "F", "F", "F", "F", "F" 
-                   )), 
-  pre = c( 
-    11, 8, 5, 14, 19, 6, 10, 6, 11, 3, 
-    6, 6, 7, 8, 18, 8, 19, 8, 5, 15, 
-    16, 13, 11, 9, 21, 16, 12, 12, 7, 12 
-    ), 
-  post = c( 6, 0, 2, 8, 11, 4, 13, 1, 8, 0, 
-            0, 2, 3, 1, 18, 4, 14, 9, 1, 9, 
-            13, 10, 18, 5, 23, 12, 5, 16, 1, 20 
-            ) 
+df_sas <- tibble(
+  drug = factor(c( "A", "A", "A", "A", "A", "A", "A", "A", "A", "A",
+                   "D", "D", "D", "D", "D", "D", "D", "D", "D", "D",
+                   "F", "F", "F", "F", "F", "F", "F", "F", "F", "F"
+                   )),
+  pre = c(
+    11, 8, 5, 14, 19, 6, 10, 6, 11, 3,
+    6, 6, 7, 8, 18, 8, 19, 8, 5, 15,
+    16, 13, 11, 9, 21, 16, 12, 12, 7, 12
+    ),
+  post = c( 6, 0, 2, 8, 11, 4, 13, 1, 8, 0,
+            0, 2, 3, 1, 18, 4, 14, 9, 1, 9,
+            13, 10, 18, 5, 23, 12, 5, 16, 1, 20
+            )
   )
 ```
 

@@ -1,5 +1,5 @@
 ---
-title: "Sample Size for Non-Inferiority Trials in R"
+title: Sample Size for Non-Inferiority Trials in R
 ---
 
 In R there are lots of packages for sample size calculations. Here we will cover **TrialSize** , **epiR** and **rpact**.
@@ -37,7 +37,7 @@ Here the recommended sample size is 100.3, so we will need to round up to 51 sub
 
 ```{r}
 # epiR:
-epi.ssninfc(treat = 0.20, control = 0.20, sigma = 0.10, delta = 0.05, n = NA, 
+epi.ssninfc(treat = 0.20, control = 0.20, sigma = 0.10, delta = 0.05, n = NA,
             power = 0.80, r = 1, nfractional = FALSE, alpha = 0.05)
 
 # TrialSize:

@@ -1,5 +1,5 @@
 ---
-title: "Deriving Quantiles or Percentiles in R"
+title: Deriving Quantiles or Percentiles in R
 ---
 
 Percentiles can be calculated in R using the quantile function. The function has the argument `type` which allows for nine different percentile definitions to be used. The default is `type = 7`, which uses a piecewise-linear estimate of the cumulative distribution function to find percentiles.

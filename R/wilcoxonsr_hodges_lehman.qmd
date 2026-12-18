@@ -1,5 +1,5 @@
 ---
-title: "Wilcoxon signed-rank test"
+title: Wilcoxon signed-rank test
 ---
 
 # **Introduction**
@@ -89,10 +89,10 @@ stats::wilcox.test(
 ```
 #### Important notes on stats:wilcox.test {.unnumbered}
 
--   By default an exact p-value is computed if the samples size is less than 50 and there are no ties. Otherwise, a normal approximation is used.
--   If exact p-values are available, an exact confidence interval is obtained by the algorithm described in Bauer (1972), and the Hodges-Lehmann estimator is employed. Otherwise, the returned confidence interval and point estimate are based on normal approximations.
--   If non-exact p-value is calculated, continuity correction in the normal approximation for the p-value can be applied with *correct* argument.
--   Statistic V is provided, which is a test statistic based on Sprent (1993) algorithm
+- By default an exact p-value is computed if the samples size is less than 50 and there are no ties. Otherwise, a normal approximation is used.
+- If exact p-values are available, an exact confidence interval is obtained by the algorithm described in Bauer (1972), and the Hodges-Lehmann estimator is employed. Otherwise, the returned confidence interval and point estimate are based on normal approximations.
+- If non-exact p-value is calculated, continuity correction in the normal approximation for the p-value can be applied with *correct* argument.
+- Statistic V is provided, which is a test statistic based on Sprent (1993) algorithm
 
 ### `DOS2` Example: Non exact and without continuity correction {.unnumbered}
 
@@ -110,8 +110,8 @@ DOS2::senWilcox(
 
 #### Important notes on DOS2:senWilcox {.unnumbered}
 
--   Gamma \>= 1 is the value of the sensitivity parameter. If gamma=1, then you are assuming ignorable treatment assignment or equivalently no unmeasured confounding - that is the considered scenario in our example, sensitivity analysis is not performed.
--   Only p value, estimate and CI are provided.
+- Gamma \>= 1 is the value of the sensitivity parameter. If gamma=1, then you are assuming ignorable treatment assignment or equivalently no unmeasured confounding - that is the considered scenario in our example, sensitivity analysis is not performed.
+- Only p value, estimate and CI are provided.
 
 
 ### `Coin` examples using various methods {.unnumbered}
@@ -124,28 +124,28 @@ coin::wilcoxsign_test(blood_p$bp_after~blood_p$bp_before,
                       distribution = "exact")
 
 # Wilcoxon (1949) method of handling zeros
-# the same results for datasets with no ties and no 0s 
+# the same results for datasets with no ties and no 0s
 
 coin::wilcoxsign_test(blood_p$bp_after~blood_p$bp_before,
-                      zero.method = "Wilcoxon",    
+                      zero.method = "Wilcoxon",
                       distribution = "exact")
 
 # Asymptotic approximation & No continuity correction
 
-coin::wilcoxsign_test(blood_p$bp_after~blood_p$bp_before, 
-                                zero.method = "Pratt",       
+coin::wilcoxsign_test(blood_p$bp_after~blood_p$bp_before,
+                                zero.method = "Pratt",
                                 distribution = "asymptotic")
 
 # Monte Carlo resampling (& No continuity correction)
 
-coin::wilcoxsign_test(blood_p$bp_after~blood_p$bp_before, 
-                      zero.method = "Pratt",         
+coin::wilcoxsign_test(blood_p$bp_after~blood_p$bp_before,
+                      zero.method = "Pratt",
                       distribution = "approximate")
 
 ```
 
 #### Important notes on coin::wilcoxsign_test {.unnumbered}
 
--   Only p value, Statistic V and estimate are provided, no H-L CI is calculated.
--   The default method of handling zeros (Pratt), first rank-transforms the absolute differences (with zeros) and then discards the ranks corresponding to the zero-differences. The alternative one (Wilcoxon) first discards the zero-differences and then rank-transforms the remaining absolute differences.
--   No continuity correction is applied and there is no option to change that.
+- Only p value, Statistic V and estimate are provided, no H-L CI is calculated.
+- The default method of handling zeros (Pratt), first rank-transforms the absolute differences (with zeros) and then discards the ranks corresponding to the zero-differences. The alternative one (Wilcoxon) first discards the zero-differences and then rank-transforms the remaining absolute differences.
+- No continuity correction is applied and there is no option to change that.

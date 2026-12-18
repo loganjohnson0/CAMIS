@@ -1,7 +1,7 @@
 ---
-title: "Confidence intervals for Paired Proportions in SAS"
+title: Confidence intervals for Paired Proportions in SAS
 bibliography: references.bib
-csl: nature.csl 
+csl: nature.csl
 ---
 
 # Introduction
@@ -197,10 +197,10 @@ As mentioned in the introduction, PROC FREQ does not currently have a procedure 
 The Tango RD interval (0.000419, 0.377185) for our example dataset is obtained with:
 
 ``` sas
-%pairbinci(a = 20, 
-           b = 15, 
-           c = 6, 
-           d = 5, 
+%pairbinci(a = 20,
+           b = 15,
+           c = 6,
+           d = 5,
            contrast = RD);
 ```
 
@@ -241,8 +241,8 @@ proc sort data=dat_used;
   by trt descending resp;
 run;
 
-proc freq data=dat_used order=data; 
-  table id*trt*resp / commonriskdiff noprint; 
+proc freq data=dat_used order=data;
+  table id*trt*resp / commonriskdiff noprint;
 run;
 ```
 

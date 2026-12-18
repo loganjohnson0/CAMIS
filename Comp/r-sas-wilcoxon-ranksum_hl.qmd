@@ -1,5 +1,5 @@
 ---
-title: "R vs SAS Wilcoxon Rank-Sum Test"
+title: R vs SAS Wilcoxon Rank-Sum Test
 ---
 
 ```{r}
@@ -19,18 +19,18 @@ This page compares the Wilcoxon rank-sum test, Hodges-Lehmann estimator, and est
 For this example we are using a dataset of birth weights for smoking and non-smoking mothers (*Data source: Table 30.4, Kirkwood BR. and Sterne JAC. Essentials of medical statistics. Second Edition. ISBN 978-0-86542-871-3*). This dataset is both small (so an exact test is recommended) and has ties in it.
 
 ```{r}
-bw_ns <- c(3.99, 3.89, 3.6, 3.73, 3.31, 
-            3.7, 4.08, 3.61, 3.83, 3.41, 
+bw_ns <- c(3.99, 3.89, 3.6, 3.73, 3.31,
+            3.7, 4.08, 3.61, 3.83, 3.41,
             4.13, 3.36, 3.54, 3.51, 2.71)
-bw_s <- c(3.18, 2.74, 2.9, 3.27, 3.65, 
-           3.42, 3.23, 2.86, 3.6, 3.65, 
+bw_s <- c(3.18, 2.74, 2.9, 3.27, 3.65,
+           3.42, 3.23, 2.86, 3.6, 3.65,
            3.69, 3.53, 2.38, 2.34)
 
 smk_data <- data.frame(
-  value = c(bw_ns, bw_s), 
+  value = c(bw_ns, bw_s),
   smoke = as.factor(rep(c("non", "smoke"), c(length(bw_ns), length(bw_s))))
-) 
-# Relevel the factors to make it smoker - non-smokers 
+)
+# Relevel the factors to make it smoker - non-smokers
 smk_data$smoke <- forcats::fct_relevel(smk_data$smoke, "smoke")
 head(smk_data)
 ```
@@ -63,8 +63,8 @@ In the below table the p-values of the Wilcoxon Rank Sum Test with different opt
 | Analysis | R `stats` | R `coin` | R `asht` | SAS | Match | Notes |
 |----------|-----------|----------|----------|-----|-------|-------|
 | Wilcoxon Rank-Sum -- Normal approximation **with** continuity correction | 0.0100 | / | 0.0100 | 0.0100 | Yes | Not possible with `coin`
-| Wilcoxon Rank-Sum -- Normal approximation **without** continuity correction | 0.0094 | 0.0094 | 0.0094 | 0.0094 | Yes | 
-| Wilcoxon Rank-Sum -- Exact | / | 0.0082 | / | 0.0082 | Yes | Not possible with `stats` since there are ties.; In `asht` run-time very long. 
+| Wilcoxon Rank-Sum -- Normal approximation **without** continuity correction | 0.0094 | 0.0094 | 0.0094 | 0.0094 | Yes |
+| Wilcoxon Rank-Sum -- Exact | / | 0.0082 | / | 0.0082 | Yes | Not possible with `stats` since there are ties.; In `asht` run-time very long.
 | Wilcoxon Rank-Sum -- Approximative (Monte Carlo simulation) | / | 0.0083 | 0.0083 | 0.0085 | Yes | With 100,000 simulations
 
 
@@ -86,9 +86,9 @@ The estimation of the Mann-Whitney parameter is only possible in R `asht` packag
 
 ## Special considerations for one-sided p-values
 
-It is important to note that in SAS you can get an *unexpected* one-sided p-value. In the SAS documentation for [PROC NPAR1WAY](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.4/statug/statug_npar1way_details04.htm) it is stated that: 
+It is important to note that in SAS you can get an *unexpected* one-sided p-value. In the SAS documentation for [PROC NPAR1WAY](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.4/statug/statug_npar1way_details04.htm) it is stated that:
 
-*"PROC NPAR1WAY computes one-sided and two-sided asymptotic p-values for each two-sample linear rank test. When the test statistic z is greater than its null hypothesis expected value of 0, PROC NPAR1WAY computes the right-sided p-value, which is the probability of a larger value of the statistic occurring under the null hypothesis. When the test statistic is less than or equal to 0, PROC NPAR1WAY computes the left-sided p-value, which is the probability of a smaller value of the statistic occurring under the null hypothesis"* (similar for the exact p-value). 
+*"PROC NPAR1WAY computes one-sided and two-sided asymptotic p-values for each two-sample linear rank test. When the test statistic z is greater than its null hypothesis expected value of 0, PROC NPAR1WAY computes the right-sided p-value, which is the probability of a larger value of the statistic occurring under the null hypothesis. When the test statistic is less than or equal to 0, PROC NPAR1WAY computes the left-sided p-value, which is the probability of a smaller value of the statistic occurring under the null hypothesis"* (similar for the exact p-value).
 
 Thus SAS reports the one-sided p-value in the direction of the test statistic. This can cause an *unexpected* one-sided p-value, if your data provides a test statistic in the other direction of the pre-specified one-sided hypothesis.
 
@@ -175,7 +175,6 @@ coin::wilcox_test(
 
 In SAS (see above), the same one-sided p-value of 0.0047 is obtained.
 
-
 **Placebo and Low Dose group**
 
 Let us the `coin` package in R to compare the Placebo and Low Dose group:
@@ -202,7 +201,7 @@ Wilcoxon Rank Sum test and the associated Hodges-Lehmann CI are able to be consi
 
 - In `coin` it is not possible to do a normal approximation **with** continuity correction.
 
-- For the asymptotic Hodges-Lehmann estimator, `stats` and `coin` use an algorithm to define the estimate, whereas SAS provides the *traditional* Hodges-Lehmann estimator. 
+- For the asymptotic Hodges-Lehmann estimator, `stats` and `coin` use an algorithm to define the estimate, whereas SAS provides the *traditional* Hodges-Lehmann estimator.
 
 If you have a study where you would like to use R for the exact Wilcoxon Rank Sum test and there is the risk of ties, `coin` would be recommended.
 
@@ -219,19 +218,19 @@ Provided are references and additional reading materials for both R and SAS docu
 
 **R Documentation:**
 
--   `wilcox.test` function: <https://rdrr.io/r/stats/wilcox.test.html>
+- `wilcox.test` function: <https://rdrr.io/r/stats/wilcox.test.html>
 
--   `wilcox_test` function: <https://rdrr.io/cran/coin/man/LocationTests.html>
+- `wilcox_test` function: <https://rdrr.io/cran/coin/man/LocationTests.html>
 
 **SAS Documentation:**
 
--   `PROC npar1way`: <https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.4/statug/statug_npar1way_gettingstarted.htm>
+- `PROC npar1way`: <https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.4/statug/statug_npar1way_gettingstarted.htm>
 
 ::: {.callout-note collapse="true" title="Session Info"}
 ```{r}
 #| echo: false
 si <- sessioninfo::session_info(
-  c("stats", "coin"), #Vector of packages used 
+  c("stats", "coin"), #Vector of packages used
   dependencies = FALSE)
 si$external <- structure(list("SAS" = "9.04.01M7P080520"), class = c("external_info", "list"))
 si

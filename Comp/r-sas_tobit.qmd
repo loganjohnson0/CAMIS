@@ -1,5 +1,5 @@
 ---
-title: "R vs SAS Tobit Regression"
+title: R vs SAS Tobit Regression
 ---
 
 ```{r}

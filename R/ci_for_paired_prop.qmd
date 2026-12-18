@@ -1,7 +1,7 @@
 ---
-title: "Confidence Intervals for Paired Proportions in R"
+title: Confidence Intervals for Paired Proportions in R
 bibliography: references.bib
-csl: nature.csl 
+csl: nature.csl
 ---
 
 # Introduction
@@ -180,9 +180,9 @@ There are relatively few methods widely available for aligning the minimum cover
 ### Example code for `ratesci`
 
 ```{r}
-# Selected methods for conservative coverage 
+# Selected methods for conservative coverage
 
-# Using the conventional 0.5 
+# Using the conventional 0.5
 ratesci::rdpairci(x = x,
                   level = 0.95,
                   cc =0.5,
@@ -191,7 +191,7 @@ ratesci::rdpairci(x = x,
 ```
 
 ```{r}
-# Using an intermediate adjustment of magnitude 0.25 
+# Using an intermediate adjustment of magnitude 0.25
 
 ratesci::rdpairci(x = x,
                   level = 0.95,

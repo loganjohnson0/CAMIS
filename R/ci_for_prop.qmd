@@ -1,7 +1,7 @@
 ---
-title: "Confidence Intervals for a Proportion in R"
+title: Confidence Intervals for a Proportion in R
 bibliography: references.bib
-csl: nature.csl 
+csl: nature.csl
 ---
 
 # Introduction
@@ -88,7 +88,7 @@ Most of these packages require just the number of events (numerator number of su
 <!--#
 Note for previous contributor: the following text is removed because there is no contradiction between 'setting the lower limit to 0' when x=0, and 'the standard implementation of the Clopper-Pearson method'. Please explain further (with example) if there are specific cases that lead to a difference.
 
-Documentation reports that the method uses F distribution to compute exact intervals based on the binomial cdf. However, if the percentage of responders is 100% then the upper limit is set to 1. Similarly if the percentage of responders is 0%, then the lower limit is set to 0. Hence, in extreme cases there may be differences between this package and the standard implementation of Clopper-Pearson method. 
+Documentation reports that the method uses F distribution to compute exact intervals based on the binomial cdf. However, if the percentage of responders is 100% then the upper limit is set to 1. Similarly if the percentage of responders is 0%, then the lower limit is set to 0. Hence, in extreme cases there may be differences between this package and the standard implementation of Clopper-Pearson method.
 -->
 ```
 
@@ -196,9 +196,9 @@ ratesci::rateci(x = 36, n = 154, precis = 10)$estimates[,,1] |>
 The mid-P result from `DescTools` doesn't quite match with either of the above results, beyond the 4th decimal place, even with increased precision using the `tol` argument (which according to the documentation only affects the Blaker method). The documentation indicates that the mid-P interval is derived from the F-distribution, which suggests there are actually 3 slightly different versions of 'mid-P'.
 
 ```{r}
-DescTools::BinomCI(x = 36, n = 154, 
+DescTools::BinomCI(x = 36, n = 154,
                    tol = 1e-10,
-                   method = c("jeffreys", "wilson", "midp", "clopper-pearson")) |> 
+                   method = c("jeffreys", "wilson", "midp", "clopper-pearson")) |>
   as_tibble(rownames = "Method")
 
 ```
@@ -206,7 +206,7 @@ DescTools::BinomCI(x = 36, n = 154,
 The PropCIs version only displays 4dps, because the calculations are performed on sequential values of p at intervals of 0.0005. Therefore the 4th decimal place shown is only ever 1 or 6, and the PropCIs output for this method is only reliable up to the 3rd decimal place. (A similar precision issue is also noted for the `exactci::binom.exact(..., midp = TRUE)` function, which is probably due to reliance on `uniroot()` with its default value for the `tol` argument.)
 
 ```{r}
-PropCIs::midPci(x = 36, n = 154, conf.level = 0.95) 
+PropCIs::midPci(x = 36, n = 154, conf.level = 0.95)
 ```
 
 ## Blaker Method
@@ -215,7 +215,7 @@ The Blaker 'exact' CI matching SAS output (to at least 7 dps) may be obtained as
 
 ```{r}
 options(digits=8)
-# ratesci package Blaker method 
+# ratesci package Blaker method
 ratesci::rateci(36, 154, cc = TRUE)$blaker |>
   as_tibble()
 ```
@@ -229,7 +229,7 @@ Here is an example of the adjusted Wilson interval from `cardx`:
 ```{r}
 # cardx package Wilson method with continuity correction
 
-cardx::proportion_ci_wilson(act2, conf.level = 0.95, correct = TRUE) |> 
+cardx::proportion_ci_wilson(act2, conf.level = 0.95, correct = TRUE) |>
   as_tibble()
 ```
 

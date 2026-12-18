@@ -1,5 +1,5 @@
 ---
-title: "R vs SAS - Estimating Cumulative Incidence Functions"
+title: R vs SAS - Estimating Cumulative Incidence Functions
 ---
 
 # Comparison of R and SAS

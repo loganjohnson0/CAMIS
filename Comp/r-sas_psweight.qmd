@@ -1,5 +1,5 @@
 ---
-title: "Propensity Score Weighting"
+title: Propensity Score Weighting
 ---
 
 # Introduction
@@ -62,18 +62,18 @@ The dataset used in the example below can be found here: \[ps_data.csv\](<https:
 Characteristic          (N = 120)          (N = 180)       Mean Diff.
 
   sex                                                        0.1690
-    F                  70 (58.3 %)        90 (50.0 %)        
+    F                  70 (58.3 %)        90 (50.0 %)
     M                  50 (41.7 %)        90 (50.0 %)
-    
+
   age                 61.5 (17.12)       49.4 (10.55)        0.7057
-  
+
   weight              67.3 ( 7.33)       63.8 ( 9.64)        0.4741
-  
-  bmi_cat   
-    underweight        34 (28.3 %)        63 (35.0 %)       -0.1479  
+
+  bmi_cat
+    underweight        34 (28.3 %)        63 (35.0 %)       -0.1479
     normal             57 (47.5 %)        61 (33.9 %)        0.2726
     overweight         29 (24.2 %)        56 (31.1 %)       -0.1622
-    
+
 ```
 
 # Matching Examples
@@ -82,7 +82,7 @@ Characteristic          (N = 120)          (N = 180)       Mean Diff.
 
 ### SAS
 
-```         
+```
 proc psmatch data=data;
     class trtp sex bmi_cat;
     psmodel trtp(Treated="trt")= sex weight age bmi_cat;
@@ -93,7 +93,7 @@ run;
 
 ### R
 
-```         
+```
 ps_res <- weightit(trtp ~ sex + weight + age + bmi_cat,
                     data=data_gen,
                     method="glm",
@@ -105,7 +105,7 @@ ps_res <- weightit(trtp ~ sex + weight + age + bmi_cat,
 
 ### SAS
 
-```         
+```
 proc psmatch data=data;
     class trtp sex bmi_cat;
     psmodel trtp(Treated="trt")= sex weight age bmi_cat;
@@ -116,7 +116,7 @@ run;
 
 ### R
 
-```         
+```
 ps_res <- weightit(trtp ~ sex + weight + age + bmi_cat,
                     data=data_gen,
                     method="glm",
@@ -127,7 +127,7 @@ ps_res <- weightit(trtp ~ sex + weight + age + bmi_cat,
 
 ### SAS
 
-```         
+```
 proc psmatch data=data;
     class trtp sex bmi_cat;
     psmodel trtp(Treated="trt")= sex weight age bmi_cat;
@@ -138,7 +138,7 @@ run;
 
 ### R
 
-```         
+```
 ps_res <- weightit(trtp ~ sex + weight + age + bmi_cat,
                     data=data_gen,
                     method="glm",

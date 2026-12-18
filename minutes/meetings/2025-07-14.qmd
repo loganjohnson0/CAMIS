@@ -1,10 +1,10 @@
 ---
-title: "Package selection"
+title: Package selection
 date: 2025-07-14
 categories:
   - "2025"
 output:
-  html_document: 
+  html_document:
     toc: true
     toc_float: false
     toc_level: 5
@@ -30,19 +30,19 @@ knitr::kable(
 
 **Conferences.**
 
--   Brian attending SAS users in the fall,
+- Brian attending SAS users in the fall,
 
 -   Yannick got a poster accepted for ISBC & has a PHUSE EU presentation. 
 
--   Lyn & christina attended PSI - lots of interest in CAMIS, many had heard of us, but lots of people still using SAS as their main programing language. Hence, we expect usage of our site to increase as more companies transition to R. Currently, we have a steady 10-30 unique people viewing the website each day.
+- Lyn & christina attended PSI - lots of interest in CAMIS, many had heard of us, but lots of people still using SAS as their main programing language. Hence, we expect usage of our site to increase as more companies transition to R. Currently, we have a steady 10-30 unique people viewing the website each day.
 
--   All to update the Conferences.qmd with any confences you are attending.
+- All to update the Conferences.qmd with any confences you are attending.
 
 **Next steps for CAMIS.**
 
--   Over next few months, leadership team to do a review of current content & identify where improvements are needed. Identify new issues - & assign.
+- Over next few months, leadership team to do a review of current content & identify where improvements are needed. Identify new issues - & assign.
 
--   We plan to follow up with people assigned issues, but that we haven't heard from for a while. Chase up missing content.
+- We plan to follow up with people assigned issues, but that we haven't heard from for a while. Chase up missing content.
 
 **How to select packages to use in the comparison.**
 

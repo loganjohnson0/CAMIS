@@ -1,5 +1,5 @@
 ---
-title: "Generalized Linear Mixed Models (GLMM)"
+title: Generalized Linear Mixed Models (GLMM)
 ---
 
 # INTRODUCTION
@@ -61,17 +61,17 @@ To uniquely identify subjects, a new variable USUBJID was created by concatenati
 Additionally, two variables were created using randomly generated values to simulate variables with more than two categories. One was an ordinal variable with values 1, 2, and 3; the other was a nominal variable with categories 'liver', 'lung', and 'bone'. The following SAS code was used:
 
 ``` sas
-proc format; 
-  value respmulti 
-  1='Liver' 
-  2='Lung' 
-  3='Bone'; 
-run; 
- 
-data resp; 
-  set resp1; 
-    call streaminit(1234);   
-    respord = rand("integer", 1, 3);     *Ordinal; 
+proc format;
+  value respmulti
+  1='Liver'
+  2='Lung'
+  3='Bone';
+run;
+
+data resp;
+  set resp1;
+    call streaminit(1234);
+    respord = rand("integer", 1, 3);     *Ordinal;
     respnom = put(respord, respmulti.);  *Nominal;
 run;
 ```
@@ -179,12 +179,12 @@ Predicted probabilities and odds ratios (ORs) can be obtained in SAS using the `
 
 ``` sas
 proc glimmix data=resp method=quad(qpoints=5) empirical;
-class trtp(ref="P") avisitn(ref='1') usubjid; 
+class trtp(ref="P") avisitn(ref='1') usubjid;
 model outcome=trtp avisitn trtp*avisitn  / dist=bin link=logit solution  ddfm=betwithin ;
 lsmeans  trtp*avisitn /cl  ilink oddsratio diff;
 random intercept /subject=usubjid ;
 ods output LSMeans = Lsmeans Diffs=Diffs1;
-run; 
+run;
 ```
 
 **Predicted Probabilities**
@@ -215,11 +215,11 @@ One notable limitation is that the `LSMEANS` statement does not work as expected
 
 ``` sas
 proc glimmix data=resp method=quad(qpoints=5) empirical;
-    class trtp(ref="P") avisitn(ref='1') usubjid; 
+    class trtp(ref="P") avisitn(ref='1') usubjid;
     model respord=trtp avisitn trtp*avisitn base / dist=multinomial link=cumlogit solution oddsratio ddfm=betwithin;
     random intercept /subject=usubjid;
     ods output ParameterEstimates=ParamMulti_ord;
-run; 
+run;
 ```
 
 ```{r}
@@ -233,12 +233,12 @@ knitr::include_graphics("../images/glmm/SAS_Image_7.png")
 
 ``` sas
 proc glimmix data=resp method=quad(qpoints=5) ;
-    class trtp(ref="P") avisitn(ref='1') usubjid respnom; 
+    class trtp(ref="P") avisitn(ref='1') usubjid respnom;
     model respnom(order=freq ref=first)=trtp avisitn trtp*avisitn base / dist=multinomial link=glogit  solution ddfm=betwithin ;
     random intercept /subject=usubjid group=respnom;
     *lsmeans trtp*avisitn/ diff=control ilink cl oddsratio;
     ods output ParameterEstimates=ParamMulti_nom;
-run; 
+run;
 ```
 
 ```{r}
@@ -253,22 +253,22 @@ knitr::include_graphics("../images/glmm/SAS_Image_8.png")
 ### Laplace: GLIMMIX with method=Laplace vs method=quad(qpoints=1)
 
 ``` sas
-proc glimmix data=resp method=laplace empirical; 
-class trtp(ref="P") avisitn(ref='1') usubjid;  
-model outcome=trtp avisitn trtp*avisitn/ dist=bin link=logit solution ddfm=BW; 
-random intercept /subject=usubjid; 
-ods output ParameterEstimates=ParameterLaplace; 
-run;  
- 
-proc glimmix data=resp method=quad(qpoints=1) empirical; 
-class trtp(ref="P") avisitn(ref='1') usubjid;  
-model outcome=trtp avisitn trtp*avisitn  / dist=bin link=logit solution cl ddfm=BW; 
-random intercept /subject=usubjid; 
-ods output ParameterEstimates=ParameterGHQ_1p; 
-run; 
+proc glimmix data=resp method=laplace empirical;
+class trtp(ref="P") avisitn(ref='1') usubjid;
+model outcome=trtp avisitn trtp*avisitn/ dist=bin link=logit solution ddfm=BW;
+random intercept /subject=usubjid;
+ods output ParameterEstimates=ParameterLaplace;
+run;
 
-proc compare base=ParameterLaplace compare=ParameterGHQ_1p criterion=0.00000001; 
-run; 
+proc glimmix data=resp method=quad(qpoints=1) empirical;
+class trtp(ref="P") avisitn(ref='1') usubjid;
+model outcome=trtp avisitn trtp*avisitn  / dist=bin link=logit solution cl ddfm=BW;
+random intercept /subject=usubjid;
+ods output ParameterEstimates=ParameterGHQ_1p;
+run;
+
+proc compare base=ParameterLaplace compare=ParameterGHQ_1p criterion=0.00000001;
+run;
 ```
 
 ```{r}

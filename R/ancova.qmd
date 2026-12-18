@@ -1,7 +1,7 @@
 ---
-title: "Ancova"
+title: Ancova
 output: html_document
-date: "2023-06-01"
+date: 2023-06-01
 ---
 
 ```{r}
@@ -18,35 +18,35 @@ library(gt)
 df_sas <-
   tribble(
     ~drug, ~pre, ~post,
-      "A",   11,     6,   
-      "A",    8,     0,   
-      "A",    5,     2,   
-      "A",   14,     8,   
+      "A",   11,     6,
+      "A",    8,     0,
+      "A",    5,     2,
+      "A",   14,     8,
       "A",   19,    11,
-      "A",    6,     4,   
-      "A",   10,    13,   
-      "A",    6,     1,   
-      "A",   11,     8,   
+      "A",    6,     4,
+      "A",   10,    13,
+      "A",    6,     1,
+      "A",   11,     8,
       "A",    3,     0,
-      "D",    6,     0,   
-      "D",    6,     2,   
-      "D",    7,     3,   
-      "D",    8,     1,   
+      "D",    6,     0,
+      "D",    6,     2,
+      "D",    7,     3,
+      "D",    8,     1,
       "D",   18,    18,
-      "D",    8,     4,   
-      "D",   19,    14,   
-      "D",    8,     9,   
-      "D",    5,     1,   
+      "D",    8,     4,
+      "D",   19,    14,
+      "D",    8,     9,
+      "D",    5,     1,
       "D",   15,     9,
-      "F",   16,    13,   
-      "F",   13,    10,   
-      "F",   11,    18,   
-      "F",    9,     5,   
+      "F",   16,    13,
+      "F",   13,    10,
+      "F",   11,    18,
+      "F",    9,     5,
       "F",   21,    23,
-      "F",   16,    12,   
-      "F",   12,     5,   
-      "F",   12,    16,   
-      "F",    7,     1,   
+      "F",   16,    12,
+      "F",   12,     5,
+      "F",   12,    16,
+      "F",    7,     1,
       "F",   12,    20) |>
   mutate(drug = factor(drug))
 
@@ -223,7 +223,7 @@ Note that the LSMEANS statistics are produced using the `EMEAN = TRUE` option. T
 # A vector of the R packages used in this file
 si <- sessioninfo::session_info(
   # A vector of the R packages used in this file
-  pkgs = c("tibble", "dplyr", "broom", "emmeans", 
+  pkgs = c("tibble", "dplyr", "broom", "emmeans",
   "rstatix", "gt", "car", "emmeans", "sasLM"),
   dependencies = FALSE
 )

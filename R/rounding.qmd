@@ -1,5 +1,5 @@
 ---
-title: "Rounding in R"
+title: Rounding in R
 ---
 
 ```{r}
@@ -89,7 +89,7 @@ df1 |>
 
 6 of 140 numbers have incorrect results. Most of them are big numbers or long decimals to round.
 
-2.  Round up for positive decimal like 0.4999....
+2. Round up for positive decimal like 0.4999....
 
 ```{r}
 options(digits = 16)

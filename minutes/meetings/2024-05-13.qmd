@@ -1,10 +1,10 @@
 ---
-title: "2024 Goals"
+title: 2024 Goals
 date: 2024-05-13
 categories:
   - "2024"
 output:
-  html_document: 
+  html_document:
     toc: true
     toc_float: false
     toc_level: 5
@@ -30,11 +30,11 @@ knitr::kable(
 
 ## 2024 Goals
 
--   Our open issues are [here](https://github.com/PSIAIMS/CAMIS/issues)\
-    Currently 32 are closed and we would like to increase this to 45 closed by the end of the year
--   In addition, we'd like to improve some of the incomplete content such as MMRM
--   Create a webpage for listings dissertation projects
--   Have Soma & Vikash represent us at the CSS workshop.
+- Our open issues are [here](https://github.com/PSIAIMS/CAMIS/issues)\
+  Currently 32 are closed and we would like to increase this to 45 closed by the end of the year
+- In addition, we'd like to improve some of the incomplete content such as MMRM
+- Create a webpage for listings dissertation projects
+- Have Soma & Vikash represent us at the CSS workshop.
 
 ## CAMIS - Onco
 
@@ -52,12 +52,12 @@ As SAS Viya is becoming more used now, we agreed OK to add Viya specific code su
 
 Reminder that if you are attending a conference to represent CAMIS to add the detail [here](https://psiaims.github.io/CAMIS/Conferences.html). We need to ensure we continue to advertise the project to encourage people to use the repo and add content.
 
--   PHUSE CSS update (Soma/Vikash)
--   R/Pharma -- anyone like to present (openstatsware -- collab, python): Waiting to be open.
--   USER! -- Chi (Accepted)
--   Stephen phuse EU.
--   EU Connect -- Agnieska TBC
--   R/Medicine 2024- Agnieska accepted for Thurs 13th/14th 11am-6pm EST (20 min talk)
+- PHUSE CSS update (Soma/Vikash)
+- R/Pharma -- anyone like to present (openstatsware -- collab, python): Waiting to be open.
+- USER! -- Chi (Accepted)
+- Stephen phuse EU.
+- EU Connect -- Agnieska TBC
+- R/Medicine 2024- Agnieska accepted for Thurs 13th/14th 11am-6pm EST (20 min talk)
 
 ## AOB
 

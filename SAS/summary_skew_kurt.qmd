@@ -1,5 +1,5 @@
 ---
-title: "Skewness/Kurtosis"
+title: Skewness/Kurtosis
 output: html_document
 ---
 

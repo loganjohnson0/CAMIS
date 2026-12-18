@@ -1,5 +1,5 @@
 ---
-title: "R vs SAS Paired T-Test"
+title: R vs SAS Paired T-Test
 ---
 
 # Summary
@@ -37,8 +37,8 @@ R: `stats::t.test(paired = TRUE)` and log-transformation / back-transformation a
 ## R packages
 
 ```{r}
-#| output: false 
-#| message: false 
+#| output: false
+#| message: false
 library(tibble) # for example data
 library(stats) # t.test()
 library(procs) # proc_ttest()

@@ -28,6 +28,6 @@ In this talk I will introduce CAMIS: Comparing Analysis Method Implementations i
 
 # Learning outcomes
 
--   CAMIS is a cross-industry collaboration, focusing on documenting differences between statistical softwares (SAS, R)
--   We use open source technology (Quarto, Github, R), all articles are contributed by the community
--   CAMIS aims to facilitate the transition from proprietary to open source in the industry
+- CAMIS is a cross-industry collaboration, focusing on documenting differences between statistical softwares (SAS, R)
+- We use open source technology (Quarto, Github, R), all articles are contributed by the community
+- CAMIS aims to facilitate the transition from proprietary to open source in the industry

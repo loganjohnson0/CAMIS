@@ -1,5 +1,5 @@
 ---
-title: "Random Effects Models in R"
+title: Random Effects Models in R
 ---
 
 ## Fitting Random Effects Models in R
@@ -16,10 +16,10 @@ As an example, suppose that we want the intercept in the model to vary randomly 
 
 Within the output of the summary function the estimated variance of the random effect(s) can be found, along with the estimated fixed effect coefficients.
 
-```{r} 
-#| echo: false 
-#| fig-align: center 
-#| out-width: 50% 
+```{r}
+#| echo: false
+#| fig-align: center
+#| out-width: 50%
 knitr::include_graphics("../images/random_effects_models/r_pict1.png")
 ```
 

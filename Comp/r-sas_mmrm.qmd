@@ -1,5 +1,5 @@
 ---
-title: "R vs SAS MMRM"
+title: R vs SAS MMRM
 execute:
   message: false
   warning: false

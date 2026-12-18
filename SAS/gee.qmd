@@ -1,5 +1,5 @@
 ---
-title: "Generalized Estimating Equations (GEE) methods in SAS"
+title: Generalized Estimating Equations (GEE) methods in SAS
 ---
 
 # INTRODUCTION
@@ -17,17 +17,17 @@ To uniquely identify subjects, a new variable USUBJID was created by concatenati
 Additionally, two variables were created using randomly generated values to simulate variables with more than two categories. One was an ordinal variable with values 1, 2, and 3; the other was a nominal variable with categories 'liver', 'lung', and 'bone'. The resulting dataset is saved here: /data/resp.xlsx The following SAS code was used:
 
 ```sas
-proc format; 
-  value respmulti 
-  1='Liver' 
-  2='Lung' 
-  3='Bone'; 
-run; 
- 
-data resp; 
-  set resp1; 
-    call streaminit(1234);   
-    respord = rand("integer", 1, 3);     *Ordinal; 
+proc format;
+  value respmulti
+  1='Liver'
+  2='Lung'
+  3='Bone';
+run;
+
+data resp;
+  set resp1;
+    call streaminit(1234);
+    respord = rand("integer", 1, 3);     *Ordinal;
     respnom = put(respord, respmulti.);  *Nominal;
 run;
 ```
@@ -44,19 +44,19 @@ The U.S. Food and Drug Administration (FDA) advises "*sponsors to consider using
 
 Predicted probabilities and Odds Ratios (OR) can be obtained in SAS using the `lsmeans` statement:
 
--   The `ilink` option provides back-transformed predicted probabilities.
+- The `ilink` option provides back-transformed predicted probabilities.
 
--   The `diff` option, combined with either `exp` or `oddsratio`, computes ORs.
+- The `diff` option, combined with either `exp` or `oddsratio`, computes ORs.
 
--   `cl` computes confidence intervals.
+- `cl` computes confidence intervals.
 
 
 ```sas
-proc gee data=resp; 
-   class trtp(ref="P") avisitn(ref='1') usubjid; 
-   model outcome(event='1') = trtp avisitn trtp*avisitn/ dist=bin link=logit; 
-   lsmeans trtp*avisitn/cl exp ilink oddsratio diff; 
-   repeated subject=usubjid/corr=ind /*modelse*/;  
+proc gee data=resp;
+   class trtp(ref="P") avisitn(ref='1') usubjid;
+   model outcome(event='1') = trtp avisitn trtp*avisitn/ dist=bin link=logit;
+   lsmeans trtp*avisitn/cl exp ilink oddsratio diff;
+   repeated subject=usubjid/corr=ind /*modelse*/;
 run;
 
 ```
@@ -108,11 +108,11 @@ The estimated parameters for each model are detailed below. ORs can be obtained 
 
 
 ```sas
-proc gee data=resp; 
-class trtp(ref="A") avisitn(ref='1') usubjid;   
-model respord=trtp avisitn trtp*avisitn/ dist=multinomial link=cumlogit;  
+proc gee data=resp;
+class trtp(ref="A") avisitn(ref='1') usubjid;
+model respord=trtp avisitn trtp*avisitn/ dist=multinomial link=cumlogit;
 lsmeans trtp*avisitn/cl exp ilink oddsratio diff;
-repeated subject=usubjid/corr=ind; 
+repeated subject=usubjid/corr=ind;
 run;
 ```
 
@@ -120,9 +120,9 @@ run;
 
 
 ```sas
-proc gee data=resp ; 
-class trtp(ref="A") avisitn(ref='1') usubjid;   
-model respnom(event='Liver')=trtp avisitn trtp*avisitn/ dist=multinomial link=glogit; 
+proc gee data=resp ;
+class trtp(ref="A") avisitn(ref='1') usubjid;
+model respnom(event='Liver')=trtp avisitn trtp*avisitn/ dist=multinomial link=glogit;
 lsmeans trtp*avisitn/cl exp ilink oddsratio diff;
 repeated subject=usubjid/corr=ind;
 run;
@@ -150,8 +150,8 @@ knitr::include_graphics("../images/gee/5_nominal_variable.png")
 
 ## RERERENCES
 
-1.  [SAS Institute Inc. SAS Help Center. The GEE procedure.](https://documentation.sas.com/doc/en/statug/15.2/statug_gee_examples01.htm)
+1. [SAS Institute Inc. SAS Help Center. The GEE procedure.](https://documentation.sas.com/doc/en/statug/15.2/statug_gee_examples01.htm)
 
-2.  [SAS/STAT® 13.1 User's Guide The GEE Procedure.](https://support.sas.com/documentation/onlinedoc/stat/141/gee.pdf)
+2. [SAS/STAT® 13.1 User's Guide The GEE Procedure.](https://support.sas.com/documentation/onlinedoc/stat/141/gee.pdf)
 
-3.  [SAS/STAT® 13.1 User's Guide The GENMOD Procedure.](https://support.sas.com/documentation/onlinedoc/stat/131/genmod.pdf)
+3. [SAS/STAT® 13.1 User's Guide The GENMOD Procedure.](https://support.sas.com/documentation/onlinedoc/stat/131/genmod.pdf)

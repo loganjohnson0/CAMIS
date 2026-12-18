@@ -1,10 +1,10 @@
 ---
-title: "CAMIS Objectives 2025"
+title: CAMIS Objectives 2025
 date: 2025-01-13
 categories:
   - "2025"
 output:
-  html_document: 
+  html_document:
     toc: true
     toc_float: false
     toc_level: 5
@@ -32,7 +32,7 @@ knitr::kable(
 
 *__Communication__*
 
-```         
+```
     -   Expanding awareness within companies
 
     -   More Through PSI (statistician in the pharmaceutical industry) contacts
@@ -40,9 +40,9 @@ knitr::kable(
         -   Volunteers required for: 2025: 3 x series of CAMIS workshops
 
         -   Introduction to CAMIS project /how to use it contribute
-        
+
         -   Key findings of CAMIS project
-        
+
         -   How do you do comparisons in software.
 
 
@@ -56,7 +56,7 @@ knitr::kable(
 
 If anyone can attend to represent us let us know, we can help with abstracts / slides.
 
-```         
+```
     -   posit::conf(2025)** Get the full details on [the blog post](https://urldefense.com/v3/__https:/info.posit.co/NzA5LU5YTi03MDYAAAGX8BSQdqgtSXVvlxo3uOEKf6cyZbztuQua15w8xXZxe1apl5i8EF9CsQLDaXVdqYXWvjSHzLo=__;!!GfteaDio!aUG_6o_VjPNuaS8HtZgYUS61J7SQrYdKV_-mpyMEkGutGnBN9WATMv9lIk5MflS0BofTiViRryNVUD4_9A$). Closes 3^rd^ Feb. Talks are 20 minutes long \'pharma stream\' and will be delivered in person in Atlanta on September 17 or 18 **Volunteers..**
 
     -   PHUSE -- SDEs / Conferences..... Volunteers..

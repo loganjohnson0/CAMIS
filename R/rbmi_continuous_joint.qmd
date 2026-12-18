@@ -29,7 +29,7 @@ Reference-based multiple imputation methods have become popular for handling mis
 
 In general, multiple imputation of a repeatedly measured continuous outcome can be done via 2 computational routes ([Roger 2022](https://baselbiometrics.github.io/home/docs/talks/20221208/5_JamesRoger%2020121118.pdf)):
 
-1.  Stepwise: split problem into separate imputations of data at each visit
+1. Stepwise: split problem into separate imputations of data at each visit
 
     - requires monotone missingness, such as missingness due to withdrawal
 
@@ -37,7 +37,7 @@ In general, multiple imputation of a repeatedly measured continuous outcome can 
 
     - Bayesian linear regression problem is much simpler with monotone missing, as one can sample directly using conjugate priors
 
-2.  One-step approach (joint modelling): Fit a Bayesian full multivariate normal repeated measures model using MCMC and then draw a sample.
+2. One-step approach (joint modelling): Fit a Bayesian full multivariate normal repeated measures model using MCMC and then draw a sample.
 
 Here, we illustrate reference-based multiple imputation of a continuous outcome measured repeatedly via the so-called one-step approach.
 
@@ -49,7 +49,7 @@ The following standard and reference-based multiple imputation approaches will b
 
 - MAR (Missing At Random)
 
--   CIR (Copy Increment from Reference)
+- CIR (Copy Increment from Reference)
 
 - J2R (Jump to Reference)
 
@@ -704,7 +704,7 @@ In the table we present the results of the Bayesian approach for a CR imputation
 | Method            | Estimate | SE    | 95% CI           | p-value |
 |-------------------|----------|-------|------------------|---------|
 | MI - MNAR CR (M=500)  | -2.415 | 1.109 | -4.607 to -0.223 | 0.0310 |
-| MI - MNAR CR (M=2000) | -2.388 | 1.111 | -4.584 to -0.193 | 0.0332 | 
+| MI - MNAR CR (M=2000) | -2.388 | 1.111 | -4.584 to -0.193 | 0.0332 |
 
 
 ## Reference

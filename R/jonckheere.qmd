@@ -1,17 +1,17 @@
 ---
-title: "Jonckheere-Terpstra test"
+title: Jonckheere-Terpstra test
 ---
 
 ## Available R packages
 
 As far as I know, the following packages are available:
 
--   DescTools
--   clinfun
--   PMCMRplus
--   fastJT
+- DescTools
+- clinfun
+- PMCMRplus
+- fastJT
 
-Due to availability in the company, DescTools version 0.99.55 is used to compare the results with SAS. Of these packages DescTools is the most common. 
+Due to availability in the company, DescTools version 0.99.55 is used to compare the results with SAS. Of these packages DescTools is the most common.
 
 ## Data used
 

@@ -1,5 +1,5 @@
 ---
-title: "One Sample t-test in SAS"
+title: One Sample t-test in SAS
 output: html_document
 ---
 

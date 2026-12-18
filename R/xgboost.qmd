@@ -1,5 +1,5 @@
 ---
-title: "XGBoost"
+title: XGBoost
 ---
 
 # XGBoost
@@ -12,11 +12,11 @@ An XGBoost model is based on trees, so we don’t need to do much preprocessing 
 
 There are multiple packages that can be used to to implement xgboost in R.
 
--   [`tidymodels`](https://www.tidymodels.org/)
--   [`xgboost`](https://cran.r-project.org/web/packages/xgboost/index.html)
--   [`caret`](https://cran.r-project.org/web/packages/caret/index.html)
+- [`tidymodels`](https://www.tidymodels.org/)
+- [`xgboost`](https://cran.r-project.org/web/packages/xgboost/index.html)
+- [`caret`](https://cran.r-project.org/web/packages/caret/index.html)
 
-`tidymodels` and `caret` easy ways to access xgboost easily. This example will use `tidymodels` because of the functionality included in `tidymodels` and is being heavily supported by Posit. `caret` was the precursor to `tidymodels` and it is recommended that you use `tidymodels` over `caret` as no new features are being added. 
+`tidymodels` and `caret` easy ways to access xgboost easily. This example will use `tidymodels` because of the functionality included in `tidymodels` and is being heavily supported by Posit. `caret` was the precursor to `tidymodels` and it is recommended that you use `tidymodels` over `caret` as no new features are being added.
 
 ## Data used
 
@@ -100,7 +100,7 @@ predict(xgboost_reg_fit, brthwt_test)
 
 ## Reference
 
--   [XGBoost with tidymodels by Julia Silge](https://juliasilge.com/blog/xgboost-tune-volleyball/)
+- [XGBoost with tidymodels by Julia Silge](https://juliasilge.com/blog/xgboost-tune-volleyball/)
 
 ::: {.callout-note collapse="true" title="Session Info"}
 ```{r}

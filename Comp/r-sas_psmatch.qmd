@@ -1,5 +1,5 @@
 ---
-title: "Propensity Score Matching"
+title: Propensity Score Matching
 execute:
   eval: false
 ---
@@ -100,15 +100,15 @@ The dataset used in the example below can be found here: \[ps_data.csv\](<https:
 Characteristic          (N = 120)          (N = 180)       Mean Diff.
 
   sex                                                        0.1690
-    F                  70 (58.3 %)        90 (50.0 %)        
+    F                  70 (58.3 %)        90 (50.0 %)
     M                  50 (41.7 %)        90 (50.0 %)
 
   age                 61.5 (17.12)       49.4 (10.55)        0.7057
 
   weight              67.3 ( 7.33)       63.8 ( 9.64)        0.4741
 
-  bmi_cat   
-    underweight        34 (28.3 %)        63 (35.0 %)       -0.1479  
+  bmi_cat
+    underweight        34 (28.3 %)        63 (35.0 %)       -0.1479
     normal             57 (47.5 %)        61 (33.9 %)        0.2726
     overweight         29 (24.2 %)        56 (31.1 %)       -0.1622
 ```
@@ -123,8 +123,8 @@ Characteristic          (N = 120)          (N = 180)       Mean Diff.
 proc psmatch data=data region=cs(extend=0);
     class trtp sex bmi_cat;
     psmodel trtp(Treated="trt")= sex weight age bmi_cat;
-    match distance=PS 
-        method=greedy(k=1 order=descending) 
+    match distance=PS
+        method=greedy(k=1 order=descending)
         caliper(MULT=ONE)=0.25;
     output out(obs=match)=ps_res matchid=_MatchID ps=_PScore;
 run;
@@ -153,12 +153,12 @@ ps_res <- MatchIt::matchit(
 
 The following arguments, when altered in the previous example, can still produce matching results comparable between SAS and R:
 
--   `region` (`discard`)
+- `region` (`discard`)
 
--   `caliper` value
+- `caliper` value
 
--   `order`
+- `order`
 
--   `k` (`ratio`)
+- `k` (`ratio`)
 
--   `exact`
+- `exact`

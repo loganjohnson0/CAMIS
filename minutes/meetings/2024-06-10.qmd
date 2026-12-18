@@ -1,10 +1,12 @@
 ---
-title: "Repo Content Growth, Conferences 2024 & Advertising, CAMIS-ONCO & Dissertation project kick off"
+title: >-
+  Repo Content Growth, Conferences 2024 & Advertising, CAMIS-ONCO &
+  Dissertation project kick off
 date: 2024-06-10
 categories:
   - "2024"
 output:
-  html_document: 
+  html_document:
     toc: true
     toc_float: false
     toc_level: 5
@@ -82,9 +84,9 @@ We have launched a new page [here](https://psiaims.github.io/CAMIS/publication/d
 
 ## 2024 Goals Reminder!
 
--   Increase to 45 closed by the end of the year - Currently at 37 closed.
--   In addition, we'd like to improve some of the incomplete content such as MMRM - Stephen Waugh dissertation project launched, if accepted would run sept 24-july25.
--   Create a webpage for listings dissertation projects - Ongoing
+- Increase to 45 closed by the end of the year - Currently at 37 closed.
+- In addition, we'd like to improve some of the incomplete content such as MMRM - Stephen Waugh dissertation project launched, if accepted would run sept 24-july25.
+- Create a webpage for listings dissertation projects - Ongoing
 
 ## AOB
 

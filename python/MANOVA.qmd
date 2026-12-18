@@ -1,5 +1,5 @@
 ---
-title: "MANOVA"
+title: MANOVA
 ---
 
 ### MANOVA in Python

@@ -1,5 +1,5 @@
 ---
-title: "Linear Regression"
+title: Linear Regression
 date: last-modified
 date-format: D MMMM, YYYY
 ---
@@ -16,7 +16,7 @@ run;
 ```
 
 ```default
-                    Descriptive Statistics for HTWT Data Set                  
+                    Descriptive Statistics for HTWT Data Set
                              The MEANS Procedure
 
 Variable  Label     N          Mean       Std Dev       Minimum       Maximum
@@ -34,7 +34,7 @@ run;
 ```
 
 ```default
-    Oneway Frequency Tabulation for Sex for HTWT Data Set                    
+    Oneway Frequency Tabulation for Sex for HTWT Data Set
                     The FREQ Procedure
 
                                       Cumulative    Cumulative
@@ -50,10 +50,10 @@ In order to create a regression model to demonstrate the relationship between ag
 data htwt2;
   set htwt;
   if sex="f" then female=1;
-  if sex="m" then female=0; 
+  if sex="m" then female=0;
 
   *model to demonstrate interaction between female gender and age;
-  fem_age = female * age;  
+  fem_age = female * age;
 run;
 ```
 
@@ -65,7 +65,7 @@ Next, we fit a regression model, representing the relationships between gender, 
 proc reg data=htwt2;
     where age <=19;
     model height = female age fem_age / clb;
-run; 
+run;
 quit;
 ```
 

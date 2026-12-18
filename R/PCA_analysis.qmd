@@ -1,5 +1,5 @@
 ---
-title: "Principle Component Analysis"
+title: Principle Component Analysis
 ---
 
 ## Introduction
@@ -8,8 +8,8 @@ Principal Component Analysis (PCA) is a dimensionality reduction technique used 
 
 ### Steps to Perform PCA in R
 
--   We will load the `iris` data.
--   Standardize the data and then compute PCA.
+- We will load the `iris` data.
+- Standardize the data and then compute PCA.
 
 ```{r}
 library(factoextra)
@@ -55,9 +55,9 @@ plt
 
 ## Interpretation
 
--   The **Scree Plot** suggests to decide the number of principle components to retain by looking an *elbow* point where the explained variance starts to level off.
+- The **Scree Plot** suggests to decide the number of principle components to retain by looking an *elbow* point where the explained variance starts to level off.
 
--   The **biplot** visualizes both the samples (points) and the variables (arrows). Points that are close to each other represent samples with similar characteristics, while the direction and length of the arrows indicate the contribution of each variable to the principal components.
+- The **biplot** visualizes both the samples (points) and the variables (arrows). Points that are close to each other represent samples with similar characteristics, while the direction and length of the arrows indicate the contribution of each variable to the principal components.
 
 ## Visualization of PCA in 3d Scatter Plot
 

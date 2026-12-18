@@ -1,5 +1,5 @@
 ---
-title: "A comparison of MMRM methodology in SAS and R software"
+title: A comparison of MMRM methodology in SAS and R software
 ---
 
 **NOTE: This project is no longer available for selection.**
@@ -18,20 +18,20 @@ The project plan for this study is expected to consist of
 
 2 Literature search to investigate
 
-a.  Latest advance in current methods and guidance
+a. Latest advance in current methods and guidance
 
-b.  R packages available for use to apply these methods
+b. R packages available for use to apply these methods
 
-c.  SAS procedures available to apply these methods
+c. SAS procedures available to apply these methods
 
-d.  Any current research or evidence of researchers comparing methods in SAS vs R.
+d. Any current research or evidence of researchers comparing methods in SAS vs R.
 
 3 Using one or more datasets (simulated or existing in open source, testing both small and large datasets), fit a selection of MMRM modelling methods using various software/package and options to see if SAS and R return the same results. Investigate and document the reasons for any differences. 
 
 Possible extensions (if time permits):
 
-a.  Investigate Categorical MMRMs
+a. Investigate Categorical MMRMs
 
-b.  Investigate the Bayesian MMRM options available in both software and document any differences.
+b. Investigate the Bayesian MMRM options available in both software and document any differences.
 
-c.  Investigate pythons application of such methods with comparison to SAS and R
+c. Investigate pythons application of such methods with comparison to SAS and R

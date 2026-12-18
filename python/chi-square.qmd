@@ -1,5 +1,5 @@
 ---
-title: "Chi-Square Association/Fisher's exact"
+title: Chi-Square Association/Fisher's exact
 ---
 
 ## Introduction
@@ -8,7 +8,7 @@ The chi-square test is a non-parametric statistical test used to determine wheth
 
 The chi-squared test and Fisher's exact test can assess for independence between two variables when the comparing groups are independent and not correlated. The chi-squared test applies an approximation assuming the sample is large, while the Fisher's exact test runs an exact procedure especially for small-sized samples.
 
-## Data used 
+## Data used
 
 To perform the analysis the data used is: *Loprinzi CL. Laurie JA. Wieand HS. Krook JE. Novotny PJ. Kugler JW. Bartel J. Law M. Bateman M. Klatt NE. et al. Prospective evaluation of prognostic variables from patient-completed questionnaires. North Central Cancer Treatment Group. Journal of Clinical Oncology. 12(3):601-7, 1994*.
 
@@ -17,15 +17,15 @@ To perform the analysis the data used is: *Loprinzi CL. Laurie JA. Wieand HS. Kr
  We can use crosstab() function to create contingency table of two selected variables.
 
 ```{python}
-import pandas as pd 
+import pandas as pd
 import numpy as np
-import scipy.stats as stats 
+import scipy.stats as stats
 
 # Read the sample data
-data = pd.read_csv("../data/lung_cancer.csv") 
+data = pd.read_csv("../data/lung_cancer.csv")
 
 # Removing undesired rows
-df= data.dropna(subset=['ph.ecog','wt.loss']) 
+df= data.dropna(subset=['ph.ecog','wt.loss'])
 
 # Converting numerical variable into categorical variable
 
@@ -38,7 +38,7 @@ contingency_table
 
 ```
 
-Furthermore, the chi2_contingency() function in scipy.stats library in Python can be used to implement Chi-square test. 
+Furthermore, the chi2_contingency() function in scipy.stats library in Python can be used to implement Chi-square test.
 
 ```{python}
 

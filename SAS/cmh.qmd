@@ -1,5 +1,5 @@
 ---
-title: "Cochran-Mantel-Haenszel Test in SAS"
+title: Cochran-Mantel-Haenszel Test in SAS
 ---
 
 # Introduction
@@ -13,11 +13,11 @@ When the design of the contingency table is 2 x 2 x K (i.e, X == 2 levels, Y == 
 Below is the syntax to conduct a CMH analysis in SAS:
 
 ``` sas
-proc freq data = filtered_data; 
-    tables K * X * Y / cmh; 
+proc freq data = filtered_data;
+    tables K * X * Y / cmh;
     * the order of K, X, and Y appearing on the line is important!;
     * K = stratum, X = row, Y = column;
-run; 
+run;
 ```
 
 # Data used
@@ -39,8 +39,8 @@ run;
 The basic code used is shown below.
 
 ``` sas
-proc freq data = adcibc; 
-    tables agegr1 * trtp *  sex / cmh;  
+proc freq data = adcibc;
+    tables agegr1 * trtp *  sex / cmh;
 run;
 ```
 
@@ -49,8 +49,8 @@ run;
 Let's test if there is a difference between 2 of the treatments (Placebo, and high dose), in the proportion of females, whilst adjusting for 2 levels of Age group (\<65 and 65-\<80). NOTE: using a `where` statement, we have removed data in the low dose and \>80 categories.
 
 ``` sas
-proc freq data = adcibc(where = (trtpn ne 54 and agegr1 ne ">80")); 
-    tables agegr1 * trtp *  sex / cmh;  
+proc freq data = adcibc(where = (trtpn ne 54 and agegr1 ne ">80"));
+    tables agegr1 * trtp *  sex / cmh;
 run;
 ```
 
@@ -66,8 +66,8 @@ knitr::include_graphics("../images/cmh/saspage_output1.png")
 Let's test if there is a difference across all 3 treatments (Placebo, Xanomeline low dose and high dose), in the proportion of females, whilst adjusting for all 3 levels of Age group (\<65, 65-\<80 and \>=80). Here K=Agegrp1 the stratification variable we are controlling for, X=Treatment -what we want to compare, and Y=Sex the binary outcome variable we want to see if it's different between treatments (often this would be response/ non-response!).
 
 ``` sas
-proc freq data = adcibc; 
-    tables agegr1 * trtp *  sex / cmh;  
+proc freq data = adcibc;
+    tables agegr1 * trtp *  sex / cmh;
 run;
 ```
 
@@ -93,10 +93,10 @@ Similarly, estimates of per-stratum Relative Risk and Odds Ratio may be obtained
 The individual treatment comparisons within strata can be useful to explore if the treatment effect is in the same direction and size for each stratum, such as to determine if pooling them is in fact sensible.
 
 ``` sas
-# Default method is: Wald asymptotic confidence limits 
-proc freq data = adcibc (where=(trtpn ne 54 and agegr1 ne ">80")); 
-    tables  agegr1 * trtp *  sex / cmh riskdiff; 
-run; 
+# Default method is: Wald asymptotic confidence limits
+proc freq data = adcibc (where=(trtpn ne 54 and agegr1 ne ">80"));
+    tables  agegr1 * trtp *  sex / cmh riskdiff;
+run;
 ```
 
 ```{r}
@@ -110,7 +110,7 @@ Note above that exact CIs are not output for the difference between the treatmen
 
 ``` sas
 # You can change the confidence limits derivation using (CL=xxx) option
-proc freq data = adcibc (where=(trtpn ne 54 and agegr1 ne "\>80")); 
+proc freq data = adcibc (where=(trtpn ne 54 and agegr1 ne "\>80"));
     tables agegr1 * trtp * sex / cmh riskdiff(CL=MN);
 run;
 ```
@@ -131,7 +131,7 @@ Including either `column=1` or `column=2` tells SAS which is your outcome of int
 Note that if the data are such that there are no responses in either treatment group, the cross-tabulation will only have 1 column, and SAS PROC FREQ will fail to produce a confidence interval. In this unusual situation however, a valid confidence interval can (and should) still be produced for Risk Difference, which may be obtained using the %SCORECI macro available at [https://github.com/petelaud/ratesci-sas/tree/main](#0).
 
 ``` sas
-proc freq data = adcibc (where=(trtpn ne 54 and agegr1 ne "\>80")); 
+proc freq data = adcibc (where=(trtpn ne 54 and agegr1 ne "\>80"));
     tables agegr1 * trtp * sex / cmh riskdiff(common column=2);
 run;
 ```
@@ -145,10 +145,10 @@ For more details on this topic, see the section on analysis of [stratified propo
 You may think by running the following code, that you would be creating a common risk difference using the stratified Miettinen-Nurminen (MN) method. However, the `CL=MN` option only implements the MN method for the per-stratum estimates, **not** the common RD estimate.
 
 ``` sas
-# Specifying the Miettinen-Nurminen (score) method for per-stratum estimates; 
-proc freq data = adcibc (where=(trtpn ne 54 and agegr1 ne ">80")); 
-    tables  agegr1 * trtp *  sex / cmh riskdiff(common CL=MN); 
-run; 
+# Specifying the Miettinen-Nurminen (score) method for per-stratum estimates;
+proc freq data = adcibc (where=(trtpn ne 54 and agegr1 ne ">80"));
+    tables  agegr1 * trtp *  sex / cmh riskdiff(common CL=MN);
+run;
 ```
 
 The output contains the risk difference CIs calculated for each stratum separately, and then a common risk difference using the 'summary score estimate' which combines the per-stratum CIs, and another CI using the Mantel-Haenszel method with a Sato variance estimate as shown below. Neither of these are stratified intervals, and they both have the potential to contradict the result of the CMH test. See the [SAS Procedures Guide](https://support.sas.com/documentation/cdl/en/procstat/67528/HTML/default/viewer.htm#procstat_freq_details63.htm) for more detail.
@@ -164,9 +164,9 @@ knitr::include_graphics("../images/cmh/saspage_output3c.png")
 
 ``` sas
 # Specifying the stratified Miettinen-Nurminen (score) method in SAS Viya;
-proc freq data = adcibc (where=(trtpn ne 54 and agegr1 ne ">80")); 
-    tables  agegr1 * trtp *  sex / cmh commonriskdiff(CL=MN); 
-run; 
+proc freq data = adcibc (where=(trtpn ne 54 and agegr1 ne ">80"));
+    tables  agegr1 * trtp *  sex / cmh commonriskdiff(CL=MN);
+run;
 ```
 
 # References

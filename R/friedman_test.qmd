@@ -1,6 +1,6 @@
 ---
-title: "Friedman Test Analysis"
-date: "2025-04-09"
+title: Friedman Test Analysis
+date: 2025-04-09
 ---
 
 ## Friedman Test Analysis
@@ -28,7 +28,7 @@ library(rstatix)
 
 H₀ (Null Hypothesis): There are no significant differences in weight outcomes between the three diets
 
-H₁ (Alternative Hypothesis): There are significant differences in weight outcomes between at least two diets 
+H₁ (Alternative Hypothesis): There are significant differences in weight outcomes between at least two diets
 
 ```{r}
 #| label: create-data
@@ -50,7 +50,7 @@ data <- tibble(
 
 ### Base R `stats`
 
-To run a Friedman's test in R you can use the `stats` package. This will return the chi-squared test statistic and p-value. 
+To run a Friedman's test in R you can use the `stats` package. This will return the chi-squared test statistic and p-value.
 ```{r}
 #| label: friedman-test
 
@@ -62,7 +62,7 @@ friedman_test |>
 
 ### `rstatix`
 
-Alternatively, you can use the `rstatix` package. While these packages give the same results, the `rstatix` results come as a tibble we can easily use. 
+Alternatively, you can use the `rstatix` package. While these packages give the same results, the `rstatix` results come as a tibble we can easily use.
 ```{r}
 test <- data |>
   rstatix::friedman_test(weight ~ diet | subjid)
@@ -90,30 +90,30 @@ ggplot(data, aes(x = diet, y = weight, fill = diet)) +
 
 Based on the analysis:
 
-1.  **Statistical Test Results:**
+1. **Statistical Test Results:**
 
--   The Friedman test yielded a p-value of `r friedman_test$p.value`
+- The Friedman test yielded a p-value of `r friedman_test$p.value`
 
 \[If p \< 0.05, we reject the null hypothesis
 
 If p \> 0.05, we fail to reject the null hypothesis\]
 
-2.  **Visual Analysis:**
+2. **Visual Analysis:**
 
--   From the boxplot, Diet B shows the highest median weight
+- From the boxplot, Diet B shows the highest median weight
 
--   Diet B also appears to have the highest overall weight distribution
+- Diet B also appears to have the highest overall weight distribution
 
--   Diet A and Diet C show similar distributions but lower than Diet B
+- Diet A and Diet C show similar distributions but lower than Diet B
 
 
-3.  **Interpretation:**
+3. **Interpretation:**
 
--   If the goal is weight gain: Diet B appears most effective
+- If the goal is weight gain: Diet B appears most effective
 
--   If the goal is weight maintenance: Diet A or C might be more suitable
+- If the goal is weight maintenance: Diet A or C might be more suitable
 
--   However, individual responses vary, as shown by the overlapping distributions
+- However, individual responses vary, as shown by the overlapping distributions
 
 ## Reference
 

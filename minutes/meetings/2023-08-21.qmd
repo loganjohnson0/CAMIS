@@ -1,10 +1,10 @@
 ---
-title: "FDA quartely meeting, FDA CSS, SDEs, website & conference plans"
+title: FDA quartely meeting, FDA CSS, SDEs, website & conference plans
 date: 2023-08-21
 categories:
   - "2023"
 output:
-  html_document: 
+  html_document:
     toc: true
     toc_float: false
     toc_level: 5
@@ -46,23 +46,23 @@ knitr::kable(
         We will add a Standard agenda item lead by the "Content curation lead" to go through issues, & assign to people / close down issues/ discussions.\
         If you would like to volunteer please let Lyn / Christina know.
 
--   How can we encourage creation of more content?
+- How can we encourage creation of more content?
 
 <!-- -->
 
--   What areas are key for us to focus on
+- What areas are key for us to focus on
 
--   MMRM update
+- MMRM update
 
--   github training plan (R/Pharma workshop & PSI training course)
+- github training plan (R/Pharma workshop & PSI training course)
 
 **Upcoming conference planning**.
 
--   RSS 7^th^ Sept: Lyn presentation
+- RSS 7^th^ Sept: Lyn presentation
 
 <!-- -->
 
--   POSIT Conf: Lyn to reach out to Juliane / Doug to ask to include slide for CAMIS
+- POSIT Conf: Lyn to reach out to Juliane / Doug to ask to include slide for CAMIS
 
 -   PHUSE SDE New York: Oct 16^th^ :  Aiming
 
@@ -94,7 +94,7 @@ RE: Workshop - **FDA CSS event (5-7 June):** could run a comparison of SAS vs R 
 
 **Website** Christina/ All
 
--   Thank you ALL!! Much content has been recenly pushed to the website.
+- Thank you ALL!! Much content has been recenly pushed to the website.
 
 -   New Role needed for a "Content curation lead"
 
@@ -107,13 +107,13 @@ RE: Workshop - **FDA CSS event (5-7 June):** could run a comparison of SAS vs R 
 
         Chi suggested that Christina check out projects to see if that would help to monitor whose doing what - may not work if can only be accessed by those already with granted access as we want anyone to be able to assign themselves. ACTION Christina to: Change the readme to say how to assign yourselves to content tasks.
 
--   How can we encourage creation of more content? / What areas are key for us to focus on
+- How can we encourage creation of more content? / What areas are key for us to focus on
 
-    -   Great increase in content pre-meeting so Ok to grow organically for now.
+    - Great increase in content pre-meeting so Ok to grow organically for now.
 
-    -   MMRM update : Christina to add link to MMRM website to cross reference.
+    - MMRM update : Christina to add link to MMRM website to cross reference.
 
--   github training plan (R/Pharma workshop - free to attend in end October & PSI training course - series of session each week for x weeks, & PSI Conference Amsterdam - workshop 1.5 hrs.)
+- github training plan (R/Pharma workshop - free to attend in end October & PSI training course - series of session each week for x weeks, & PSI Conference Amsterdam - workshop 1.5 hrs.)
 
 **PHUSE FDA CSS Poster acceptance (sept 20th) & white paper planning/ CAMIS ONCO:** Soma Sekhar
 
@@ -127,14 +127,14 @@ Lyn asked if there is demand for packages to be written that do standard stats a
 
 **Upcoming conference planning**.
 
--   RSS 7^th^ Sept: Lyn presentation
+- RSS 7^th^ Sept: Lyn presentation
 
 <!-- -->
 
--   POSIT Conf: Lyn to reach out to Juliane / Doug to ask to include slide for CAMIS
+- POSIT Conf: Lyn to reach out to Juliane / Doug to ask to include slide for CAMIS
 
 -   PHUSE SDE New York: Oct 16^th^ :  Aiming
 
--   R/Pharma - Christina submitted presentation
+- R/Pharma - Christina submitted presentation
 
 **AOQ/AOB - None.**

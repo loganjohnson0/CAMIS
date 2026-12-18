@@ -1,5 +1,5 @@
 ---
-title: "SAS Jonckheere-Terpstra Test"
+title: SAS Jonckheere-Terpstra Test
 ---
 
 ## Background
@@ -13,8 +13,8 @@ The JT test is particularly well-suited for dose-response or trend analysis with
 To request Jonckheere-Terpstra test, specify the **JT** option in the Table statement like below:
 
 ``` sas
-proc freq; 
-    table Var1 * Var2 / JT; 
+proc freq;
+    table Var1 * Var2 / JT;
 Quit;
 ```
 
@@ -61,8 +61,8 @@ run;
 The code performs a frequency analysis on the 'ICU_Stay' dataset, examining the relationship between 'ICU' and 'Stay' variables. It applies the Jonckheere-Terpstra test using JT option to identify trends in the ordered categorical 'Stay' variable. The output is streamlined by omitting percentages and totals for columns and rows with the 'nopercent nocol norow' options, emphasizing the Jonckheere-Terpstra test outcomes.
 
 ``` sas
-proc freq data=ICU_Stay; 
-    table ICU * Stay / JT nopercent nocol norow; 
+proc freq data=ICU_Stay;
+    table ICU * Stay / JT nopercent nocol norow;
 run;
 ```
 
@@ -113,9 +113,9 @@ run;
 The code is performing a Jonckheere-Terpstra trend test on a continuous 'response' variable, categorized by a 'group' variable, using the 'proc freq' procedure. The analysis is applied to the dataset named 'contin'. The result is presented with a title "Jonckheere-Terpstra Trend Test for Continuous Data", indicating the specific nature of the test being conducted. The 'JT' option is used to specify the Jonckheere-Terpstra test.
 
 ``` sas
-proc freq data=contin; 
-    tables group * response/JT; 
-    title "Jonckheere-Terpstra Trend Test for Continuous Data"; 
+proc freq data=contin;
+    tables group * response/JT;
+    title "Jonckheere-Terpstra Trend Test for Continuous Data";
 run;
 ```
 

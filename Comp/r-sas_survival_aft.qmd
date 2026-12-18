@@ -1,5 +1,5 @@
 ---
-title: "Accelerated Failure Time (AFT) - R vs. SAS"
+title: Accelerated Failure Time (AFT) - R vs. SAS
 ---
 
 # Introduction
@@ -68,8 +68,8 @@ Similar results are obtained between R and SAS. SAS reports the scale parameter 
 
 ```{r}
 #Transform variables RX (treatment group1) and RESID_DS (residual disease present) #to factor.
-ovarian$rx<-factor(ovarian$rx, levels=c('2', '1')) 
-ovarian$resid_ds<-factor(ovarian$resid.ds, levels=c('2', '1')) 
+ovarian$rx<-factor(ovarian$rx, levels=c('2', '1'))
+ovarian$resid_ds<-factor(ovarian$resid.ds, levels=c('2', '1'))
 
 # Fit an AFT model using Weibull distribution
 model_aft <- survival::survreg(
@@ -110,20 +110,20 @@ pred_wei$pred <- stats::predict(model_aft,
  set lung;
  if ph_ecog NE 'NA' then ph_ecogn=input(ph_ecog, 1.);
 run;
- 
+
  *------ Run the model, using estimate to compute the AF ---------;
 proc lifereg data=ovarian;
   class rx resid_ds;
   model futime*fustat(0)=age resid_ds rx/dist=weibull ;
-  
+
   estimate  'age'  					          age 1    /exp cl;
   estimate  'resid_ds (2 vs 1)'  resid_ds 1 -1 /exp cl;
   estimate  'rx (2 vs 1)'              rx 1 -1 /exp cl;
-  
+
   ods output ParameterEstimates=Est_wei Estimates = af_wei;
-  output out=pred_weibull_SAS predicted=pred; 
+  output out=pred_weibull_SAS predicted=pred;
  run;
- 
+
 *----Print estimates---------------------------------------------;
 proc print data= Estimates_wei  noobs;
   where df > 0;
@@ -155,9 +155,9 @@ knitr::include_graphics("../images/survival_aft/r_vs_sas_picture_2.png")
 
 ``` sas
  *---Predicted time, R vs SAS Comparison ---------;
- proc compare base=pred_wei_R(drop=rx resid_ds) 
-      compare=pred_wei_SAS(drop=_prob_ rx resid_ds) criterion=0.00001 ; 
-      title 'Predicted time - Weibull - R vs SAS comparison'; 
+ proc compare base=pred_wei_R(drop=rx resid_ds)
+      compare=pred_wei_SAS(drop=_prob_ rx resid_ds) criterion=0.00001 ;
+      title 'Predicted time - Weibull - R vs SAS comparison';
 run;
 ```
 
@@ -179,7 +179,7 @@ In R, the syntax is similar to the previous example, with the distribution speci
 
 ```{r}
 # Transform sex to factor, and reverse the order of the levels}
-lung$sex<-factor(lung$sex, levels=c('2', '1')) 
+lung$sex<-factor(lung$sex, levels=c('2', '1'))
 
 # Fit an AFT model using lognormal distribution
 model_aft <- survival::survreg(
@@ -226,15 +226,15 @@ run;
  proc lifereg data=lung1;
   class sex;
   model time*status(1)=age sex ph_ecogN/dist=lnormal;
-  
+
   estimate  'age'  		     age 1    /exp cl;
   estimate  'sex'           sex  1 -1 /exp cl;
   estimate  'ph_ecogN' ph_ecogN 1 -1 /exp cl;
-  
+
   ods output ParameterEstimates=Est_lnorm Estimates = af_lnorm;
-  output out=pred_lnormal_SAS predicted=pred; 
+  output out=pred_lnormal_SAS predicted=pred;
  run;
- 
+
 *----Print estimates---------------------------------------------;
 proc print data= Est_lnorm  noobs;
   where df > 0;
@@ -290,7 +290,7 @@ In this example, the same `lung` dataset as in the log-normal model is used. The
 
 ```{R}
 # Transform sex to factor, and reverse the order of the levels}
-lung$sex<-factor(lung$sex, levels=c('2', '1')) 
+lung$sex<-factor(lung$sex, levels=c('2', '1'))
 
 # Fit an AFT model using lognormal distribution
 model_aft <- survival::survreg(
@@ -335,15 +335,15 @@ run;
  proc lifereg data=lung1;
   class sex;
   model time*status(1)=age sex ph_ecogN/dist=llogistic;
-  
+
   estimate  'age'  		     age 1    /exp cl;
   estimate  'sex'           sex  1 -1 /exp cl;
   estimate  ' ph_ecogN' ph_ecogN 1 -1 /exp cl;
-  
+
   ods output ParameterEstimates=Est_llog Estimates = af_llog;
-  output out=pred_llog_SAS predicted=pred; 
+  output out=pred_llog_SAS predicted=pred;
  run;
- 
+
 *----Print estimates---------------------------------------------;
 proc print data= Est_llog  noobs;
   where df > 0;
@@ -357,7 +357,7 @@ proc print data= af_llog  noobs;
   title 'AF - Log-Logistic';
   format  expestimate  lowerexp upperexp 8.5;
 run;
- 
+
 
 ```
 

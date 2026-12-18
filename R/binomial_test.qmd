@@ -1,14 +1,14 @@
 ---
-title: "Binomial Test"
+title: Binomial Test
 ---
 
 The statistical test used to determine whether the proportion in a binary outcome experiment is equal to a specific value. It is appropriate when we have a small sample size and want to test the success probability $p$ against a hypothesized value $p_0$.
 
 # Coin flips dataset.
 
--   We will use coin flips dataset generated from SAS simulation to carry out four binomial tests (Exact test, Wald test, Mid-p adjusted test and Wilson score test). This is to ensure that the proportion value obtained from coin flips dataset is similar for both software rather than simulating in both instances, which leads to different proportion value.
+- We will use coin flips dataset generated from SAS simulation to carry out four binomial tests (Exact test, Wald test, Mid-p adjusted test and Wilson score test). This is to ensure that the proportion value obtained from coin flips dataset is similar for both software rather than simulating in both instances, which leads to different proportion value.
 
--   We will use the various functions for each test to investigate if the proportion of heads is significantly different from 0.5. Therefore:
+- We will use the various functions for each test to investigate if the proportion of heads is significantly different from 0.5. Therefore:
 
 $H_0 : p = 0.5$
 

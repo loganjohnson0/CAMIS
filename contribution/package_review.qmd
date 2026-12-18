@@ -1,5 +1,5 @@
 ---
-title: "How to Choose an R Stats Package"
+title: How to Choose an R Stats Package
 ---
 
 When you want to implement statistical methodology in R and you don't already know the package that does the method, it can be difficult to figure out the "best" package. Sometimes when you google a method, the top result is the package with wording that matches closest to what you typed into google, rather than the package that is "best" for the method. You don't want to waste time looking deeply into a package only to find there is a more common and robust R package out there for the same method. So before you go down a rabbit hole on one package, it is worth checking a few packages. But, how do you "check" a package. This blog post will go through a worked example of comparing packages and a checklist of things to look at when comparing packages in the future.
@@ -8,25 +8,25 @@ When you want to implement statistical methodology in R and you don't already kn
 
 When looking at a package the first place to start is the CRAN index page. You can find this by googling CRAN and name of the package. From there you want to ask yourself the following questions:
 
--   Is this package being actively maintained?
+- Is this package being actively maintained?
 
--   Is the author known in the field?
+- Is the author known in the field?
 
-    -   Is there more than one author?
+    - Is there more than one author?
 
--   Does the package have adequate documentation?
+- Does the package have adequate documentation?
 
-    -   Are there references to external peer reviewed papers?
+    - Are there references to external peer reviewed papers?
 
-    -   Is there a website / vignettes?
+    - Is there a website / vignettes?
 
--   Is there a way to report bugs?
+- Is there a way to report bugs?
 
--   Can the packages handle different edge cases?
+- Can the packages handle different edge cases?
 
--   Does the package have a lot of dependencies / unusual dependencies?
+- Does the package have a lot of dependencies / unusual dependencies?
 
--   Look at community adoption?
+- Look at community adoption?
 
 Using this checklist can help you quickly and consistently get a sense of a package before spending time looking into the code directly. Let's see how this works in practice.
 
@@ -34,11 +34,11 @@ Using this checklist can help you quickly and consistently get a sense of a pack
 
 For this, we are going to look at the Wilcoxon Rank-Sum test and the associated Hodges-Lehmann confidence interval. After googling a bit, I found three different packages that do a Wilcoxon Rank-Sum p-value and Hodges-Lehmann CI:
 
-1.  `stats` (part of base R)
+1. `stats` (part of base R)
 
-2.  `pairwiseCI`
+2. `pairwiseCI`
 
-3.  `coin`
+3. `coin`
 
 Great! I might be kind of done, because I tend to favor base R stats functions, but as I start looking into this, I found the `stats` function can't handle ties if I want the exact methods. So I need to look into and compare the `pairwiseCI` and `coin` packages.
 

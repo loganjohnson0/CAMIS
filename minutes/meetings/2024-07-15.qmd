@@ -1,10 +1,10 @@
 ---
-title: "Repo Content Growth, Conferences 2024"
+title: Repo Content Growth, Conferences 2024
 date: 2024-07-15
 categories:
   - "2024"
 output:
-  html_document: 
+  html_document:
     toc: true
     toc_float: false
     toc_level: 5

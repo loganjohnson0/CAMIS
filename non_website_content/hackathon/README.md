@@ -2,7 +2,6 @@ This section contains information that may be useful for running a hackathon
 
 For example, for introduction to open source and using git a script could consist of:
 
-
 Who has used github before?
 Yes - then lets assigned you an issue now, and you can get started. Let us know if any questions
       Go through the issues and assign those who want to just get started.
@@ -20,7 +19,7 @@ or
    We add you to the project, then you can assign yourself to issues
    You can then create a branch from the main branch in R studio - do edits & push back.
    You can also edit directly in github and submit a pull request (PR)
-    
+
 Reminder re: Main branch, or your branch: Pull down before doing changes each time to minimize conflicts.
 Do edits & push back, then you have to go into R studio to complete the PR.
 

@@ -1,10 +1,10 @@
 ---
-title: "White Paper, Website, ONCO, Volunteers, Conferences"
+title: White Paper, Website, ONCO, Volunteers, Conferences
 date: 2023-03-13
 categories:
   - "2023"
 output:
-  html_document: 
+  html_document:
     toc: true
     toc_float: false
     toc_level: 5
@@ -96,4 +96,4 @@ We will also add a page which lists the conferences so we can collate and coordi
 | PHUSE EU Connect 2023 | ICC Birmingham, England | 5-8 November 2023 | Christina Fillmore? | | |
 | R in Pharma / `<br>`{=html} POSIT conf. | Virtual/ In person | Nov? | Christina Fillmore? | | |
 
-------------------------------------------------------------------------
+---

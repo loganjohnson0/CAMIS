@@ -1,5 +1,5 @@
 ---
-title: "Generalized Estimating Equations (GEE) methods"
+title: Generalized Estimating Equations (GEE) methods
 ---
 
 # Comparison of SAS vs R
@@ -55,9 +55,9 @@ SAS results were stored in a dataset and reformatted to align with R output in t
 
 ```sas
 proc genmod data=resp ;
-class trtp(ref="P") avisitn(ref='1') usubjid ;  
-model respord=trtp avisitn trtp*avisitn / dist=multinomial link=cumlogit ; 
-repeated subject=usubjid  /corr=ind;  
+class trtp(ref="P") avisitn(ref='1') usubjid ;
+model respord=trtp avisitn trtp*avisitn / dist=multinomial link=cumlogit ;
+repeated subject=usubjid  /corr=ind;
 lsmeans trtp*avisitn/cl exp ilink oddsratio diff;
 ods output   GEEEmpPEst=GEEEmpPEst_ord ;
 run;
@@ -101,9 +101,9 @@ summary(model)
 
 ```sas
 proc gee data=resp ;
-class trtp(ref="P") avisitn(ref='1') usubjid respnom(ref='Lung');  
-model respnom=trtp avisitn trtp*avisitn/ dist=multinomial link=glogit ; 
-repeated subject=usubjid  /corr=ind /*modelse*/;  
+class trtp(ref="P") avisitn(ref='1') usubjid respnom(ref='Lung');
+model respnom=trtp avisitn trtp*avisitn/ dist=multinomial link=glogit ;
+repeated subject=usubjid  /corr=ind /*modelse*/;
 lsmeans trtp*avisitn/cl exp ilink oddsratio diff;
 ods output   GEEEmpPEst=GEEEmpPEst_nom ;
 run;

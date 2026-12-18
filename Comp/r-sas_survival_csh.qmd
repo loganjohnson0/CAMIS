@@ -1,5 +1,5 @@
 ---
-title: "R vs SAS - Estimating and Testing Cause-Specific Hazard"
+title: R vs SAS - Estimating and Testing Cause-Specific Hazard
 ---
 
 # Comparison of R and SAS
@@ -20,15 +20,15 @@ Additional details for using `survival` in R are given [here](https://psiaims.gi
 
 R and SAS have different approach when it comes to estimating the hazard ratios for multiple events. Results for the hazard ratio estimates are the same between the two; what is different is the global hypothesis:
 
--   The global hypothesis per `coxph()` in this case is "There is no difference in the hazards of experiencing any of the events."
+- The global hypothesis per `coxph()` in this case is "There is no difference in the hazards of experiencing any of the events."
 
--   In `PROC PHREG`, one syntax allows the hazard ratio estimates to be generated for all events. However, there is no corresponding global hypothesis as in `coxph()` in R. In SAS, there are only individual global hypotheses, one for each event. In addition, currently, when this syntax is used in SAS, stratified analysis cannot be implemented.
+- In `PROC PHREG`, one syntax allows the hazard ratio estimates to be generated for all events. However, there is no corresponding global hypothesis as in `coxph()` in R. In SAS, there are only individual global hypotheses, one for each event. In addition, currently, when this syntax is used in SAS, stratified analysis cannot be implemented.
 
 ## Summary
 
--   Most of the functionality of `survival::coxph()` and `proc phreg` also apply to estimating cause-specific hazards in competing risks settings.
+- Most of the functionality of `survival::coxph()` and `proc phreg` also apply to estimating cause-specific hazards in competing risks settings.
 
--   Due to the different internal numerical estimation methods of R and SAS, results only match up to the 4th decimal places. However, overall consistency can be established between the two for estimating and testing cause-specific hazard ratio using Cox's PH model.
+- Due to the different internal numerical estimation methods of R and SAS, results only match up to the 4th decimal places. However, overall consistency can be established between the two for estimating and testing cause-specific hazard ratio using Cox's PH model.
 
 ::: {.callout-note collapse="true" title="Session Info"}
 ```{r}

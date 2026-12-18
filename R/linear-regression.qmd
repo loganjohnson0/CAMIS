@@ -1,5 +1,5 @@
 ---
-title: "Linear Regression"
+title: Linear Regression
 ---
 
 ## Introduction
@@ -8,14 +8,14 @@ Simple linear regression is a statistical method used to model the relationship 
 
 **The following assumptions must hold when building a linear regression model.**
 
-1.  The dependent variable must be continuous.
+1. The dependent variable must be continuous.
 
-2.  The data you are modeling meets the "iid" criterion. That means the error terms, ε, are:
+2. The data you are modeling meets the "iid" criterion. That means the error terms, ε, are:
 
-    a.  independent from one another and
-    b.  identically distributed.
+    a. independent from one another and
+    b. identically distributed.
 
-3.  The error term is normally distributed with a mean of zero.
+3. The error term is normally distributed with a mean of zero.
 
 To demonstrate the use of linear regression we examine a dataset that illustrates the relationship between Height and Weight in a group of 237 teen-aged boys and girls. The dataset is available [here](https://github.com/PSIAIMS/CAMIS/blob/3dca6398dca4f242eb0f0c316d7499eaba8adb13/data/htwt.csvhttps://github.com/PSIAIMS/CAMIS/blob/3dca6398dca4f242eb0f0c316d7499eaba8adb13/data/htwt.csv) and is imported to the workspace.
 

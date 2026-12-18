@@ -1,5 +1,5 @@
 ---
-title: "Group sequential design in East"
+title: Group sequential design in East
 ---
 
 ```{r}

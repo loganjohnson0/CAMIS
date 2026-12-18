@@ -51,13 +51,13 @@ set.seed(12345)
 
 The concept of delta adjustment and tipping point analysis builds on the framework of reference-based multiple imputation (rbmi) as seen on its respective [CAMIS webpage](../R/rbmi_continuous_joint.html). The use of the `rbmi` package in R ([Gower-Page et al. 2022](https://joss.theoj.org/papers/10.21105/joss.04251)) for the following standard and reference-based multiple imputation approaches are introduced there:
 
--   Missing At Random (MAR)
+- Missing At Random (MAR)
 
--   Jump to Reference (JR)
+- Jump to Reference (JR)
 
--   Copy Reference (CR)
+- Copy Reference (CR)
 
--   Copy Increment from Reference (CIR)
+- Copy Increment from Reference (CIR)
 
 Please make sure to familiarize yourself with these functionalities of the `rbmi` package before checking this tutorial. The outline of this page generally follows the [rbmi advanced functionality vignette](https://cran.r-project.org/web/packages/rbmi/vignettes/advanced.html#sensitivity-analyses-delta-adjustments-and-tipping-point-analyses).
 
@@ -460,9 +460,9 @@ Now, let's apply this function to the antidepressant data as follows:
 workers <- parallelly::availableCores(omit = 1)
 future::plan(multisession, workers = workers)
 
-MAR_tipp_df1 <- delta_df1 |> 
+MAR_tipp_df1 <- delta_df1 |>
   furrr::future_pmap(perform_tipp_analysis) |>
-  purrr::reduce(bind_rows) 
+  purrr::reduce(bind_rows)
 
 MAR_tipp_df1 <- dplyr::bind_cols(delta_df1, MAR_tipp_df1)
 ```
@@ -573,9 +573,9 @@ delta_df2 <- expand.grid(
 
 MAR_tipp_df2 <- delta_df2 |>
   furrr::future_pmap(perform_tipp_analysis) |>
-  purrr::reduce(bind_rows) 
+  purrr::reduce(bind_rows)
 
-# Adding back the delta's used for reference 
+# Adding back the delta's used for reference
 MAR_tipp_df2 <- dplyr::bind_cols(delta_df2, MAR_tipp_df2) |>
   mutate(
     pval = cut(
@@ -590,7 +590,7 @@ MAR_tipp_df2 <- dplyr::bind_cols(delta_df2, MAR_tipp_df2) |>
         ">= 0.20"
       )
     )
-  ) 
+  )
 ```
 
 We can visualize the result of this tipping point analysis using a heatmap. Here, the **(0,0)** point corresponds to the original result without any delta adjustment (p \~ 0.0125).
@@ -652,8 +652,8 @@ So far, we have only considered simple delta adjustments that add the same value
 
 To facilitate the creation of such flexible delta adjustments, the `delta_template()` function has two additional arguments `delta` and `dlag`:
 
--   `delta`: specifies the default amount of delta that should be applied to each post-ICE visit (default is NULL)
--   `dlag`: specifies the scaling coefficient to be applied based upon the visits proximity to the first visit affected by the ICE (default is NULL)
+- `delta`: specifies the default amount of delta that should be applied to each post-ICE visit (default is NULL)
+- `dlag`: specifies the scaling coefficient to be applied based upon the visits proximity to the first visit affected by the ICE (default is NULL)
 
 The usage of the `delta` and `dlag` arguments is best illustrated with a few examples from the [rbmi advanced functionality vignette](https://cran.r-project.org/web/packages/rbmi/vignettes/advanced.html#sensitivity-analyses-delta-adjustments-and-tipping-point-analyses).
 

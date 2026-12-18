@@ -1,5 +1,5 @@
 ---
-title: "Poisson and Negative Binomial Regression in SAS"
+title: Poisson and Negative Binomial Regression in SAS
 date: last-modified
 date-format: D MMMM, YYYY
 ---
@@ -13,7 +13,7 @@ The most commonly used models for count data in clinical trials include:
 - Poisson regression: assumes the response variable Y has a Poisson distribution, which is linked using the logarithm with explanatory variables x.
 
 $$
-\text{log}(E(Y|x))= \beta_0 + \beta' x, \; i = 1,\ldots,n 
+\text{log}(E(Y|x))= \beta_0 + \beta' x, \; i = 1,\ldots,n
 $$
 
 - Quasi-Poisson regression: Poisson model that allows overdispersion, i.e. dispersion parameter is not fixed at one.
@@ -40,11 +40,11 @@ You can use exponential of the maximum likelihood parameter estimate (for treat 
 
 ``` sas
 ods output ParameterEstimates=ORs lsmeans=lsm;
-proc genmod data=polyps;       
-    class treat (ref="placebo");    
+proc genmod data=polyps;
+    class treat (ref="placebo");
     model  number = treat age  /  dist=poisson;
     lsmeans treat/ cl OM;
-run; 
+run;
 ods output close;
 
 # read in ORs and back transform the estimates (lsm can be done same way)
@@ -82,8 +82,8 @@ Model parameterization is very similar to poisson
 
 ``` sas
 ods output ParameterEstimates=ORs lsmeans=lsm;
-proc genmod data=polyps; 
-    class treat (ref="placebo"); 
+proc genmod data=polyps;
+    class treat (ref="placebo");
     model  number = treat age  /  dist=negbin link=log;
     lsmeans treat/ cl OM;
 run;

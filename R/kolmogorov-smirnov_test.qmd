@@ -10,7 +10,7 @@ The Kolmogorov-Smirnov test is mostly used for two purposes:
 
 1.  **One-sample K-S test**: To compare the sample distribution to a known reference distribution.
 
-2.  **Two-sample K-S test**: To compare the two independent samples' distributions.
+2. **Two-sample K-S test**: To compare the two independent samples' distributions.
 
 The K-S test is formulated on the basis of the maximum difference between the observed and expected cumulative distribution functions (CDFs). The test is non-parametric, as it does not assume any specific distribution for the sample data. This makes it especially helpful in testing the goodness-of-fit for continuous distributions.
 

@@ -1,7 +1,9 @@
 ---
-title: "Confidence Intervals - comparing proportions in stratified designs in SAS"
+title: >-
+  Confidence Intervals - comparing proportions in stratified designs in
+  SAS
 bibliography: references.bib
-csl: nature.csl 
+csl: nature.csl
 ---
 
 # Introduction
@@ -32,18 +34,18 @@ proc import datafile = 'data/adcibc.csv'
 run;
 
 data adcibc2 (keep=agegr1 trt resp) ;
-    set adcibc;     
+    set adcibc;
     if aval gt 4 then resp="Yes";
-    else resp="No";     
+    else resp="No";
     if trtp="Placebo" then trt="PBO";
-    else trt="Act"; 
+    else trt="Act";
 run;
- 
+
 * Sort to ensure that the outcome of interest ("Yes" in this example) is first;
 * when using default COLUMN=1 option in the TABLES statement;
-proc sort data=adcibc2; 
-by agegr1 trt descending resp; 
-run;  
+proc sort data=adcibc2;
+by agegr1 trt descending resp;
+run;
 ```
 
 # Online SAS macros
@@ -95,10 +97,10 @@ data DS1(keep = agegr1 e1 e0 n1 n0);
 run;
 
 /******
-NOTE that in the macro call: 
-SKEW = FALSE option, omits the skewness correction to give the Miettinen-Nurminen method. 
+NOTE that in the macro call:
+SKEW = FALSE option, omits the skewness correction to give the Miettinen-Nurminen method.
 WEIGHT = 4 option for MN weights was added in v0.3.0 (Dec 2026) and is now the default setting for all contrasts;
-WEIGHT = 1 option uses MH weights, 
+WEIGHT = 1 option uses MH weights,
 *******/
 %SCORECI(DS = DS1,
          CONTRAST = RD,
@@ -128,7 +130,7 @@ There are occasional numerical differences between the results from the two macr
 
 The corresponding results from the `%scoreci` using the code below are `(-0.324, 0.190)` and `(-0.190, 0.324)`.
 
-```         
+```
 DATA DS1;
 INPUT STRATUM E1 N1 E0 N0;
 CARDS;
@@ -155,9 +157,9 @@ The stratified MN CI may be obtained in the SAS Viya platform, but only for the 
 ``` sas
 *** Specifying the stratified Miettinen-Nurminen (score) method in SAS Viya;
 *** Input dataset structured as 1 row per subject (unless using a WEIGHT statement);
-proc freq data = adcibc2; 
-    tables  agegr1 * trt * resp / cmh commonriskdiff(CL=MN); 
-run; 
+proc freq data = adcibc2;
+    tables  agegr1 * trt * resp / cmh commonriskdiff(CL=MN);
+run;
 ```
 
 *\[Output screenshot needed - but don't have SAS Viya access\]*
@@ -169,8 +171,8 @@ run;
 As mentioned, `PROC FREQ` in Base SAS (up to v9.4) does not produce a stratified MN confidence interval. You may think that such an interval can be obtained using the following code. However, the `CL=MN` sub-option only implements the MN method for the per-stratum estimates, not the common RD estimate. See [SAS](https://support.sas.com/documentation/cdl/en/procstat/67528/HTML/default/viewer.htm#procstat_freq_details63.htm) for more detail of SAS's calculations.
 
 ``` sas
-proc freq data = adcibc2;   
-  tables agegr1 * trt * resp / cmh riskdiff(common CL=MN column=2) 
+proc freq data = adcibc2;
+  tables agegr1 * trt * resp / cmh riskdiff(common CL=MN column=2)
 run;
 ```
 
@@ -197,8 +199,8 @@ See [SAS Help](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/statug/sta
 
 
 ``` sas
-proc freq data = adcibc2;   
-  tables  agegr1 * trt * resp / cmh commonriskdiff(CL=newcombe column=2); 
+proc freq data = adcibc2;
+  tables  agegr1 * trt * resp / cmh commonriskdiff(CL=newcombe column=2);
 run;
 ```
 

@@ -1,5 +1,5 @@
 ---
-title: "PS matching with R"
+title: PS matching with R
 code-annotations: hover
 ---
 
@@ -15,10 +15,10 @@ This article is based on the [vignette](https://cran.r-project.org/web/packages/
 
 A matching analysis has a few steps:
 
-1.  planning
-2.  matching
-3.  assess quality of matches
-4.  estimate treatment effect and uncertainty
+1. planning
+2. matching
+3. assess quality of matches
+4. estimate treatment effect and uncertainty
 
 In the following example, we will go through a data analysis that covers these steps.
 
@@ -69,8 +69,8 @@ m0 <- matchit(
 summary(m0)
 ```
 
-1.  No matching is performed
-2.  `glm` for generalized linear model - logistic regression
+1. No matching is performed
+2. `glm` for generalized linear model - logistic regression
 
 When checking the results, **standardized mean difference, variance ratios, eCDF** are important measures. SMD and eCDF should be close to zero, while variance ratios should be close to 1.
 
@@ -146,8 +146,8 @@ fit <- lm(
 summary(fit)
 ```
 
-1.  use the matched data
-2.  add weights. this is a column in `m.data`
+1. use the matched data
+2. add weights. this is a column in `m.data`
 
 In the end, you can also compare it with the model without matching (`lm`).
 

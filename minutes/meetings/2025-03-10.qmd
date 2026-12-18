@@ -1,10 +1,10 @@
 ---
-title: "GDPR for PHUSE WGs & Latest repo updates"
+title: GDPR for PHUSE WGs & Latest repo updates
 date: 2025-03-10
 categories:
   - "2025"
 output:
-  html_document: 
+  html_document:
     toc: true
     toc_float: false
     toc_level: 5
@@ -28,9 +28,9 @@ knitr::kable(
 
 # Agenda & Minutes
 
--   Blog Update (Molly / Vikash)
+- Blog Update (Molly / Vikash)
 
-    -   Yannick's Tobit regression blog was sent to PSI enews, PHUSE & will be on the CAMIS blog page shortly.
+    - Yannick's Tobit regression blog was sent to PSI enews, PHUSE & will be on the CAMIS blog page shortly.
 
 -   Content updates in the last month ! (Christina / Lyn / Yannick)
 
@@ -56,16 +56,16 @@ knitr::kable(
 
     -   Sample size for Bioequivalence (Andrey Ogurtsov) - TOST sample size added.
 
--   RE: the Table of contents, feel free to suggest changes for the required categories vs content.
+- RE: the Table of contents, feel free to suggest changes for the required categories vs content.
 
--   NOTE: that we still have some pages, which could be classed as quick wins which are simple to create like SAS page for poisson/negative binomial. If you want to volunteer for anything add and issue or check for existing [issues](https://github.com/PSIAIMS/CAMIS/issues) and assign yourself (or add comment that you are working on it.)
+- NOTE: that we still have some pages, which could be classed as quick wins which are simple to create like SAS page for poisson/negative binomial. If you want to volunteer for anything add and issue or check for existing [issues](https://github.com/PSIAIMS/CAMIS/issues) and assign yourself (or add comment that you are working on it.)
 
--   Repo Tech
+- Repo Tech
 
-    -   Some complex methods may slow repo creation down.. Ok for now.\
-        Could update the running so only re-runs if code changes or only re-run if any of the packages change that the code uses. (if that's possible).
+    - Some complex methods may slow repo creation down.. Ok for now.\
+      Could update the running so only re-runs if code changes or only re-run if any of the packages change that the code uses. (if that's possible).
 
-    -   Is it useful, to use Riskmetric to assess quality of package? Possibly not, because riskmetric doesn't handle stats packages very well. something like survival can appear 'risky' but it's just because it was developed so long ago & hasn't been updated because it doesn't need to be updated ! Maybe add page on CAMIS talking about risk assessment of stats packages - how to assess trustworthyness.
+    - Is it useful, to use Riskmetric to assess quality of package? Possibly not, because riskmetric doesn't handle stats packages very well. something like survival can appear 'risky' but it's just because it was developed so long ago & hasn't been updated because it doesn't need to be updated ! Maybe add page on CAMIS talking about risk assessment of stats packages - how to assess trustworthyness.
 
 -   GDPR for PHUSE WGs - **FORM IS BY CLICKING ON WORD FORM IN THE EMAIL.**
 
@@ -77,4 +77,4 @@ knitr::kable(
 
     If you have any questions or feedback on the form, please contact the office at [workinggroups\@phuse.global](mailto:workinggroups@phuse.global "mailto:workinggroups@phuse.global"). Thank you for your attention to this matter and we very much look forward to your continued support in the future.
 
--   AOB
+- AOB

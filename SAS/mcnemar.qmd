@@ -1,5 +1,5 @@
 ---
-title: "McNemar's test in SAS"
+title: McNemar's test in SAS
 ---
 
 ### Performing McNemar's test in SAS

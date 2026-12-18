@@ -1,5 +1,5 @@
 ---
-title: "Testing approaches under non-proportional hazards using R"
+title: Testing approaches under non-proportional hazards using R
 ---
 
 ```{r}
@@ -20,11 +20,11 @@ library(nphRCT)
 
 In clinical studies with time-to-event outcomes, it is commonly assumed that the hazard functions of two groups are proportional. The standard log-rank test is widely used to test the equivalence of survival functions. It assumes no relationship between the censoring indicator and the forecast, such that dropouts or individuals who are not fully observed are perceived to be the same in risks (sensitivity to proportional risk); the events are also weighted equally regardless of time of occurrence ( early/ late). However, several scenarios can lead to non-proportional hazards (NPH). For example, a delayed treatment effect may be observed in the treatment arm, which can lead to a departure from proportionality of the survival curves. Log-rank test loses power under the non-proportional hazard assumption. Thus, there are many tests available in the literature that can handle such scenarios. Most commonly used tests are as follows:
 
--   Weighted log-rank test.
--   Restricted Mean Survival Time (RMST).
--   Milestone survival.
--   Max-Combo test.
--   Modestly Weighted log-rank test.
+- Weighted log-rank test.
+- Restricted Mean Survival Time (RMST).
+- Milestone survival.
+- Max-Combo test.
+- Modestly Weighted log-rank test.
 
 This particular document focuses mainly on the weighted log-rank test, Max-combo test and Modestly Weighted log-rank. Some of the functions include:
 
@@ -43,13 +43,13 @@ Data source: <https://stats.idre.ucla.edu/sas/seminars/sas-survival/>
 
 The data include 500 subjects from the Worcester Heart WHAS Study (WHAS500). This study examined several factors, such as age, gender and BMI, that may influence survival time after a heart WHAS. Follow-up time for all participants begins at the time of hospital admission after the WHAS and ends with death or loss to follow-up (censoring). The data in the WHAS500 are subject to right-censoring only. The variables used here are:
 
--   lenfol: length of follow-up, terminated either by death or censoring - time variable
+- lenfol: length of follow-up, terminated either by death or censoring - time variable
 
--   fstat: loss to followup = 0, death = 1 - censoring variable
+- fstat: loss to followup = 0, death = 1 - censoring variable
 
--   afb: atrial fibrillation, no = 0, 1 = yes - covariate
+- afb: atrial fibrillation, no = 0, 1 = yes - covariate
 
--   gender: males = 0, females = 1 - stratification factor
+- gender: males = 0, females = 1 - stratification factor
 
 ```{r}
 #| message: false
@@ -65,8 +65,8 @@ head(WHAS)
 
 Below is the Kaplan-Meier survival curve. Let:
 
--   $S_1(t)$: survival function for individuals with no atrial fibrillation(AFB=0)
--   $S_2(t)$: survival function for individuals with no atrial fibrillation(AFB=1)
+- $S_1(t)$: survival function for individuals with no atrial fibrillation(AFB=0)
+- $S_2(t)$: survival function for individuals with no atrial fibrillation(AFB=1)
 
 **Null hypothesis** $H_0$: $S_1(t) = S_2(t)\quad \text{for all } t$
 
@@ -75,18 +75,18 @@ Below is the Kaplan-Meier survival curve. Let:
 The p-value for the standard log-rank test is 0.00096. Since $0.00096< 0.05$, we reject the null hypothesis and conclude that there is statistically significant evidence that the survival distributions differ between the AFB groups over time. Individuals with no atrial fibrillation(AFB=0) have higher survival rates after a heart WHAS, compared to those with atrial fibrillation(AFB=1). Immediately after time 0, the curve for AFB=1 drops soon below the curve for AFB=0. This suggests that atrial fibrillation has a strong impact (early effect) on mortality after a heart WHAS.
 
 ```{r}
-library(survival) 
+library(survival)
 KM <- survfit(Surv(LENFOL, FSTAT)~AFB, data = WHAS)
-ggsurvplot(KM,                     
-   data = WHAS,            
-   risk.table = TRUE, pval = TRUE, 
+ggsurvplot(KM,
+   data = WHAS,
+   risk.table = TRUE, pval = TRUE,
    palette = c("red","forestgreen"),
-   conf.int = FALSE,         
-   xlim = c(0,2500),         
-   xlab = "Time in days",   
-   break.time.by = 500,     
-   ggtheme = theme_light(), 
- risk.table.y.text.col = T, 
+   conf.int = FALSE,
+   xlim = c(0,2500),
+   xlab = "Time in days",
+   break.time.by = 500,
+   ggtheme = theme_light(),
+ risk.table.y.text.col = T,
   risk.table.y.text = FALSE,
  risk.table.fontsize=2.5,
  surv.median.line = "hv"
@@ -436,31 +436,31 @@ This test is implemented using the function `wlrt()` from the `nphRCT` package. 
 
 ```{r}
 #Places weight on hazards in the middle of the study.
-(ppp <- nphRCT::wlrt(survival::Surv(LENFOL, FSTAT)~AFB,   
+(ppp <- nphRCT::wlrt(survival::Surv(LENFOL, FSTAT)~AFB,
   data = WHAS,method = "fh",rho = 0.5,gamma = 0.5 ))
 p<-2 * (1 - pnorm(abs(ppp$z), 0, 1))
 cat("chisquare:", round(ppp$z^2, 4), "  p-value:", round(p, 4), "\n")
 
 #Places weight on hazards in the middle of the study.
-(ppp <- nphRCT::wlrt(survival::Surv(LENFOL, FSTAT)~AFB,   
+(ppp <- nphRCT::wlrt(survival::Surv(LENFOL, FSTAT)~AFB,
   data = WHAS,method = "fh",rho = 1,gamma = 1 ))
 p<-2 * (1 - pnorm(abs(ppp$z), 0, 1))
 cat("chisquare:", round(ppp$z^2, 4), "  p-value:", round(p, 4), "\n")
 
 #Places weight on hazards at the end of the study.
-(ppp <- nphRCT::wlrt(survival::Surv(LENFOL, FSTAT)~AFB,   
+(ppp <- nphRCT::wlrt(survival::Surv(LENFOL, FSTAT)~AFB,
   data = WHAS,method = "fh",rho = 0,gamma = 1 ))
 p<-2 * (1 - pnorm(abs(ppp$z), 0, 1))
 cat("chisquare:", round(ppp$z^2, 4), "  p-value:", round(p, 4), "\n")
 
 #Places weight on hazards at the end of the study.
-(ppp <- nphRCT::wlrt(survival::Surv(LENFOL, FSTAT)~AFB,   
+(ppp <- nphRCT::wlrt(survival::Surv(LENFOL, FSTAT)~AFB,
   data = WHAS,method = "fh",rho = 0.5,gamma = 2 ))
 p<-2 * (1 - pnorm(abs(ppp$z), 0, 1))
 cat("chisquare:", round(ppp$z^2, 4), "  p-value:", round(p, 4), "\n")
 
 #Places weight on hazards at the beginning of the study.
-(ppp <- nphRCT::wlrt(survival::Surv(LENFOL, FSTAT)~AFB,   
+(ppp <- nphRCT::wlrt(survival::Surv(LENFOL, FSTAT)~AFB,
   data = WHAS,method = "fh",rho = 1,gamma = 0 ))
 p<-2 * (1 - pnorm(abs(ppp$z), 0, 1))
 cat("chisquare:", round(ppp$z^2, 4), "  p-value:", round(p, 4), "\n")

@@ -1,10 +1,10 @@
 ---
-title: "2025 Awards"
+title: 2025 Awards
 date: 2025-12-08
 categories:
   - "2025"
 output:
-  html_document: 
+  html_document:
     toc: true
     toc_float: false
     toc_level: 5

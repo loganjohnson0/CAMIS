@@ -1,5 +1,5 @@
 ---
-title: "MMRM in SAS"
+title: MMRM in SAS
 ---
 
 # Mixed Models
@@ -33,7 +33,7 @@ The following example fits an MMRM using an unstructured covariance matrix and t
 
 ``` sas
 proc mixed data=fev_data;
-         
+
 class ARMCD(ref='PBO') AVISIT RACE SEX USUBJID;
 
 model FEV1 = RACE SEX ARMCD ARMCD*AVISIT / ddfm=KR;
@@ -51,7 +51,7 @@ ods output lsmeans=lsm
            diffs=diff
            LSMEstimates=est;
 run;
-    
+
 ```
 
 ### CLASS Statement
@@ -147,7 +147,7 @@ ods output lsmeans=lsm
            LSMEstimates=est;
 ```
 
-The output datasets are: 
+The output datasets are:
 
 - `LSM`: Contains the least squares means.
 - `DIFF`: Contains the differences between least squares means.

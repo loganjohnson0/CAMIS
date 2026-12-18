@@ -1,5 +1,5 @@
 ---
-title: "Sample Size for Superiority Trials in SAS"
+title: Sample Size for Superiority Trials in SAS
 output: html_document
 date: last-modified
 date-format: D MMMM, YYYY
@@ -9,21 +9,21 @@ SAS has 2 procedures for doing Sample size. A basic summary is provided here bas
 
 PROC POWER is used for sample size calculations for tests such as:
 
--   t tests, equivalence tests, and confidence intervals for means,
+- t tests, equivalence tests, and confidence intervals for means,
 
--   tests, equivalence tests, and confidence intervals for binomial proportions,
+- tests, equivalence tests, and confidence intervals for binomial proportions,
 
--   multiple regression,
+- multiple regression,
 
--   tests of correlation and partial correlation,
+- tests of correlation and partial correlation,
 
--   one-way analysis of variance,
+- one-way analysis of variance,
 
--   rank tests for comparing two survival curves,
+- rank tests for comparing two survival curves,
 
--   logistic regression with binary response,
+- logistic regression with binary response,
 
--   Wilcoxon-Mann-Whitney (rank-sum) test (SAS, 2010).
+- Wilcoxon-Mann-Whitney (rank-sum) test (SAS, 2010).
 
 PROC GLMPOWER is used for sample size calculations for more complex linear models, and cover Type III tests and contrasts of fixed effects in univariate linear models with or without covariates. (SAS, 2011).
 
@@ -89,9 +89,9 @@ knitr::include_graphics("../images/sample_s_superiority/SAScrossovermeans.png")
 
 ### References
 
-1.  [Sample Size Calculation Using SAS®, R, and nQuery Software, 2020 Jenna Cody, Paper 4675-2020](https://support.sas.com/resources/papers/proceedings20/4675-2020.pdf)
-2.  PROC POWER SAS online help https://support.sas.com/documentation/cdl/en/statug/63347/HTML/default/viewer.htm#statug_power_sect010.htm
-3.  PROC GLMPOWER SAS online helphttps://support.sas.com/documentation/cdl/en/statug/63347/HTML/default/viewer.htm#statug_glmpower_a0000000154.htm
+1. [Sample Size Calculation Using SAS®, R, and nQuery Software, 2020 Jenna Cody, Paper 4675-2020](https://support.sas.com/resources/papers/proceedings20/4675-2020.pdf)
+2. PROC POWER SAS online help https://support.sas.com/documentation/cdl/en/statug/63347/HTML/default/viewer.htm#statug_power_sect010.htm
+3. PROC GLMPOWER SAS online helphttps://support.sas.com/documentation/cdl/en/statug/63347/HTML/default/viewer.htm#statug_glmpower_a0000000154.htm
 
 ### Version
 

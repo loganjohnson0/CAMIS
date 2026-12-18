@@ -1,5 +1,5 @@
 ---
-title: "Logistic Regression"
+title: Logistic Regression
 output: html_document
 ---
 
@@ -22,7 +22,7 @@ In binary logistic regression, there is a single binary dependent variable, code
 The logistic model models the log-odds of an event as a linear combination of one or more independent variables (explanatory variables). If we observed $(y_i, x_i),$ where $y_i$ is a Bernoulli variable and $x_i$ a vector of explanatory variables, the model for $\pi_i = P(y_i=1)$ is
 
 $$
-\text{logit}(\pi_i)= \log\left\{ \frac{\pi_i}{1-\pi_i}\right\} = \beta_0 + \beta x_i, i = 1,\ldots,n 
+\text{logit}(\pi_i)= \log\left\{ \frac{\pi_i}{1-\pi_i}\right\} = \beta_0 + \beta x_i, i = 1,\ldots,n
 $$
 
 The model is especially useful in case-control studies and leads to the effect of risk factors by odds ratios.
@@ -51,7 +51,7 @@ Let's further prepare our data for modelling by selecting the explanatory variab
 x_vars = ["age", "sex", "ph.ecog", "meal.cal"]
 y_var = "wt_grp"
 
-# drop rows with missing values 
+# drop rows with missing values
 lung2_complete = lung2.dropna(axis=0)
 
 #select variables
@@ -68,7 +68,7 @@ We will use the `sm.Logit()` method to fit our logistic regression model.
 x_sm = sm.add_constant(x)
 
 #fit model
-lr_sm = sm.Logit(y, x_sm).fit() 
+lr_sm = sm.Logit(y, x_sm).fit()
 print(lr_sm.summary())
 ```
 
@@ -97,11 +97,11 @@ Let's use our trained model to make a weight loss prediction about a new patient
 new_pt = pd.DataFrame({
     "age": [56],
     "sex": [2],
-    "ph.ecog": [1.00], 
+    "ph.ecog": [1.00],
     "meal.cal": [2500]
 })
 
-# Add intercept term to the new data; for a single row this should be 
+# Add intercept term to the new data; for a single row this should be
 # forced using the `add_constant` command
 new_pt_sm = sm.add_constant(new_pt, has_constant="add")
 print("Probability of weight loss using the statsmodels package:")

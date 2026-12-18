@@ -1,5 +1,5 @@
 ---
-title: "R vs SAS vs Python Linear Regression"
+title: R vs SAS vs Python Linear Regression
 ---
 
 # Summary of Linear Regression Comparison {.unnumbered}

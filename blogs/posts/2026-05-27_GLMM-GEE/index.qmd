@@ -1,5 +1,7 @@
 ---
-title: Generalised Linear Mixed Models (GLMM) and Generalised Estimating Equations (GEE)
+title: >-
+  Generalised Linear Mixed Models (GLMM) and Generalised Estimating
+  Equations (GEE)
 subtitle: A comparison of GLMM and GEE between R and SAS
 categories:
   - Correlated data analysis

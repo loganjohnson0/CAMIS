@@ -1,10 +1,10 @@
 ---
-title: "New Website Discussion"
+title: New Website Discussion
 date: 2023-01-23
 categories:
   - "2023"
 output:
-  html_document: 
+  html_document:
     toc: true
     toc_float: false
     toc_level: 5
@@ -55,15 +55,15 @@ Joe & Michael raised that the About tab which has information about the project 
 
 Items to be discussed further which may need to be included in the site:
 
-1.  update Methods: needs to make it more robust to future uploads - i.e. topics within linear models? (Sub categories) focus on methods, but how sort the methods for inclusion of all in future
+1. update Methods: needs to make it more robust to future uploads - i.e. topics within linear models? (Sub categories) focus on methods, but how sort the methods for inclusion of all in future
 
-2.  Rating the software discrepancies. I..e How severe the difference is?
+2. Rating the software discrepancies. I..e How severe the difference is?
 
-3.  Need to create a template for comparisons. Discuss if we would have a purpose/highlight of comparison/ summary/conclusions at the top first. Also if we put List of R packages this comparison uses (use Tags?) - Need to consider if package superseeded/ multiple packages whether they go in 1 document or multiple.
+3. Need to create a template for comparisons. Discuss if we would have a purpose/highlight of comparison/ summary/conclusions at the top first. Also if we put List of R packages this comparison uses (use Tags?) - Need to consider if package superseeded/ multiple packages whether they go in 1 document or multiple.
 
-4.  How to expand to sort by: therapeutic area relevance (would be good to link from methods to Oncology somehow
+4. How to expand to sort by: therapeutic area relevance (would be good to link from methods to Oncology somehow
 
-5.  What if a different package.., does same analysis... have to make it clear which package is being used & include multiple packages. It was agreed that as long as we are clear on what we have compared then Its ok to not be all inclusive. That can be added by other collaborators later. It was noted by Kyle that for survival (I.e. accelerated failure time packages), it may be hard to include all. The recommendation is to start with 1 and can expand further as it grows. We may have to re-think website design as it grows to accommodate. Hence why we want everything written in smaller parts to can easily manipulate going forward.
+5. What if a different package.., does same analysis... have to make it clear which package is being used & include multiple packages. It was agreed that as long as we are clear on what we have compared then Its ok to not be all inclusive. That can be added by other collaborators later. It was noted by Kyle that for survival (I.e. accelerated failure time packages), it may be hard to include all. The recommendation is to start with 1 and can expand further as it grows. We may have to re-think website design as it grows to accommodate. Hence why we want everything written in smaller parts to can easily manipulate going forward.
 
 ## Min-Hua provided an update on the white paper:
 

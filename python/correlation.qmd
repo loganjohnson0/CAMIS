@@ -1,5 +1,5 @@
 ---
-title: "Correlation Analysis in Python"
+title: Correlation Analysis in Python
 ---
 
 Correlation analyses measures the strength of the relationship between two variables. Correlation analyses can be used to test for associations in hypothesis testing. If the null hypothesis states there is correlation between the variables considered under the study. Then, the purpose is to investigate the possible association in the underlying variables.
@@ -35,19 +35,19 @@ A τ test is a non-parametric hypothesis test for statistical dependence based o
 ```{python}
 
 import pandas as pd
-from scipy.stats import kendalltau 
+from scipy.stats import kendalltau
 
 # Read the sample data
 df = pd.read_csv("../data/NCCTG_Lung_Cancer_Data_535_29.csv")
-  
+
 # Convert dataframe into series
 x=df['age']
 y = df['meal.cal']
 
 
-# Calculating Kendall Rank correlation 
-corr, _ = kendalltau(x, y) 
-print('Kendall Rank correlation: %.5f' % corr) 
+# Calculating Kendall Rank correlation
+corr, _ = kendalltau(x, y)
+print('Kendall Rank correlation: %.5f' % corr)
 
 ```
 
@@ -59,17 +59,17 @@ Spearman’s Rank Correlation is a statistical measure of the strength and direc
 
 import pandas as pd
 from scipy.stats import spearmanr
- 
+
 # Read the sample data
 df= pd.read_csv("../data/NCCTG_Lung_Cancer_Data_535_29.csv")
 
 # Convert dataframe into series
 x = df['age']
 y = df['meal.cal']
- 
+
 # calculate Spearman's correlation coefficient and p-value
 corr, pval = spearmanr(x, y)
- 
+
 # print the result
 print("Spearman's correlation coefficient:", corr)
 print("p-value:", pval)

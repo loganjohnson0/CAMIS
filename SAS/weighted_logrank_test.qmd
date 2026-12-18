@@ -1,5 +1,5 @@
 ---
-title: "Testing approaches under non-proportional hazards using SAS"
+title: Testing approaches under non-proportional hazards using SAS
 execute:
   engine: knitr
   eval: false
@@ -74,9 +74,9 @@ Suppose $W_k$ is a positive weight function, $n_k$ is the size of the risk set a
 This test assigns weights based on the pooled Kaplan–Meier survival estimate$(S(t_k))$. Larger weights are assigned to earlier failures, thereby enabling greater emphasis on group differences at earlier times. This test can be implemented in SAS using `PROC LIFETEST`, with group comparisons specified in the `STRATA` statement and the test selected via the `TEST=peto` option.
 
 ```{sas}
-proc lifetest data=WHAS; 
-time LENFOL*FSTAT(0); 
-strata AFB / test=peto; 
+proc lifetest data=WHAS;
+time LENFOL*FSTAT(0);
+strata AFB / test=peto;
 run;
 ```
 
@@ -93,9 +93,9 @@ knitr::include_graphics("../images/weighted_log_rank/peto_peto.png")
 This is an extension of the Peto-Peto Prentice test, which incorporates a risk set correction factor $\frac{n_k}{n_k+1}$, enhancing stability under heavy censoring and small risk sets. The test enables greater emphasis on group differences at earlier times. This test can be implemented in SAS using `PROC LIFETEST`, with group comparisons specified in the `STRATA` statement and the test selected via the `TEST=modpeto` option.
 
 ```{sas}
-proc lifetest data=WHAS; 
-time LENFOL*FSTAT(0); 
-strata AFB / test=modpeto; 
+proc lifetest data=WHAS;
+time LENFOL*FSTAT(0);
+strata AFB / test=modpeto;
 run;
 ```
 
@@ -112,9 +112,9 @@ knitr::include_graphics("../images/weighted_log_rank/modified_peto_peto.png")
 The test uses the square root of the number of individuals at risk as weight $wj=\sqrt n_k$. It balances sensitivity between early and late differences. This test can be implemented in SAS using `PROC LIFETEST`, with group comparisons specified in the `STRATA` statement and the test selected via the `TEST=taroneware` option.
 
 ```{sas}
-proc lifetest data=WHAS; 
-time LENFOL*FSTAT(0); 
-strata AFB / test=taroneware; 
+proc lifetest data=WHAS;
+time LENFOL*FSTAT(0);
+strata AFB / test=taroneware;
 run;
 ```
 
@@ -131,9 +131,9 @@ knitr::include_graphics("../images/weighted_log_rank/tarone-ware.png")
 The test is also referred to as the Gehan test or the Breslow test. It weights each event by the size of the risk set $n_k$, giving greater emphasis to early differences in survival. This test can be implemented in SAS using `PROC LIFETEST`, with group comparisons specified in the `STRATA` statement and the test selected via the `TEST=wilcoxon` option.
 
 ```{sas}
-proc lifetest data=wlr; 
-time LENFOL*FSTAT(0); 
-strata AFB / test= wilcoxon; 
+proc lifetest data=wlr;
+time LENFOL*FSTAT(0);
+strata AFB / test= wilcoxon;
 run;
 ```
 
@@ -154,9 +154,9 @@ This test uses weight $W_k$= $\{S(t_k)\}^{\rho}\{1 - S(t_k)\}^{\gamma}$; $\rho,\
 Places weight on hazards in the middle of the study.
 
 ```{sas}
-proc lifetest data=WHAS; 
-time LENFOL*FSTAT(0); 
-strata AFB / test=FH(0.5,0.5); 
+proc lifetest data=WHAS;
+time LENFOL*FSTAT(0);
+strata AFB / test=FH(0.5,0.5);
 run;
 ```
 
@@ -173,9 +173,9 @@ knitr::include_graphics("../images/weighted_log_rank/FH0.50.5.png")
 Places weight on hazards in the middle of the study.
 
 ```{sas}
-proc lifetest data=WHAS; 
-time LENFOL*FSTAT(0); 
-strata AFB / test=FH(1,1); 
+proc lifetest data=WHAS;
+time LENFOL*FSTAT(0);
+strata AFB / test=FH(1,1);
 run;
 ```
 
@@ -192,9 +192,9 @@ knitr::include_graphics("../images/weighted_log_rank/FH11.png")
 Places weight on hazards at the end of the study.
 
 ```{sas}
-proc lifetest data=WHAS; 
-time LENFOL*FSTAT(0); 
-strata AFB / test=FH(0,1); 
+proc lifetest data=WHAS;
+time LENFOL*FSTAT(0);
+strata AFB / test=FH(0,1);
 run;
 ```
 
@@ -211,9 +211,9 @@ knitr::include_graphics("../images/weighted_log_rank/FH01.png")
 Places weight on hazards at the end of the study.
 
 ```{sas}
-proc lifetest data=WHAS; 
-time LENFOL*FSTAT(0); 
-strata AFB / test=FH(0.5,2); 
+proc lifetest data=WHAS;
+time LENFOL*FSTAT(0);
+strata AFB / test=FH(0.5,2);
 run;
 ```
 
@@ -230,9 +230,9 @@ knitr::include_graphics("../images/weighted_log_rank/FH0.5,2.png")
 Places weight on hazards at the beginning of the study.
 
 ```{sas}
-proc lifetest data=WHAS; 
-time LENFOL*FSTAT(0); 
-strata AFB / test=FH(1,0); 
+proc lifetest data=WHAS;
+time LENFOL*FSTAT(0);
+strata AFB / test=FH(1,0);
 run;
 ```
 
@@ -286,9 +286,9 @@ This [SAS macro](https://github.com/dreaknezevic/combo-wlr) was developed to per
 ```{sas}
 %macro combo_wlr(data=,group=,time=,event=,weights=, strata=);
 
-data one; 
+data one;
  set &data;
- keep &group &time &event &strata; 
+ keep &group &time &event &strata;
 run;
 
 
@@ -372,10 +372,10 @@ This test is suitable for a delayed effect scenario since it gives more weight t
 
 # References
 
-1.  `LIFETEST procedure` documentation: <https://documentation.sas.com/doc/en/statug/15.2/statug_lifetest_syntax01.htm>
+1. `LIFETEST procedure` documentation: <https://documentation.sas.com/doc/en/statug/15.2/statug_lifetest_syntax01.htm>
 
-2.  `Combination weighted log-rank tests` documentation: <https://support.sas.com/resources/papers/proceedings20/5062-2020.pdf>
+2. `Combination weighted log-rank tests` documentation: <https://support.sas.com/resources/papers/proceedings20/5062-2020.pdf>
 
-3.  `LIFETEST procedure` documentation: <https://support.sas.com/documentation//cdl/en/statug/68162/HTML/default/viewer.htm#statug_lifetest_details16.htm>
+3. `LIFETEST procedure` documentation: <https://support.sas.com/documentation//cdl/en/statug/68162/HTML/default/viewer.htm#statug_lifetest_details16.htm>
 
-4.  `SAS macro file in github`documentation: <https://github.com/dreaknezevic/combo-wlr/blob/master/combo_wlr.sas>
+4. `SAS macro file in github`documentation: <https://github.com/dreaknezevic/combo-wlr/blob/master/combo_wlr.sas>

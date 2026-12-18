@@ -1,5 +1,5 @@
 ---
-title: "Association Analysis for Count Data Using SAS"
+title: Association Analysis for Count Data Using SAS
 ---
 
 In SAS, association analysis methods for count data/contingency tables is typically performed using the `PROC FREQ` procedure. This procedure has options for Chi-Square and Fisher's Exact tests.
@@ -10,14 +10,14 @@ The following tabulation was used for the SAS Chi-Square and Fisher's testing. T
 
 ```sas
 
-data test_case; 
-  input treatment $ Count Weight $; 
-  datalines; 
+data test_case;
+  input treatment $ Count Weight $;
+  datalines;
   Trt_A 22 0
   Trt_B 39 0
   Trt_A 39 1
   Trt_B 113 1
-; 
+;
 ```
 
 ## Tests of Association

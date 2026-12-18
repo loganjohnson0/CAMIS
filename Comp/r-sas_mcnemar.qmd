@@ -1,5 +1,5 @@
 ---
-title: "R v SAS McNemar's test"
+title: R v SAS McNemar's test
 ---
 
 ## Introduction

@@ -1,10 +1,10 @@
 ---
-title: "White Paper and Demo of connecting Rstudio with Github repo"
+title: White Paper and Demo of connecting Rstudio with Github repo
 date: 2023-02-13
 categories:
   - "2023"
 output:
-  html_document: 
+  html_document:
     toc: true
     toc_float: false
     toc_level: 5

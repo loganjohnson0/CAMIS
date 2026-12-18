@@ -1,5 +1,5 @@
 ---
-title: "Correlation Analysis Using R"
+title: Correlation Analysis Using R
 ---
 
 ```{r}
@@ -10,13 +10,13 @@ library(tidyverse)
 
 The most commonly used correlation analysis methods in clinical trials include:
 
--   Pearson correlation coefficient: product moment coefficient between two continuous variables, measuring linear associations.
+- Pearson correlation coefficient: product moment coefficient between two continuous variables, measuring linear associations.
 
-    \
+  \
     $$
     r = \frac{\sum_{i=1}^n (x_i - m_x)(y_i - m_y)}{\sqrt{\sum_{i=1}^n (x_i - m_x)^2\sum_{i=1}^n (y_i - m_y)^2}},$$
 
-    where $x$ and $y$ are observations from two continuous variables of length $n$ and $m_x$ and $m_y$ are their respective means.
+  where $x$ and $y$ are observations from two continuous variables of length $n$ and $m_x$ and $m_y$ are their respective means.
 
 -   Spearman correlation coefficient: rank correlation defined through the scaled sum of the squared values of the difference between ranks of two continuous variables.
 
@@ -36,9 +36,9 @@ The most commonly used correlation analysis methods in clinical trials include:
 
 Other association measures are available for count data/contingency tables comparing observed frequencies with those expected under the assumption of independence
 
--   Fisher exact test
+- Fisher exact test
 
--   Chi-Square statistic
+- Chi-Square statistic
 
 # Example: Lung Cancer Data
 
@@ -84,8 +84,8 @@ stats::cor.test(x = lung$age, y = lung$meal.cal, method = "kendall")
 
 Correlation coefficient is comprised between -1 and 1:
 
--   $-1$ indicates a strong negative correlation
+- $-1$ indicates a strong negative correlation
 
--   $0$ means that there is no association between the two variables
+- $0$ means that there is no association between the two variables
 
--   $1$ indicates a strong positive correlation
+- $1$ indicates a strong positive correlation

@@ -1,5 +1,5 @@
 ---
-title: "Binomial Test Comparison."
+title: Binomial Test Comparison.
 ---
 
 ```{r}
@@ -24,9 +24,9 @@ The following table shows the types of Binomial test analysis, the capabilities 
 
 Here is a table of comparison values between `binom.test()` and SAS `PROC FREQ` with binomial option:
 
-1.  **Binomial Test on coin flips.**
+1. **Binomial Test on coin flips.**
 
-    $H_0 : p = 0.5$
+   $H_0 : p = 0.5$
 
 | Test | Statistic | Binom.test( ) | PROC FREQ with Binomial option | Match | Notes |
 |---------|-----|-----|-------|---|-------------------------------------------------------------------------|
@@ -43,7 +43,7 @@ Here is a table of comparison values between `binom.test()` and SAS `PROC FREQ` 
 | | Confidence interval | Lower: 0.4890 `<br>`{=html} Upper: 0.5508 | Lower: 0.4890 `<br>`{=html} Upper: 0.5508 | Yes | Obtained by inverting the score (Pearson chi-square) test for a single binomial proportion. It's formed by a set of values that are not rejected by Pearson's chi-square score test. It is applicable for extreme data, for instance, when the number of successes (x)=0 which is unlikely for Wald interval since it collapses \[0,0\]. |
 | | p-value | 0.2059 | 0.2059 | Yes | This is a two sided p-value. R generates two sided p-value by default. SAS generates both two sided and one sided p-value. |
 
-2.  **Binomial Test with Clinical Trial Data.**
+2. **Binomial Test with Clinical Trial Data.**
 
 $H_0 : p = 0.19$
 

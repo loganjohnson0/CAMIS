@@ -1,5 +1,5 @@
 ---
-title: "R vs SAS - Restricted Mean Survival Time (RMST)"
+title: R vs SAS - Restricted Mean Survival Time (RMST)
 format: html
 ---
 
@@ -133,7 +133,7 @@ gt(tab_dat, rowname_col = "Variable") |>
   cols_align(
     align = "center",
     columns = everything()
-  ) |> 
+  ) |>
 tab_source_note(source_note = md("<sup>a</sup> Default exponentiated CI values have been log-transformed."))
 
 # R code to create RMST.comp1

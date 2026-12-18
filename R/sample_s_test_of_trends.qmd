@@ -1,5 +1,7 @@
 ---
-title: "Sample size for K ordered binomial populations - Cochran-Armitage trend test"
+title: >-
+  Sample size for K ordered binomial populations - Cochran-Armitage trend
+  test
 ---
 
 ```{r}
@@ -139,12 +141,12 @@ Sample size N=527 subjects is required to achieve asymptotic power of 80%. That 
 
 #### Additional notes {.unnumbered}
 
--   There are 2 methods to compute the asymptotic power:
+- There are 2 methods to compute the asymptotic power:
 
 o Lachin, John M. 2011. "Power and Sample Size Evaluation for the Cochran-Mantel-Haenszel Mean Score (Wilcoxon Rank Sum) Test and the Cochran-Armitage Test for Trend." Stat Med 30 (25): 3057--66. https://doi.org/10.1002/sim.4330.
 
 o Nam, Jun-mo. 1987. "A Simple Approximation for Calculating Sample Sizes Detecting Linear Trend in Proportions." Biometrics, 701--5. In R, power.multiCA.test uses the first one and power.CA.test the second.
 
--   StatXact is calculating the (exact or asymptotic) power of the exact CA test, and not the exact power of the asymptotic test. That is not implemented in multiCA package in R.
+- StatXact is calculating the (exact or asymptotic) power of the exact CA test, and not the exact power of the asymptotic test. That is not implemented in multiCA package in R.
 
--   Kudos to Aniko, author of the package, for extra detailed explanations and her continuous work on that unique and extremely useful package!
+- Kudos to Aniko, author of the package, for extra detailed explanations and her continuous work on that unique and extremely useful package!

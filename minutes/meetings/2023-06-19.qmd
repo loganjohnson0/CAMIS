@@ -1,10 +1,10 @@
 ---
-title: "White Paper Finalization, Advertising CAMIS"
+title: White Paper Finalization, Advertising CAMIS
 date: 2023-06-19
 categories:
   - "2023"
 output:
-  html_document: 
+  html_document:
     toc: true
     toc_float: false
     toc_level: 5
@@ -48,11 +48,11 @@ Harshal volunteered to be our Social Media Rep / co-ordinate our social media po
 
 Role consists of:
 
-1)  Helps to come up for ideas for blogs/posts. Examples could include, if someone writes content on MRMM, you ask them to write a short description on what they've done including link to their work on the website, or for example, once the white paper is final, one of us will write a blog post to advertise it. Molly's poster prize at PSI conference etc !
+1) Helps to come up for ideas for blogs/posts. Examples could include, if someone writes content on MRMM, you ask them to write a short description on what they've done including link to their work on the website, or for example, once the white paper is final, one of us will write a blog post to advertise it. Molly's poster prize at PSI conference etc !
 
-2)  Chases people up who said they'd write a blog to ensure we are marketing our work in a timely manner.
+2) Chases people up who said they'd write a blog to ensure we are marketing our work in a timely manner.
 
-3)  Ensures that when you receive content (blog/posts), that it's sent to all the key contacts for organizations/Societies (See end of minutes for list)
+3) Ensures that when you receive content (blog/posts), that it's sent to all the key contacts for organizations/Societies (See end of minutes for list)
 
 **Social media post list of upcoming posts**
 

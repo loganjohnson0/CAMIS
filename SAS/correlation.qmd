@@ -1,5 +1,5 @@
 ---
-title: "Correlation Analysis using SAS"
+title: Correlation Analysis using SAS
 ---
 
 # **Example: Lung Cancer Data**
@@ -12,15 +12,15 @@ Survival in patients with advanced lung cancer from the North Central Cancer Tre
 
 The `CORR` procedure computes Pearson correlation coefficients, three nonparametric measures of association, and the probabilities associated with these statistics. The correlation statistics include the following:
 
--   Pearson product-moment correlation
+- Pearson product-moment correlation
 
--   Spearman rank-order correlation
+- Spearman rank-order correlation
 
--   Kendall's tau-b coefficient
+- Kendall's tau-b coefficient
 
--   Hoeffding's measure of dependence, ![](https://support.sas.com/documentation/cdl/en/procstat/63104/HTML/default/images/procstat_corr0001.png){alt=""}
+- Hoeffding's measure of dependence, ![](https://support.sas.com/documentation/cdl/en/procstat/63104/HTML/default/images/procstat_corr0001.png){alt=""}
 
--   Pearson, Spearman, and Kendall partial correlation
+- Pearson, Spearman, and Kendall partial correlation
 
 This program works on the first three correlation coefficients.
 
@@ -47,8 +47,8 @@ run;
 ## **Spearman Correlation**
 
 ```sas
-proc corr data=lung spearman; 
-    var age mealcal; 
+proc corr data=lung spearman;
+    var age mealcal;
 run;
 ```
 

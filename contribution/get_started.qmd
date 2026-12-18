@@ -1,5 +1,5 @@
 ---
-title: "Get Started with Your Environment"
+title: Get Started with Your Environment
 ---
 
 The following instructions provide a step-by-step workflow to set up your work space. In general, you will need:

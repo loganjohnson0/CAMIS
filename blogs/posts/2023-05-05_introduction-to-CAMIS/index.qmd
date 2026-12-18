@@ -1,6 +1,8 @@
 ---
 title: Introduction to CAMIS
-subtitle: An Introduction to the Comparing Analysis Method Implementations in Software (CAMIS) Working Group
+subtitle: >-
+  An Introduction to the Comparing Analysis Method Implementations in
+  Software (CAMIS) Working Group
 date: 2023-05-05
 image: logo.png
 ---

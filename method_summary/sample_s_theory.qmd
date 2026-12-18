@@ -1,5 +1,5 @@
 ---
-title: "Sample size (and power) calculation – theoretical intro"
+title: Sample size (and power) calculation – theoretical intro
 ---
 
 ```{r}
@@ -36,17 +36,17 @@ A parallel (unpaired) design is a complete randomised design in which each subje
 
 For determination of the sample size, in most cases, all of the below parameters will be required to perform the calculations:
 
--   Power
+- Power
 
--   clinically relevant/significant difference
+- clinically relevant/significant difference
 
--   alpha (α)
+- alpha (α)
 
--   beta (β)
+- beta (β)
 
--   Effect size (Cohen's d) (required only in some R packages), can be defined as:
+- Effect size (Cohen's d) (required only in some R packages), can be defined as:
 
-    Difference between the means divided by the pooled standard deviation. In general, 0.2 can be considered a small effect, 0.5 a medium effect and 0.8 a large effect.
+  Difference between the means divided by the pooled standard deviation. In general, 0.2 can be considered a small effect, 0.5 a medium effect and 0.8 a large effect.
 
 ### Packages in R {.unnumbered}
 
@@ -61,13 +61,13 @@ knitr::include_graphics("../images/samplesize/ss1.PNG")
 
 There are some more interesting packages, particularly focused on clinical trials applications, with different hypotheses or designed available:
 
--   samplesize: Sample Size Calculation for Various t-Tests and Wilcoxon-Test [package docs](https://cran.r-project.org/web/packages/samplesize/samplesize.pdf)
+- samplesize: Sample Size Calculation for Various t-Tests and Wilcoxon-Test [package docs](https://cran.r-project.org/web/packages/samplesize/samplesize.pdf)
 
--   epiR: Tools for the Analysis of Epidemiological Data [package docs](https://cran.r-project.org/web/packages/epiR/epiR.pdf)
+- epiR: Tools for the Analysis of Epidemiological Data [package docs](https://cran.r-project.org/web/packages/epiR/epiR.pdf)
 
 -   TrialSize: R Functions for Chapter 3,4,6,7,9,10,11,12,14,15 of Sample Size Calculation in Clinical Research \[2\] [package docs](https://cran.r-project.org/web/packages/TrialSize/TrialSize.pdf)
 
--   SampleSize4ClinicalTrials: Sample Size Calculation for the Comparison of Means or Proportions in Phase III Clinical Trials [package docs](https://cran.r-project.org/web/packages/SampleSize4ClinicalTrials/SampleSize4ClinicalTrials.pdf)
+- SampleSize4ClinicalTrials: Sample Size Calculation for the Comparison of Means or Proportions in Phase III Clinical Trials [package docs](https://cran.r-project.org/web/packages/SampleSize4ClinicalTrials/SampleSize4ClinicalTrials.pdf)
 
 ### References {.unnumbered}
 

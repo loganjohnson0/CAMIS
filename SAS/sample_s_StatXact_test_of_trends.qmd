@@ -1,5 +1,7 @@
 ---
-title: "Sample size for K ordered binomial populations - Cochran-Armitage trend test"
+title: >-
+  Sample size for K ordered binomial populations - Cochran-Armitage trend
+  test
 ---
 
 ```{r}
@@ -16,13 +18,13 @@ In the examples below we will calculate the extract and asymptotic powers and sa
 
 The below parameters are need for the calculations:
 
--   ω_i - dose level/exposure for he i-th group
--   n_i - number of subjects in i-th group
--   π_1 - baseline response probability
--   π_i - response (binomial) probability for i-th group
--   λ (lambda) - slope for the logit model, can be interpreted as change in the log-odds of response per unit increase in dose
--   α - significance level for one-sided trend test
--   β - required power
+- ω_i - dose level/exposure for he i-th group
+- n_i - number of subjects in i-th group
+- π_1 - baseline response probability
+- π_i - response (binomial) probability for i-th group
+- λ (lambda) - slope for the logit model, can be interpreted as change in the log-odds of response per unit increase in dose
+- α - significance level for one-sided trend test
+- β - required power
 
 In StatXact we can directly specify all of the response probabilities, or we can specify the baseline probability and use the below logit model with prespecified slope lambda to derive the rest:
 

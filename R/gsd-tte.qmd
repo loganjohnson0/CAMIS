@@ -1,5 +1,5 @@
 ---
-title: "Group sequential design in R"
+title: Group sequential design in R
 editor_options:
   chunk_output_type: console
 ---
@@ -69,7 +69,7 @@ We assume that given the above assumptions, we need to calculate the target numb
 
 ### Example using gsDesign
 
--   PFS calculations:
+- PFS calculations:
 
 ```{r}
 pfs_gsDesign <- gsDesign::gsSurv(
@@ -93,7 +93,7 @@ pfs_gsDesign |>
   gsDesign::gsBoundSummary()
 ```
 
--   OS calculations:
+- OS calculations:
 
 ```{r}
 os_gsDesign <- gsDesign::gsSurv(
@@ -117,7 +117,7 @@ os_gsDesign |>
 
 ### Example using gsDesign2
 
--   PFS calculations:
+- PFS calculations:
 
 ```{r}
 enroll_rate <- tibble(
@@ -160,7 +160,7 @@ pfs_gsDesign2 |>
   as_gt()
 ```
 
--   OS calculations:
+- OS calculations:
 
 ```{r}
 #| warning: false
@@ -196,7 +196,7 @@ os_gsDesign2 |>
 
 ### Example using rpact
 
--   PFS calculations:
+- PFS calculations:
 
 ```{r}
 pfs_rpact_gsd <- rpact::getDesignGroupSequential(
@@ -226,7 +226,7 @@ kable(summary(pfs_rpact))
 
 Note: the `dropoutRate1`, `dropoutRate2` arguments in `getSampleSizeSurvival()` refer to the % of drop-outs by the `dropoutTime`, while the `eta` argument in `gsDesign::gsSurv()` and the `dropout_rate` value in the `fail_rate` argument in `gsDesign2::gs_design_ahr()` refer to the annual drop-out rate parameter under the exponential distribution. In our example, if $X$ is a drop-out time and $X \sim \text{Exponential} (\lambda)$, we assume that by month 12 the drop-out rate was 20%, which implies: $P(X\le12) = 1 - e^{-12\lambda} = 0.2 \Rightarrow \lambda = 0.019$. Due to the above differences, the value $\lambda = 0.019$ was used in the gsDesign and gsDesign2 example, while 0.2 was used in the rpact example.
 
--   OS calculations:
+- OS calculations:
 
 ```{r}
 #| warning: false

@@ -1,7 +1,7 @@
 ---
-title: "Confidence Intervals for Independent Proportions in R"
+title: Confidence Intervals for Independent Proportions in R
 bibliography: references.bib
-csl: nature.csl 
+csl: nature.csl
 ---
 
 # Introduction
@@ -219,7 +219,7 @@ ratesci::rdci(
   n2 = n[2],
   level = 0.95,
   precis = 6
-)$estimates 
+)$estimates
 ```
 
 ### Example code for `contingencytables`
@@ -355,7 +355,7 @@ DescTools::BinomRatioCI(
   n2 = n[2],
   conf.level = 0.95,
   sides = c("two.sided"),
-  method = c("katz.log", "adj.log", "bailey", "koopman", "noether", 
+  method = c("katz.log", "adj.log", "bailey", "koopman", "noether",
                         "sinh-1", "boot")
 ) |>
   as_tibble(rownames = "Method")
@@ -372,7 +372,7 @@ ratesci::rrci(
   n2 = n[2],
   level = 0.95,
   precis = 6
-)$estimates 
+)$estimates
 ```
 
 ### Example code for `gsDesign`
@@ -384,7 +384,7 @@ gsDesign::ciBinomial(
   n1 = n[1],
   x2 = x[2],
   n2 = n[2],
-  scale = 'rr', 
+  scale = 'rr',
   adj = 1
 )
 ```
@@ -409,7 +409,7 @@ ratesci::orci(
   n2 = n[2],
   level = 0.95,
   precis = 6
-)$estimates 
+)$estimates
 ```
 
 ### Example code for `gsDesign`
@@ -421,7 +421,7 @@ gsDesign::ciBinomial(
   n1 = n[1],
   x2 = x[2],
   n2 = n[2],
-  scale = 'or', 
+  scale = 'or',
   adj = 1
 )
 ```
@@ -451,7 +451,7 @@ ratesci::rdci(
   level = 0.95,
   cc = TRUE,
   precis = 6
-)$estimates 
+)$estimates
 ```
 
 ```{r}
@@ -464,7 +464,7 @@ ratesci::rdci(
   level = 0.95,
   cc = 0.25,
   precis = 6
-)$estimates 
+)$estimates
 
 ```
 

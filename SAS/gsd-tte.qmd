@@ -1,5 +1,5 @@
 ---
-title: "Group Sequential Design in Survival Endpoints Using SAS"
+title: Group Sequential Design in Survival Endpoints Using SAS
 date: last-modified
 date-format: D MMMM, YYYY
 ---
@@ -18,18 +18,18 @@ The SAS code is shown below:
 
 ```sas
 PROC SEQDESIGN;
-   DESIGN NSTAGES=2 
-      INFO=CUM(0.75 1.0) 
-      ALT=UPPER 
-      ALPHA=0.0125 
+   DESIGN NSTAGES=2
+      INFO=CUM(0.75 1.0)
+      ALT=UPPER
+      ALPHA=0.0125
       BETA=0.05
-      METHOD(ALPHA)=ERRFUNCOBF 
-      METHOD(BETA)=ERRFUNCGAMMA(GAMMA=-10)  
+      METHOD(ALPHA)=ERRFUNCOBF
+      METHOD(BETA)=ERRFUNCGAMMA(GAMMA=-10)
       STOP=BOTH(BETABOUNDARY=NONBINDING);
    SAMPLESIZE MODEL=TWOSAMPLESURVIVAL(
          NULLMEDSURVTIME=9.4
          HAZARDRATIO=0.6
-         ACCTIME=24 
+         ACCTIME=24
          FOLTIME=10
          LOSS=EXP(HAZARD=0.0185953)
          WEIGHT=1);
@@ -49,5 +49,5 @@ knitr::include_graphics(
 
 ### References
 
-1.  [The SEQDESIGN procedure: SAS® 9.4 and SAS® Viya® 3.5 Programming Documentation](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/statug/statug_seqdesign_toc.htm)
-2.  [Overview: SEQDESIGN Procedure](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/statug/statug_seqdesign_overview.htm)
+1. [The SEQDESIGN procedure: SAS® 9.4 and SAS® Viya® 3.5 Programming Documentation](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/statug/statug_seqdesign_toc.htm)
+2. [Overview: SEQDESIGN Procedure](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/statug/statug_seqdesign_overview.htm)

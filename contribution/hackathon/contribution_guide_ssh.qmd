@@ -8,9 +8,9 @@ Have you **connected your RStudio to GitHub**? If not, complete Steps 1 to 3 be
 
 NOTE: You will need the following to proceed:
 
--   R Studio
--   Git software and
--   a GitHub account
+- R Studio
+- Git software and
+- a GitHub account
 
 ### Step 1: Ensure that your RStudio has a SSH Key
 

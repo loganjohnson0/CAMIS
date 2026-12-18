@@ -1,5 +1,5 @@
 ---
-title: "McNemar's test in R"
+title: McNemar's test in R
 ---
 
 ### Performing McNemar's test in R

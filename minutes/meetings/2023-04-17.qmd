@@ -1,10 +1,10 @@
 ---
-title: "White Paper, Website, Launch Plan"
+title: White Paper, Website, Launch Plan
 date: 2023-04-17
 categories:
   - "2023"
 output:
-  html_document: 
+  html_document:
     toc: true
     toc_float: false
     toc_level: 5
@@ -28,14 +28,14 @@ knitr::kable(
 
 # Agenda
 
--   White paper - Lyn/Min-Hua
--   Logo - All - voting!
--   Website progress - Christina
--   Launch Plan - Lyn
--   CAMIS-ONCO - Soma Sekhar
--   Volunteer Open Roles
--   Conference Attendance
--   AOB
+- White paper - Lyn/Min-Hua
+- Logo - All - voting!
+- Website progress - Christina
+- Launch Plan - Lyn
+- CAMIS-ONCO - Soma Sekhar
+- Volunteer Open Roles
+- Conference Attendance
+- AOB
 
 # Meeting minutes
 
@@ -51,19 +51,19 @@ Survival - Mia has made great progress on survival, Christina and Lyn to help fi
 
 **Launch Plan**
 
--   Align launch of website with release of white paper. Blog writing & "Video" launch - Lyn to write & distribute for review
+- Align launch of website with release of white paper. Blog writing & "Video" launch - Lyn to write & distribute for review
 
--   Once content created reach out to the following to help advertise
+- Once content created reach out to the following to help advertise
 
-    -   PSI /EFSPI (Martin),
+    - PSI /EFSPI (Martin),
 
-    -   R Consortium / PHUSE / RSS (Lyn)
+    - R Consortium / PHUSE / RSS (Lyn)
 
-    -   IASCT (Harshal)
+    - IASCT (Harshal)
 
-    -   ASA (Min-hua may have contact or See if Ben has a contact- ACTION christina to check with ben then get back to Min-hua. Lily Hsieh to ask Leon as he's part of ASA. Aiming can also reach out to a contact to see she has a contact )
+    - ASA (Min-hua may have contact or See if Ben has a contact- ACTION christina to check with ben then get back to Min-hua. Lily Hsieh to ask Leon as he's part of ASA. Aiming can also reach out to a contact to see she has a contact )
 
-    -   Others : TBC
+    - Others : TBC
 
 **CAMIS- ONCO: Soma Sekhar**
 

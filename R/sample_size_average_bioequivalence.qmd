@@ -1,5 +1,5 @@
 ---
-title: "Sample Size Calculation for Average Bioequivalence"
+title: Sample Size Calculation for Average Bioequivalence
 ---
 
 ## Regulatory Requirements
@@ -54,10 +54,10 @@ Note that total (not per-sequence) sample size is given.
 
 ## Reproduction of Table 1 from FDA Guidance for Industry. Statistical Approaches to Establishing Bioequivalence
 
-Reproduction of Table 1 from [FDA Guidance for Industry. Statistical Approaches to Establishing Bioequivalence](https://www.fda.gov/media/70958/download) is quite tricky because it consists one more parameter to consider - the subject-by-formulation interaction variance component, $\sigma_D^2$. 
+Reproduction of Table 1 from [FDA Guidance for Industry. Statistical Approaches to Establishing Bioequivalence](https://www.fda.gov/media/70958/download) is quite tricky because it consists one more parameter to consider - the subject-by-formulation interaction variance component, $\sigma_D^2$.
 
 $$\sigma_D^2=(\sigma_{BT}-\sigma_{BR})^2+2\times(1-\rho)\times\sigma_{BT}\times\sigma_{BR}$$
-where $\sigma_{BT}^2$ and $\sigma_{BR}^2$ are between-subject variances for the T and R formulations, respectively and $\rho$ is correlation between subject-specific means $\mu_{Tj}$ and $\mu_{Rj}$. These parameters are rarely reported in publications and can't be estimated from CI boundaries and sample size. In such lack of information one can assume $\sigma_{BT}=\sigma_{BR}$ as well as $\rho=1$. Under these reasonable assumptions $\sigma_D^2=\sigma_D=0$, so `sampleN.TOST()` calculation should be correct. 
+where $\sigma_{BT}^2$ and $\sigma_{BR}^2$ are between-subject variances for the T and R formulations, respectively and $\rho$ is correlation between subject-specific means $\mu_{Tj}$ and $\mu_{Rj}$. These parameters are rarely reported in publications and can't be estimated from CI boundaries and sample size. In such lack of information one can assume $\sigma_{BT}=\sigma_{BR}$ as well as $\rho=1$. Under these reasonable assumptions $\sigma_D^2=\sigma_D=0$, so `sampleN.TOST()` calculation should be correct.
 
 ```{r}
 targetpower <- c(0.8, 0.9)
@@ -71,7 +71,7 @@ sample_size <- purrr::pmap(dt, PowerTOST::sampleN.TOST, print = FALSE)
 kable(rbindlist(sample_size))
 ```
 
-As we can see, calculated values are equal to the reference ones for smallest $\sigma_D=0.01$ if CV=0.15 and CV=0.23. If CV=0.30 and power 80%, sample sizes are also equal, but for other parameters combinations sample sizes are underestimated. 
+As we can see, calculated values are equal to the reference ones for smallest $\sigma_D=0.01$ if CV=0.15 and CV=0.23. If CV=0.30 and power 80%, sample sizes are also equal, but for other parameters combinations sample sizes are underestimated.
 
 Conclusion: we can trust `sampleN.TOST()`; for CV less or equal 0.30 with power 80% and for CV less or equal 0.23 with power 90% it can be considered as validated against reference from FDA guidance.
 

@@ -1,5 +1,5 @@
 ---
-title: "ANOVA"
+title: ANOVA
 ---
 
 ## Introduction
@@ -11,7 +11,7 @@ Analysis of VAriance *(ANOVA)* is a statistical test to measure the difference b
 To perform a one-way ANOVA test in Python we can use the **f_oneway()** function from SciPy library.
 Similarly, to perform two-way ANOVA test **anova_lm()** function from the statsmodel library is frequently used.
 
-For this test, we’ll create a data frame called df_disease taken from the SAS documentation. The corresponding data can be found [here](https://github.com/PSIAIMS/CAMIS/blob/main/data/sas_disease.csv). In this experiment, we are trying to find the impact of   different drug and disease group on the `stem-length`  
+For this test, we’ll create a data frame called df_disease taken from the SAS documentation. The corresponding data can be found [here](https://github.com/PSIAIMS/CAMIS/blob/main/data/sas_disease.csv). In this experiment, we are trying to find the impact of   different drug and disease group on the `stem-length` \
 
 ```{python}
 import pandas as pd

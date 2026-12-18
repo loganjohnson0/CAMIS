@@ -1,10 +1,10 @@
 ---
-title: "Content updates"
+title: Content updates
 date: 2025-09-08
 categories:
   - "2025"
 output:
-  html_document: 
+  html_document:
     toc: true
     toc_float: false
     toc_level: 5
@@ -38,28 +38,28 @@ knitr::kable(
 
 -   ANOVA, ANCOVA:  Christina [ANOVA](https://psiaims.github.io/CAMIS/R/anova.html)
 
--   Tidied up Help pages\
+- Tidied up Help pages\
 
 **Standards:**  use the package::function approach when writing up your pages
 
 **Conferences:**
 
--   Brian presenting at SESUG: September 22-24 2025 on SAS Campus in Cary, NC
+- Brian presenting at SESUG: September 22-24 2025 on SAS Campus in Cary, NC
 
--   Chi asked if we are doing any main session at R/pharma this year. There is the diversity hackathon again - reach out to christina if interested, but so far not aware of any CAMIS main session at R/pharma.
+- Chi asked if we are doing any main session at R/pharma this year. There is the diversity hackathon again - reach out to christina if interested, but so far not aware of any CAMIS main session at R/pharma.
 
 **AOB:**
 
 Phil Bowsher: reached out to our group to see if we could investgiate operating system descrepancies, when doing comparisons SAS to R. Eg. the difference is not just in the underlying algorithms, but differences in operating system (R on linux on a server vs SAS on a PC windows or even language engines (SAS vs Altair for example)). Could CAMIS add this sort of comparison to the repo?  
 
--   Perhaps have another section in CAMIS in main table (or another page if lots of content).
+- Perhaps have another section in CAMIS in main table (or another page if lots of content).
 
--   When submitted to Cran, it is run in different OS (to check it runs), but we dont think any checks are done to check you get the same results. (but we think SAS does do this).
+- When submitted to Cran, it is run in different OS (to check it runs), but we dont think any checks are done to check you get the same results. (but we think SAS does do this).
 
--   Would be interesting to see example, and see size of any difference. Are they always tiny and inconsequential?
+- Would be interesting to see example, and see size of any difference. Are they always tiny and inconsequential?
 
 -   Could allocate to students to investigate....?  LT:  project for Sheffield Hallam University ?
 
 -   How would we do this when each person only has 1 operating system ! -  simple table of results & code, then email out & ask everyone to run it & confirm code or new result
 
--   To discuss further at leadership meeting & then come up with a plan
+- To discuss further at leadership meeting & then come up with a plan

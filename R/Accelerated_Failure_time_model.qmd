@@ -1,5 +1,5 @@
 ---
-title: "Accelerated Failure Time Model"
+title: Accelerated Failure Time Model
 ---
 
 The accelerated failure time model is a parametric survival analysis technique used to model the relationship between the time to event of interest (e.g., time to failure) and a set of predictor variables. It assumes that the covariates have a multiplicative effect on the time to the event. In other words, the time to event is accelerated or decelerated by a factor that depends on the values of the covariates. This differs from the Cox proportional hazards model, which assumes that covariates have a multiplicative effect on the hazard rate, not the time to the event.
@@ -12,17 +12,17 @@ $\log(T) = X\beta + \sigma\varepsilon$
 
 Where:
 
--   T is the survival time
+- T is the survival time
 
--   log(T) is the logarithm of the survival time
+- log(T) is the logarithm of the survival time
 
--   X is a matrix of predictor variables
+- X is a matrix of predictor variables
 
--   β is a vector of coefficients representing the effects of the predictor variables on the logarithm of the survival time
+- β is a vector of coefficients representing the effects of the predictor variables on the logarithm of the survival time
 
--   σ is a scaler quantity representing the scale parameter, which influences the variability of the error term ε in the model.
+- σ is a scaler quantity representing the scale parameter, which influences the variability of the error term ε in the model.
 
--   ε is the error term assumed to follow a specific distribution (e.g., normal distribution for log-normal, extreme value distribution for Weibull) that corresponds to the chosen parametric form of the model.
+- ε is the error term assumed to follow a specific distribution (e.g., normal distribution for log-normal, extreme value distribution for Weibull) that corresponds to the chosen parametric form of the model.
 
 ## Example of AFT model using "Log-Normal Distribution"
 
@@ -52,9 +52,9 @@ acceleration_factor
 
 ## Interpretation
 
--   For age, acceleration factor $< 1$ indicates that for each one-unit increase in age, the survival time is slowed down by a factor of 0.98 (or a 2% decrease in survival time).
--   For sex, acceleration factor $> 1$ indicates that males have 68% accelerated survival time.
--   An acceleration factor of ph.ecog $< 1$ suggests a 30% decelerated survival time associated with ph.ecog.
+- For age, acceleration factor $< 1$ indicates that for each one-unit increase in age, the survival time is slowed down by a factor of 0.98 (or a 2% decrease in survival time).
+- For sex, acceleration factor $> 1$ indicates that males have 68% accelerated survival time.
+- An acceleration factor of ph.ecog $< 1$ suggests a 30% decelerated survival time associated with ph.ecog.
 
 ## Plotting AFT Model Graphically
 
@@ -119,11 +119,11 @@ acceleration_factor_wb
 
 ## Interpretation
 
--   For age, an acceleration factor of 0.93 indicates that for each one-unit increase in age, the survival time is decelerated by a factor of 0.93 (or a 7% decrease in the survival time)
+- For age, an acceleration factor of 0.93 indicates that for each one-unit increase in age, the survival time is decelerated by a factor of 0.93 (or a 7% decrease in the survival time)
 
--   For residual disease status, an acceleration factor of 0.60 suggests that a decrease in residual disease status is associated with a 40% decelerated survival time.
+- For residual disease status, an acceleration factor of 0.60 suggests that a decrease in residual disease status is associated with a 40% decelerated survival time.
 
--   An acceleration factor of 1.67 suggests a 67% increase of survival (or deceleration of the event) time for patients receiving a different type of radiation therapy (rx = 2) compared to the reference group (rx = 1).
+- An acceleration factor of 1.67 suggests a 67% increase of survival (or deceleration of the event) time for patients receiving a different type of radiation therapy (rx = 2) compared to the reference group (rx = 1).
 
 ## Survival Curve Plotting on 'Ovarian' Dataset
 

@@ -1,5 +1,5 @@
 ---
-title: "R/SAS Chi-Squared and Fisher's Exact Comparison"
+title: R/SAS Chi-Squared and Fisher's Exact Comparison
 ---
 
 ```{r}

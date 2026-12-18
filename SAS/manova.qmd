@@ -1,5 +1,5 @@
 ---
-title: "Multivariate Analysis of Variance in SAS"
+title: Multivariate Analysis of Variance in SAS
 ---
 
 **Example 39.6 Multivariate Analysis of Variance** from [SAS MANOVA User Guide](https://support.sas.com/documentation/cdl/en/statug/63033/HTML/default/viewer.htm#statug_glm_sect051.htm)

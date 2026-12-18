@@ -1,5 +1,5 @@
 ---
-title: "Rounding in Python"
+title: Rounding in Python
 output: html_document
 ---
 
@@ -13,22 +13,22 @@ The round() function in Python will round to the nearest whole number and 'round
 # For integers
 x= 12
 print(round(x))
- 
+
 # For floating point
 x= 12.3
-print(round(22.7))  
- 
+print(round(22.7))
+
 # if the second parameter is present
- 
-# when the (ndigit+1)th digit is =5 
+
+# when the (ndigit+1)th digit is =5
 x=4.465
-print(round(x, 2)) 
-   
-# when the (ndigit+1)th digit is >=5 
+print(round(x, 2))
+
+# when the (ndigit+1)th digit is >=5
 x=4.476
-print(round(x, 2))   
-   
-# when the (ndigit+1)th digit is <5 
+print(round(x, 2))
+
+# when the (ndigit+1)th digit is <5
 x=4.473
 print(round(x, 2))
 
